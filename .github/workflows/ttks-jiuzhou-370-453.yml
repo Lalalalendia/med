@@ -5,6 +5,12 @@ on:
     paths:
       - '.github/workflows/ttks-jiuzhou-370-453.yml'
   workflow_dispatch:
+    inputs:
+      site_access_confirmed:
+        description: Site operator has authorized automated access after the challenge
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,7 +24,7 @@ jobs:
     steps:
       - name: Install parser dependencies
         run: python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
-      - name: Check robots and collect only authorized accessible chapters
+      - name: Prepare collector and run offline regression tests
         run: |
           cat > collect.py <<'PY'
           import hashlib, json, os, re, sys, time, zipfile
@@ -166,6 +172,81 @@ jobs:
                   raise AssertionError("ambiguous body accepted")
               print("Parser selftests: PASS (multiple nodes, exact duplicate, conflicting bodies)")
           
+          def write_archive(entries, output, stop_reason):
+              if not entries:
+                  return None
+              count = len(entries)
+              nums = [row["chapter"] for row, raw in entries]
+              if nums != list(range(START, START + count)) or count > END - START + 1:
+                  raise Blocked("noncontiguous checkpoint")
+              if len({row["sha256"] for row, raw in entries}) != count:
+                  raise Blocked("duplicate checkpoint hashes")
+              complete = count == END - START + 1 and stop_reason is None
+              if stop_reason is None and not complete:
+                  raise Blocked("incomplete archive without stop reason")
+              manifest = {"source": CATALOG, "start": START, "end": END,
+                          "count": count, "status": "complete" if complete else "partial",
+                          "stop_reason": stop_reason, "missing": list(range(START + count, END + 1)),
+                          "chapters": [row for row, raw in entries]}
+              output.mkdir(parents=True, exist_ok=True)
+              target = output / "jiuzhou-370-453.zip"
+              tmp = target.with_suffix(".tmp")
+              with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
+                  for row, raw in entries:
+                      if row["file"] != f"chapters/{row['chapter']:04}.txt":
+                          raise Blocked("invalid checkpoint filename")
+                      if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+                          raise Blocked("checkpoint hash mismatch")
+                      z.writestr(row["file"], raw)
+                  name = "jiuzhou-370-453.txt" if complete else f"jiuzhou-{START}-{nums[-1]}-partial.txt"
+                  z.writestr(name, b"\n\n".join(raw for row, raw in entries))
+                  z.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
+              with zipfile.ZipFile(tmp) as z:
+                  if z.testzip() is not None:
+                      raise Blocked("checkpoint ZIP CRC failure")
+                  for row, raw in entries:
+                      if hashlib.sha256(z.read(row["file"])).hexdigest() != row["sha256"]:
+                          raise Blocked("checkpoint ZIP hash mismatch")
+              os.replace(tmp, target)
+              print("Archive:", manifest["status"], count, "/", END - START + 1)
+              return target
+          
+          def archive_selftest():
+              from tempfile import TemporaryDirectory
+              def fixture(n):
+                  raw = (f"第{n}章\n\n" + ("測試文字" * 150) + f"\n{n}\n").encode()
+                  return ({"chapter": n, "source": CATALOG, "file": f"chapters/{n:04}.txt",
+                           "sha256": hashlib.sha256(raw).hexdigest()}, raw)
+              with TemporaryDirectory() as td:
+                  out = Path(td)
+                  assert write_archive([], out, "challenge") is None
+                  partial = write_archive([fixture(370), fixture(371)], out, "challenge")
+                  with zipfile.ZipFile(partial) as z:
+                      m = json.loads(z.read("manifest.json"))
+                      assert m["status"] == "partial" and m["count"] == 2
+                      assert m["missing"] == list(range(372, 454))
+                      assert "jiuzhou-370-371-partial.txt" in z.namelist()
+                      assert "jiuzhou-370-453.txt" not in z.namelist()
+                  try:
+                      write_archive([fixture(370), fixture(372)], out, "challenge")
+                  except Blocked:
+                      pass
+                  else:
+                      raise AssertionError("gap accepted")
+                  row, raw = fixture(370)
+                  try:
+                      write_archive([(row, raw + b"bad")], out, "challenge")
+                  except Blocked:
+                      pass
+                  else:
+                      raise AssertionError("corrupt payload accepted")
+                  complete = write_archive([fixture(n) for n in range(START, END+1)], out, None)
+                  with zipfile.ZipFile(complete) as z:
+                      m = json.loads(z.read("manifest.json"))
+                      assert m["status"] == "complete" and m["count"] == 84 and not m["missing"]
+                      assert "jiuzhou-370-453.txt" in z.namelist()
+              print("Archive selftests: PASS (empty, partial, gap, corrupt payload, complete)")
+          
           def main():
               global policy, delay
               rules = fetch(BASE + "/robots.txt", robots=True)
@@ -181,10 +262,9 @@ jobs:
               if any(not policy.can_fetch(v[0], AGENT) for v in links.values()):
                   raise Blocked("at least one requested chapter is disallowed by robots.txt")
               out = Path("private-staging")
-              out.mkdir(exist_ok=True)
+              entries = []
               hashes = set()
-              with zipfile.ZipFile(out / "jiuzhou-370-453.zip", "w", zipfile.ZIP_DEFLATED) as z:
-                  combined = []
+              try:
                   for n in range(START, END+1):
                       url, title = links[n]
                       body = chapter_text(fetch(url), n)
@@ -192,26 +272,27 @@ jobs:
                       if body_hash in hashes:
                           raise Blocked("duplicate chapter text: " + str(n))
                       hashes.add(body_hash)
-                      text = title + "\n\n" + body + "\n"
-                      raw = text.encode("utf-8")
-                      name = f"chapters/{n:04}.txt"
-                      z.writestr(name, raw)
-                      results.append({"chapter": n, "source": url, "file": name,
-                                      "sha256": hashlib.sha256(raw).hexdigest(),
-                                      "characters": len(body), "cjk_characters": len(CJK.findall(body))})
-                      combined.append(text)
-                  z.writestr("jiuzhou-370-453.txt", "\n\n".join(combined).encode())
-                  z.writestr("manifest.json", json.dumps({"source": CATALOG, "start": START, "end": END,
-                             "count": len(results), "chapters": results}, ensure_ascii=False, indent=2))
-              with zipfile.ZipFile(out / "jiuzhou-370-453.zip") as z:
-                  assert z.testzip() is None
-                  for item in results:
-                      assert hashlib.sha256(z.read(item["file"])).hexdigest() == item["sha256"]
-              assert len(results) == END-START+1
+                      raw = (title + "\n\n" + body + "\n").encode("utf-8")
+                      row = {"chapter": n, "source": url, "file": f"chapters/{n:04}.txt",
+                             "sha256": hashlib.sha256(raw).hexdigest(),
+                             "characters": len(body), "cjk_characters": len(CJK.findall(body))}
+                      entries.append((row, raw))
+                      results.append(row)
+              except Exception as exc:
+                  write_archive(entries, out, str(exc) if isinstance(exc, Blocked) else type(exc).__name__)
+                  raise
+              write_archive(entries, out, None)
           
           if __name__ == "__main__":
               try:
-                  parser_selftest()
+                  if sys.argv[1:] == ["--selftest"]:
+                      parser_selftest()
+                      archive_selftest()
+                      sys.exit(0)
+                  if sys.argv[1:]:
+                      raise Blocked("unknown arguments")
+                  if os.environ.get("TTKS_OPERATOR_AUTHORIZED") != "true":
+                      raise Blocked("live collection disabled pending site operator approval")
                   main()
               except Exception as exc:
                   print("STOP:", str(exc) if isinstance(exc, Blocked) else type(exc).__name__)
@@ -219,9 +300,21 @@ jobs:
                   sys.exit(1)
               print("Validated chapters:", len(results), "/", END-START+1)
           PY
-          python collect.py
-      - name: Encrypt archive for the requester
+          python collect.py --selftest
+      - name: Collect only with explicit site operator authorization
+        id: collect
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.site_access_confirmed == true }}
+        env:
+          TTKS_OPERATOR_AUTHORIZED: "true"
+        run: python collect.py
+      - name: Encrypt complete or partial checkpoint for requester
+        id: encrypt
+        if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
         run: |
+          if [ ! -f private-staging/jiuzhou-370-453.zip ]; then
+            echo "archive_ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           cat > recipient.pem <<'CERT'
           -----BEGIN CERTIFICATE-----
           MIIEOTCCAqGgAwIBAgIUOT5StoCLMlmNVDZ1HcOzJos27SYwDQYJKoZIhvcNAQEL
@@ -253,7 +346,9 @@ jobs:
           openssl cms -encrypt -binary -aes-256-cbc -outform DER -in private-staging/jiuzhou-370-453.zip -out encrypted-output/jiuzhou-370-453.zip.cms recipient.pem
           sha256sum encrypted-output/jiuzhou-370-453.zip.cms > encrypted-output/SHA256SUMS
           rm -rf private-staging
+          echo "archive_ready=true" >> "$GITHUB_OUTPUT"
       - name: Upload encrypted archive only
+        if: ${{ !cancelled() && steps.encrypt.outputs.archive_ready == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: jiuzhou-370-453-encrypted
