@@ -110,20 +110,61 @@ jobs:
                   raise Blocked("chapter heading mismatch: " + str(n))
               if any(re.fullmatch(r"(下一[頁页]|下[頁页])", " ".join(a.stripped_strings)) for a in soup.select("a")):
                   raise Blocked("unresolved page pagination: " + str(n))
-              nodes = soup.select(".content")
-              if len(nodes) != 1:
+              selectors = (".content", "#content", ".chapter_content", "#chapter_content",
+                           ".chapter-content", "#chaptercontent", ".read-content",
+                           "#readcontent", ".chapter-text", ".novel-content", "#novelcontent",
+                           ".read_content", ".chapter_body", "#chapter-body")
+              candidates = []
+              diagnostics = []
+              seen_nodes = set()
+              for selector in selectors:
+                  for node in soup.select(selector):
+                      if id(node) in seen_nodes:
+                          continue
+                      seen_nodes.add(id(node))
+                      clone = BeautifulSoup(str(node), "html.parser")
+                      for el in clone.select("script,style,iframe,noscript,nav,footer,.ads,.advertisement,button,form"):
+                          el.decompose()
+                      paragraphs = clone.select("p")
+                      lines = [" ".join(p.stripped_strings) for p in paragraphs] if paragraphs else list(clone.stripped_strings)
+                      lines = [x.strip() for x in lines if x.strip() and not any(
+                          marker in x for marker in ("本書首發 天天看小說", "本书首发 天天看小说", "任你挑 ,提供給你無錯章節"))]
+                      body = "\n\n".join(lines)
+                      compact = re.sub(r"\s+", "", body)
+                      count = len(CJK.findall(compact))
+                      diagnostics.append((selector, len(compact), count, len(paragraphs)))
+                      if len(compact) >= 400 and count >= 300 and count / max(len(compact), 1) >= .35:
+                          if not any(k in body.lower() for k in ("captcha", "verify you are human", "access denied", "login to read")):
+                              candidates.append((body, selector))
+              unique = {}
+              for body, selector in candidates:
+                  unique.setdefault(body, selector)
+              if len(unique) != 1:
+                  print("Body selector diagnostics:", n, diagnostics, "distinct candidates:", len(unique))
+                  if not diagnostics:
+                      print("No recognized containers; structural counts:",
+                            [(x.name, x.get("id"), x.get("class"), len(CJK.findall(x.get_text())))
+                             for x in soup.select("main,article,div[id],div[class]") if len(CJK.findall(x.get_text())) >= 300][:25])
                   raise Blocked("ambiguous chapter body: " + str(n))
-              node = nodes[0]
-              for el in node.select("script,style,iframe,noscript,nav,footer,.ads,.advertisement"):
-                  el.decompose()
-              lines = [" ".join(p.stripped_strings) for p in node.select("p")]
-              if not lines:
-                  lines = list(node.stripped_strings)
-              lines = [x.strip() for x in lines if x.strip()]
-              body = "\n\n".join(lines)
-              if len(CJK.findall(body)) < 300 or len(body) < 400:
-                  raise Blocked("chapter body too short: " + str(n))
+              body, selected = next(iter(unique.items()))
+              if n in (START, END):
+                  print("Validated body selector:", n, selected, "CJK:", len(CJK.findall(body)))
               return body
+          
+          def parser_selftest():
+              body = "測試文字" * 150
+              html = f"<h1>第370章</h1><div class='content'>navigation</div><div class='content'><p>{body}</p></div>"
+              assert chapter_text(html, START) == body
+              duplicate = f"<h1>第370章</h1><div class='content'><p>{body}</p></div><div id='content'><p>{body}</p></div>"
+              assert chapter_text(duplicate, START) == body
+              conflicting = f"<h1>第370章</h1><div class='content'><p>{body}</p></div><div id='content'><p>{'其他正文' * 150}</p></div>"
+              try:
+                  chapter_text(conflicting, START)
+              except Blocked:
+                  pass
+              else:
+                  raise AssertionError("ambiguous body accepted")
+              print("Parser selftests: PASS (multiple nodes, exact duplicate, conflicting bodies)")
           
           def main():
               global policy, delay
@@ -170,6 +211,7 @@ jobs:
           
           if __name__ == "__main__":
               try:
+                  parser_selftest()
                   main()
               except Exception as exc:
                   print("STOP:", str(exc) if isinstance(exc, Blocked) else type(exc).__name__)
