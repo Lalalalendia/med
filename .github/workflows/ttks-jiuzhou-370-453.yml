@@ -1,0 +1,220 @@
+name: TTKS authorized Jiuzhou 370-453
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/ttks-jiuzhou-370-453.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ttks-jiuzhou-370-453
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.head_ref == 'collect/ttks-jiuzhou-370-453-20261128' || github.ref_name == 'collect/ttks-jiuzhou-370-453-20261128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+      - name: Check robots and collect only authorized accessible chapters
+        run: |
+          cat > collect.py <<'PY'
+          import hashlib, json, os, re, sys, time, zipfile
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          import requests
+          from bs4 import BeautifulSoup
+          from protego import Protego
+          
+          BASE = "https://ttks.tw"
+          SLUG = "jiuzhouxianfushoutongzhina"
+          PREFIX = "/novel/chapters/" + SLUG + "/"
+          CATALOG = BASE + PREFIX + "index.html"
+          START, END = 370, 453
+          AGENT = "MED-AuthorizedArchive/1.0"
+          NUMBER = re.compile(r"第\s*(\d{1,5})\s*章")
+          CJK = re.compile(r"[\u3400-\u9fff]")
+          session = requests.Session()
+          session.headers.update({"User-Agent": AGENT, "Accept": "text/html,text/plain;q=0.9"})
+          policy = None
+          delay = 3.0
+          last_request = 0.0
+          results = []
+          
+          class Blocked(RuntimeError):
+              pass
+          
+          def fetch(url, robots=False):
+              global last_request
+              parsed = urlsplit(url)
+              if parsed.scheme != "https" or parsed.netloc != "ttks.tw":
+                  raise Blocked("external or insecure URL")
+              if not robots and (policy is None or not policy.can_fetch(url, AGENT)):
+                  raise Blocked("robots.txt does not authorize this URL")
+              time.sleep(max(0, delay - (time.monotonic() - last_request)))
+              last_request = time.monotonic()
+              with session.get(url, timeout=(10, 30), allow_redirects=False, stream=True) as resp:
+                  if resp.headers.get("cf-mitigated"):
+                      raise Blocked("challenge response; no bypass")
+                  if robots and resp.status_code in (404, 410):
+                      return None
+                  if resp.status_code != 200:
+                      raise Blocked("HTTP " + str(resp.status_code) + "; no retry/bypass")
+                  ctype = resp.headers.get("Content-Type", "").lower()
+                  if robots and "html" in ctype:
+                      raise Blocked("robots.txt returned HTML")
+                  if not robots and "html" not in ctype:
+                      raise Blocked("unexpected content type")
+                  data = bytearray()
+                  for chunk in resp.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data) > 5_000_000:
+                          raise Blocked("response exceeds size limit")
+                  if robots:
+                      return bytes(data).decode("utf-8-sig", errors="strict")
+                  return bytes(data)
+          
+          def catalog_links(html):
+              soup = BeautifulSoup(html, "html.parser")
+              links = {}
+              for a in soup.select("a[href]"):
+                  label = " ".join(a.stripped_strings)
+                  m = NUMBER.match(label)
+                  if not m:
+                      continue
+                  n = int(m.group(1))
+                  if not START <= n <= END:
+                      continue
+                  url = urljoin(CATALOG, a["href"])
+                  u = urlsplit(url)
+                  if u.scheme != "https" or u.netloc != "ttks.tw" or u.query or u.fragment:
+                      continue
+                  if not re.fullmatch(re.escape(PREFIX) + r"\d+\.html", u.path):
+                      continue
+                  if n in links and links[n][0] != url:
+                      raise Blocked("ambiguous chapter link " + str(n))
+                  links[n] = (url, label)
+              missing = sorted(set(range(START, END+1)) - links.keys())
+              if missing:
+                  raise Blocked("catalog missing chapter links: " + ",".join(map(str, missing)))
+              if len({v[0] for v in links.values()}) != END-START+1:
+                  raise Blocked("duplicate chapter URLs")
+              return links
+          
+          def chapter_text(html, n):
+              soup = BeautifulSoup(html, "html.parser")
+              titles = [" ".join(x.stripped_strings) for x in soup.select("h1,h2,title")]
+              if not any((m := NUMBER.search(t)) and int(m.group(1)) == n for t in titles):
+                  raise Blocked("chapter heading mismatch: " + str(n))
+              if any(re.fullmatch(r"(下一[頁页]|下[頁页])", " ".join(a.stripped_strings)) for a in soup.select("a")):
+                  raise Blocked("unresolved page pagination: " + str(n))
+              nodes = soup.select(".content")
+              if len(nodes) != 1:
+                  raise Blocked("ambiguous chapter body: " + str(n))
+              node = nodes[0]
+              for el in node.select("script,style,iframe,noscript,nav,footer,.ads,.advertisement"):
+                  el.decompose()
+              lines = [" ".join(p.stripped_strings) for p in node.select("p")]
+              if not lines:
+                  lines = list(node.stripped_strings)
+              lines = [x.strip() for x in lines if x.strip()]
+              body = "\n\n".join(lines)
+              if len(CJK.findall(body)) < 300 or len(body) < 400:
+                  raise Blocked("chapter body too short: " + str(n))
+              return body
+          
+          def main():
+              global policy, delay
+              rules = fetch(BASE + "/robots.txt", robots=True)
+              if rules is not None and rules.strip() and not re.search(r"(?im)^\s*(user-agent|sitemap|#)\s*[: ]", rules):
+                  raise Blocked("unrecognized robots.txt")
+              policy = Protego.parse(rules or "")
+              advertised_delay = policy.crawl_delay(AGENT)
+              if advertised_delay is not None:
+                  delay = max(delay, float(advertised_delay))
+              if delay > 12:
+                  raise Blocked("site crawl-delay exceeds this bounded run")
+              links = catalog_links(fetch(CATALOG))
+              if any(not policy.can_fetch(v[0], AGENT) for v in links.values()):
+                  raise Blocked("at least one requested chapter is disallowed by robots.txt")
+              out = Path("private-staging")
+              out.mkdir(exist_ok=True)
+              hashes = set()
+              with zipfile.ZipFile(out / "jiuzhou-370-453.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                  combined = []
+                  for n in range(START, END+1):
+                      url, title = links[n]
+                      body = chapter_text(fetch(url), n)
+                      body_hash = hashlib.sha256(body.encode()).hexdigest()
+                      if body_hash in hashes:
+                          raise Blocked("duplicate chapter text: " + str(n))
+                      hashes.add(body_hash)
+                      text = title + "\n\n" + body + "\n"
+                      raw = text.encode("utf-8")
+                      name = f"chapters/{n:04}.txt"
+                      z.writestr(name, raw)
+                      results.append({"chapter": n, "source": url, "file": name,
+                                      "sha256": hashlib.sha256(raw).hexdigest(),
+                                      "characters": len(body), "cjk_characters": len(CJK.findall(body))})
+                      combined.append(text)
+                  z.writestr("jiuzhou-370-453.txt", "\n\n".join(combined).encode())
+                  z.writestr("manifest.json", json.dumps({"source": CATALOG, "start": START, "end": END,
+                             "count": len(results), "chapters": results}, ensure_ascii=False, indent=2))
+              with zipfile.ZipFile(out / "jiuzhou-370-453.zip") as z:
+                  assert z.testzip() is None
+                  for item in results:
+                      assert hashlib.sha256(z.read(item["file"])).hexdigest() == item["sha256"]
+              assert len(results) == END-START+1
+          
+          if __name__ == "__main__":
+              try:
+                  main()
+              except Exception as exc:
+                  print("STOP:", str(exc) if isinstance(exc, Blocked) else type(exc).__name__)
+                  print("Verified before stop:", len(results), "/", END-START+1)
+                  sys.exit(1)
+              print("Validated chapters:", len(results), "/", END-START+1)
+          PY
+          python collect.py
+      - name: Encrypt archive for the requester
+        run: |
+          cat > recipient.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEOTCCAqGgAwIBAgIUOT5StoCLMlmNVDZ1HcOzJos27SYwDQYJKoZIhvcNAQEL
+          BQAwLDEqMCgGA1UEAwwhVFRLUyBhdXRob3JpemVkIGFyY2hpdmUgcmVjaXBpZW50
+          MB4XDTI2MTEyODEyNTgwOVoXDTI3MTEyODEyNTgwOVowLDEqMCgGA1UEAwwhVFRL
+          UyBhdXRob3JpemVkIGFyY2hpdmUgcmVjaXBpZW50MIIBojANBgkqhkiG9w0BAQEF
+          AAOCAY8AMIIBigKCAYEAruf5KaJABrGN15bvSHzsDdUg0eysGTu8G8Vup8wafFgD
+          wyGYH/xgWKgGzHpVw2vmyw10MEYrtslPRKUNqj0ksLx9ukPwU9WReqgqTDTkRLkp
+          akQjZ4PmRBLWrx1bDChXmuPR0oNayNlhZUqaGfUZ+dokLNEOrHJ4jn0nJVB18ry1
+          ianenlWk4bvg1wOwejDWAAvuTILoyxVkSoemO/EnRg/xtEXrbSZ7yZWgrR0NF3+7
+          oehh7UId17yTppDRM6mAW8MwmlZmcNyjM5ejCKOxwbAor6ScJPOyg7Mk8oNUpa+u
+          kdPY/PZA6qvtkbpsssUoUm8eyoNardsknasJHfTF1gCUeLsQIaoM9pQhf4sJUrli
+          WOGLxBU+y4B20ZD3HRpZRtUW/LZlgTkbHZBYXdfqQ87irLRvYzuvsXmhBeV1JWEE
+          L396W2lhwZldqguq+r04kF2oCQ4TEnmftPCvv50o/G3pOpoeKkc3gKSMXTrcDOWu
+          RJwkAEf5e0PrSMUt+bcxAgMBAAGjUzBRMB0GA1UdDgQWBBTWoQRgE+UFGC9LtD6P
+          6M/eiJ20PjAfBgNVHSMEGDAWgBTWoQRgE+UFGC9LtD6P6M/eiJ20PjAPBgNVHRMB
+          Af8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBgQBibaQ9MCs3E0evL1OqHaTKVpYy
+          CdqlXZU39tcuMxYItefaeJp+xeQUctHpm1RtpLsrEItsfvFDRU6rPhnSZbrqqNnF
+          HFX8H90MrZ+YlDRZiLsflcAXdm8P/MvbarNi9P/HDdiZ8z9sjKi17NEKlksTtNQU
+          Sd5HZBOtvTyRG0Ti+JLpjudg2h89ezlbQZU/9fDANhLfPIUfDkIFB2bW5QlokX91
+          nptrgcxCvA0gXBn2XPsQqPCEnfAalpEu+cLGRbzGlhSOkgLPl0m35cN8ZwJh+J2T
+          O+IgYAw4Ykl+w7W0htNHVo2XCNogsDc0vVvVyEttodCU40bksAfB1WrCfF9M3nal
+          3OP0oOvO72ZxT6gKiTGDsvU6pQQGNSnHRGkSjMDqaNhDSRWH78n5yB8BfbKlK9T7
+          atQTxtuZcARN/vpDLHui0mVB8vW/BSn35xDKXKmLKRFOeIl5a4k/TnPSdufLoz3+
+          J0tHvhHeyFdvU30uDxGpCZMNQ3d89MdsRzUeiQ0=
+          -----END CERTIFICATE-----
+          CERT
+          mkdir -p encrypted-output
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in private-staging/jiuzhou-370-453.zip -out encrypted-output/jiuzhou-370-453.zip.cms recipient.pem
+          sha256sum encrypted-output/jiuzhou-370-453.zip.cms > encrypted-output/SHA256SUMS
+          rm -rf private-staging
+      - name: Upload encrypted archive only
+        uses: actions/upload-artifact@v4
+        with:
+          name: jiuzhou-370-453-encrypted
+          path: encrypted-output/
+          retention-days: 7
+          if-no-files-found: error
