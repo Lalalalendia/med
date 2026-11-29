@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-11-28T10:50:55+00:00
+Run: 2026-11-29T10:56:58+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-11-28T10:50:55+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `120232` [The Real Heiress is a Professional Fun-seeker](https://wtr-lab.com/en/novel/120232/the-real-heiress-is-a-professional-fun-seeker) — catalog
-- **wtr-lab** `118925` [I'm Dressed As a Man, and I'm Flirting Away!](https://wtr-lab.com/en/novel/118925/im-dressed-as-a-man-and-im-flirting-away) — catalog
-- **wtr-lab** `119273` [After Seeing Through My Crossdressing, My Senior Sister Treats Me Even Better](https://wtr-lab.com/en/novel/119273/after-seeing-through-my-crossdressing-my-senior-sister-treats-me-even-better) — catalog
-- **wtr-lab** `120330` [Comprehensive Comics: Collecting Treasures from the Type Moon](https://wtr-lab.com/en/novel/120330/comprehensive-comics-collecting-treasures-from-the-type-moon) — catalog
-- **wtr-lab** `120171` [Zongman: Everyone's a Loser and They've All Been Set on My Side After Their Rebirth!](https://wtr-lab.com/en/novel/120171/zongman-everyones-a-loser-and-theyve-all-been-set-on-my-side-after-their-rebirth) — catalog
-- **wtr-lab** `119329` [Master, Disciple Thinks of Deceiving You Every Night](https://wtr-lab.com/en/novel/119329/master-disciple-thinks-of-deceiving-you-every-night) — catalog
-- **wtr-lab** `120140` [A Commander of the Undying Witches](https://wtr-lab.com/en/novel/120140/a-commander-of-the-undying-witches) — catalog
-- **wtr-lab** `120211` [RE: Zero, Subaru Natsuki Returns from SAO](https://wtr-lab.com/en/novel/120211/re-zero-subaru-natsuki-returns-from-sao) — catalog
-- **wtr-lab** `119911` [I'm a Beast in All the Realms](https://wtr-lab.com/en/novel/119911/im-a-beast-in-all-the-realms) — catalog
-- **wtr-lab** `120224` [I, an American Ace Detective, am Good at Emptying the Magazine!](https://wtr-lab.com/en/novel/120224/i-an-american-ace-detective-am-good-at-emptying-the-magazine) — catalog
-- **mtl-novel** `beyond-the-celestial-canopy-lay-the-primordial-wilderness` [Beyond the Celestial Canopy Lay the Primordial Wilderness](https://mtl-novel.com/novel/beyond-the-celestial-canopy-lay-the-primordial-wilderness/) — catalog
-- **mtl-novel** `villain-invincible-starts-from-taking-the-protagonists-master-as-a-servant` [Villain: Invincible Starts from Taking the Protagonist’s Master As a Servant](https://mtl-novel.com/novel/villain-invincible-starts-from-taking-the-protagonists-master-as-a-servant/) — catalog
-- **mtl-novel** `american-tycoon-1998` [American Tycoon 1998](https://mtl-novel.com/novel/american-tycoon-1998/) — catalog
-- **mtl-novel** `back-to-the-70s-marrying-a-soldier-and-becoming-a-tycoon-with-a-hidden-space` [Back to the ’70s: Marrying a Soldier and Becoming a Tycoon with a Hidden Space](https://mtl-novel.com/novel/back-to-the-70s-marrying-a-soldier-and-becoming-a-tycoon-with-a-hidden-space/) — catalog
-- **mtl-novel** `douluo-dalu-martial-soul-with-double-pupils-devouring-mountains-and-rivers` [Douluo Dalu: Martial Soul with Double Pupils, Devouring Mountains and Rivers](https://mtl-novel.com/novel/douluo-dalu-martial-soul-with-double-pupils-devouring-mountains-and-rivers/) — catalog
-- **mtl-novel** `douluo-dalu-three-legendary-women-arrive-in-the-modern-world-their-every-move-is-livestreamed-to-douluos-three-eras` [Douluo Dalu: Three Legendary Women Arrive in the Modern World, Their Every Move is Livestreamed to Douluo’s Three Eras](https://mtl-novel.com/novel/douluo-dalu-three-legendary-women-arrive-in-the-modern-world-their-every-move-is-livestreamed-to-douluos-three-eras/) — catalog
-- **mtl-novel** `feng-hao-douluo-you-broke-off-the-engagement-i-chose-the-cat-why-are-you-crying` [Feng Hao Douluo, You Broke Off the Engagement, I Chose the Cat, Why are You Crying?](https://mtl-novel.com/novel/feng-hao-douluo-you-broke-off-the-engagement-i-chose-the-cat-why-are-you-crying/) — catalog
-- **mtl-novel** `douluo-peerless-i-awakened-superman-as-my-martial-soul-a-future-qian-renxue-exposes-tang-sans-secrets-to-the-world` [Douluo Peerless: I Awakened Superman As My Martial Soul, a Future Qian Renxue Exposes Tang San’s Secrets to the World](https://mtl-novel.com/novel/douluo-peerless-i-awakened-superman-as-my-martial-soul-a-future-qian-renxue-exposes-tang-sans-secrets-to-the-world/) — catalog
-- **mtl-novel** `douluo-blue-and-silver-twins-tang-san-respects-me-like-a-father` [Douluo: Blue and Silver Twins, Tang San Respects Me Like a Father](https://mtl-novel.com/novel/douluo-blue-and-silver-twins-tang-san-respects-me-like-a-father/) — catalog
-- **mtl-novel** `transmigrated-to-the-70s-sold-off-as-a-fool-she-struck-it-rich` [Transmigrated to the ’70s: Sold Off As a Fool, She Struck It Rich!](https://mtl-novel.com/novel/transmigrated-to-the-70s-sold-off-as-a-fool-she-struck-it-rich/) — catalog
+- **wtr-lab** `120395` [After Transmigrating Into a Book, I Accidentally Won Over My Senior Brother Who Follows the Path of Heartlessness](https://wtr-lab.com/en/novel/120395/after-transmigrating-into-a-book-i-accidentally-won-over-my-senior-brother-who-follows-the-path-of-heartlessness) — catalog
+- **wtr-lab** `120410` [Crossover Anime: Another World, Starting from Grand Blue](https://wtr-lab.com/en/novel/120410/crossover-anime-another-world-starting-from-grand-blue) — catalog
+- **wtr-lab** `120447` [Stepping Into the Wilderness with a Beast Taming System](https://wtr-lab.com/en/novel/120447/stepping-into-the-wilderness-with-a-beast-taming-system) — catalog
+- **wtr-lab** `120455` [You're Saying Magic School is Getting Another Dumbledore?](https://wtr-lab.com/en/novel/120455/youre-saying-magic-school-is-getting-another-dumbledore) — catalog
+- **wtr-lab** `120426` [In Her Second Playthrough, Togawa Sakiko Doesn't Want to Become a God](https://wtr-lab.com/en/novel/120426/in-her-second-playthrough-togawa-sakiko-doesnt-want-to-become-a-god) — catalog
+- **wtr-lab** `120358` [Daring to Seek Immortality for Eighty Thousand Years](https://wtr-lab.com/en/novel/120358/daring-to-seek-immortality-for-eighty-thousand-years) — catalog
+- **wtr-lab** `120434` [Beast Taming Daily Life: Starting with Playing a Genius](https://wtr-lab.com/en/novel/120434/beast-taming-daily-life-starting-with-playing-a-genius) — catalog
+- **wtr-lab** `120396` [No Way! The Love-struck Ceo Insists on Flaunting His Affection](https://wtr-lab.com/en/novel/120396/no-way-the-love-struck-ceo-insists-on-flaunting-his-affection) — catalog
+- **wtr-lab** `120411` [The Fourth Cataclysm in the Apocalypse](https://wtr-lab.com/en/novel/120411/the-fourth-cataclysm-in-the-apocalypse) — catalog
+- **wtr-lab** `119244` [Giant Hero World: Run, Zero—your Brother’s Caused Trouble Again!](https://wtr-lab.com/en/novel/119244/giant-hero-world-run-zero-your-brothers-caused-trouble-again) — catalog
+- **mtl-novel** `collapse-star-dome-warhammer` [Collapse Star Dome Warhammer](https://mtl-novel.com/novel/collapse-star-dome-warhammer/) — catalog
+- **mtl-novel** `naruto-only-children-make-choices-i-want-them-all` [Naruto: Only Children Make Choices, I Want Them All!](https://mtl-novel.com/novel/naruto-only-children-make-choices-i-want-them-all/) — catalog
+- **mtl-novel** `soul-land-i-awakened-the-ruce-king-martial-soul-starlight-rus-king-master-of-the-tides` [Soul Land: I Awakened the Ruce King Martial Soul, Starlight Rus King, Master of the Tides](https://mtl-novel.com/novel/soul-land-i-awakened-the-ruce-king-martial-soul-starlight-rus-king-master-of-the-tides/) — catalog
+- **mtl-novel** `elf-starting-from-finding-an-egg` [Elf: Starting from Finding an Egg](https://mtl-novel.com/novel/elf-starting-from-finding-an-egg/) — catalog
+- **mtl-novel** `naruto-starting-from-establishing-a-ninja-country-overseas-slaying-through-the-ninja-world` [Naruto: Starting from Establishing a Ninja Country Overseas, Slaying Through the Ninja World](https://mtl-novel.com/novel/naruto-starting-from-establishing-a-ninja-country-overseas-slaying-through-the-ninja-world/) — catalog
+- **mtl-novel** `rebirth-with-unlimited-resources-lead-the-family-to-the-top` [Rebirth with Unlimited Resources, Lead the Family to the Top](https://mtl-novel.com/novel/rebirth-with-unlimited-resources-lead-the-family-to-the-top/) — catalog
+- **mtl-novel** `douluo-just-became-a-demigod-and-was-exposed-by-the-heaven` [Douluo: Just Became a Demigod, and Was Exposed by the Heaven](https://mtl-novel.com/novel/douluo-just-became-a-demigod-and-was-exposed-by-the-heaven/) — catalog
+- **mtl-novel** `nine-provinces-wind-and-thunder` [Nine Provinces: Wind and Thunder](https://mtl-novel.com/novel/nine-provinces-wind-and-thunder/) — catalog
+- **mtl-novel** `hogwarts-starting-with-a-max-level-blackflame` [Hogwarts: Starting with a Max-level Blackflame](https://mtl-novel.com/novel/hogwarts-starting-with-a-max-level-blackflame/) — catalog
+- **mtl-novel** `hogwarts-learning-panel` [Hogwarts Learning Panel](https://mtl-novel.com/novel/hogwarts-learning-panel/) — catalog
