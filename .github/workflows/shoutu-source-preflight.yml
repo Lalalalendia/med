@@ -1,0 +1,125 @@
+name: MED Shoutu 1-806 source preflight
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/shoutu-source-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: med-shoutu-source-preflight
+  cancel-in-progress: false
+jobs:
+  source-preflight:
+    if: github.head_ref == 'collect/shoutu-1-806-20261130' || github.ref_name == 'collect/shoutu-1-806-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check direct access without collecting or publishing text
+        run: |
+          python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+          python - <<'PY'
+          import re, time
+          from urllib.parse import urljoin, urlsplit
+          import requests
+          from bs4 import BeautifulSoup
+          from protego import Protego
+
+          base = 'https://gzjkoa.com'
+          catalog = base + '/shu/nsor.html'
+          agent = 'MED-AuthorizedArchive/1.0'
+          session = requests.Session()
+          session.headers.update({'User-Agent': agent, 'Accept': 'text/html,text/plain;q=0.9'})
+          policy = None
+          delay = 3.0
+          last = 0.0
+
+          def stop(reason):
+              raise SystemExit('STOP: ' + reason)
+
+          def get(url, robots=False):
+              global last
+              u = urlsplit(url)
+              if u.scheme != 'https' or u.netloc != 'gzjkoa.com' or u.query or u.fragment:
+                  stop('unexpected URL')
+              if not robots and (policy is None or not policy.can_fetch(url, agent)):
+                  stop('robots.txt disallows requested URL')
+              time.sleep(max(0, delay - (time.monotonic() - last)))
+              last = time.monotonic()
+              try:
+                  with session.get(url, timeout=(10, 25), stream=True, allow_redirects=False) as r:
+                      print('HTTP', r.status_code, u.path, flush=True)
+                      if r.headers.get('cf-mitigated'):
+                          stop('challenge; no bypass')
+                      if robots and r.status_code in (404, 410):
+                          return None
+                      if r.status_code != 200:
+                          stop('non-200 response; no redirects, retries or bypass')
+                      content_type = r.headers.get('Content-Type', '').lower()
+                      if robots and 'html' in content_type:
+                          stop('robots returned HTML')
+                      if not robots and 'html' not in content_type:
+                          stop('unexpected content type')
+                      data = bytearray()
+                      for chunk in r.iter_content(65536):
+                          data.extend(chunk)
+                          if len(data) > 4000000:
+                              stop('response exceeded preflight size limit')
+                      return bytes(data)
+              except requests.RequestException as exc:
+                  stop('network error: ' + type(exc).__name__)
+
+          rules = get(base + '/robots.txt', robots=True)
+          try:
+              rule_text = (rules or b'').decode('utf-8-sig', errors='strict')
+          except UnicodeError:
+              stop('invalid robots encoding')
+          if rule_text.strip() and not re.search(r'(?im)^\s*(user-agent|sitemap|#)\s*[: ]', rule_text):
+              stop('unrecognized robots format')
+          policy = Protego.parse(rule_text)
+          crawl_delay = policy.crawl_delay(agent)
+          if crawl_delay is not None:
+              delay = max(delay, float(crawl_delay))
+          if delay > 15:
+              stop('crawl delay outside bounded preflight')
+
+          def checked_page(url):
+              raw = get(url)
+              soup = BeautifulSoup(raw, 'html.parser')
+              visible = soup.get_text(' ', strip=True)
+              markers = (
+                  '\u9875\u9762\u5185\u5bb9\u6b63\u5728\u5ba1\u6838\u4e2d',
+                  '\u5f53\u524d\u9875\u9762\u6682\u4e0d\u4e88\u5c55\u793a',
+                  '\u8bf7\u5148\u767b\u5f55', '\u8bf7\u8d2d\u4e70\u540e\u9605\u8bfb',
+                  'verify you are human', 'access denied', 'just a moment'
+              )
+              compact = re.sub(r'\s+', '', visible.lower())
+              if any(re.sub(r'\s+', '', marker) in compact for marker in markers):
+                  stop('page reports review, access restriction, or challenge; no bypass')
+              return soup
+
+          soup = checked_page(catalog)
+          links = {}
+          for a in soup.select('a[href]'):
+              u = urlsplit(urljoin(catalog, a['href']))
+              if u.scheme != 'https' or u.netloc != 'gzjkoa.com' or u.query or u.fragment:
+                  continue
+              m = re.fullmatch(r'/shu/nsor/(\d+)\.html', u.path)
+              if m:
+                  n = int(m.group(1))
+                  if 1 <= n <= 806:
+                      links[n] = u.geturl()
+          missing = sorted(set(range(1, 807)) - links.keys())
+          print('Catalog numbered links:', len(links), '/ 806')
+          if missing:
+              print('Missing chapter numbers:', missing[:40])
+              stop('catalog incomplete or numbering requires inspection')
+          for n in (1, 403, 806):
+              page = checked_page(links[n])
+              headings = page.select('h1,h2,title')
+              if not headings:
+                  stop('chapter heading absent')
+              print('Chapter', n, 'direct access passed; content not persisted')
+          print('PREFLIGHT PASS: access only, not chapter completeness or archive acceptance')
+          PY
