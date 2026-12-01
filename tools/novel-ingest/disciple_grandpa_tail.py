@@ -2,7 +2,7 @@
 """Operator-attested export from accessible public chapter pages.
 
 No authentication, challenge solving, hidden text recovery, or rate limit bypass.
-Raw content stays in an encrypted runner artifact, never in the repository.
+Raw content stays on the runner; the workflow publishes only an encrypted artifact.
 The 21ba catalog is metadata only because its sampled body contains unrelated prose.
 The gzjkoa catalog is metadata only; the site has displayed a review restriction.
 TTKS is provisional: textual corruption and completeness need independent review.
@@ -25,7 +25,7 @@ TTKS = "https://ttks.tw/novel/chapters/wocaishitudimendesuishenlaoyeye/index.htm
 BA = "https://21ba.com/book/4714/"
 GZ = "https://www.gzjkoa.com/shu/us.html"
 INDEXES = (
-    ("ttks", TTKS, r"/novel/chapters/wocaishitudimendesuishenlaoyeye/\d+\.html"),
+    ("ttks", TTKS, r"/novel/chapters/wocaishitudimendesuishenlaoyeye/(?!index\.html$)[A-Za-z0-9_-]+\.html"),
     ("21ba", BA, r"/read/4714/\d+\.html"),
     ("gzjkoa", GZ, r"/shu/us/\d+\.html"),
 )
@@ -73,7 +73,7 @@ def catalog(name, html, index, path_pattern):
             continue
         # The newest-chapters teaser precedes the chronological index.
         if not started:
-            if "我成老" not in title or not TITLE.match(title):
+            if "我成老" not in title or not re.match(r"^第(?:一|1)章", title):
                 continue
             started = True
         if url in seen:
@@ -173,6 +173,8 @@ def selftest():
     h = '<a href="460.html">第450章 last</a><a href="1.html">第一章 我成老爺爺了？</a><a href="409.html">第399章 彳亍</a><a href="410.html">第400章 test</a>'
     rows = catalog("ttks", h, TTKS, INDEXES[0][2])
     assert sorted(rows) == [399, 400]
+    assert rows[399]["url"].endswith("/409.html")
+    assert digest("甲") != digest("乙")
     body, count, _ = extract('<h1>第399章 彳亍</h1><article><p>' + '測試內容'*300 + '</p><p hidden>不應輸出</p></article>', 399, "第399章 彳亍")
     assert count == 1200 and "不應輸出" not in body
     for invalid in ("<h1>第398章 彳亍</h1>", "<h1>第399章 彳亍</h1><p>短</p>", "<h1>第399章 彳亍</h1><p>当前页面暂不予展示</p>"):
