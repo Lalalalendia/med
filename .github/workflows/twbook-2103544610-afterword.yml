@@ -1,0 +1,120 @@
+name: TWBook 2103544610 afterword and final assembly
+
+on:
+  push:
+    branches:
+      - feat/twbook-2103544610-850-end
+    paths:
+      - ".github/workflows/twbook-2103544610-afterword.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download original chapter archive
+        uses: actions/download-artifact@v4
+        with:
+          name: twbook-2103544610-850-end
+          run-id: 46763377456
+          github-token: ${{ github.token }}
+          path: out/final
+      - name: Install existing parser dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 pytest
+      - name: Validate archive and collect author afterword
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import sys
+          from dataclasses import asdict
+          from pathlib import Path
+          import requests
+          sys.path.insert(0, "tools/twbook-public")
+          import fetch_twbook as tw
+
+          root = Path("out/final")
+          original = root / "combined.txt"
+          rows = [json.loads(line) for line in (root / "manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+          cat = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
+          assert [r["printed"] for r in rows] == list(range(850, 1001))
+          assert len(cat) == 1001 and cat[-2]["printed"] == 1000
+          assert "本書完" in cat[-2]["catalog_title"]
+          last = cat[-1]
+          assert last["printed"] == 0 and last["catalog_title"] == "第0000章 完結感言"
+          assert last["url"] == "https://www.twbook.cc/2103544610/1001.html"
+          digest = lambda b: hashlib.sha256(b).hexdigest()
+          assert digest(original.read_bytes()) == "6f9674193c7b0194ab3e4deeae241b2ef2010ad3a6b0fa6ea173f00a21efc7fd"
+          bodies = []
+          hashes = set()
+          for row in rows:
+              header, body = (root / row["file"]).read_text(encoding="utf-8").split("\n\n", 1)
+              body = body.strip()
+              h = digest(body.encode("utf-8"))
+              assert h == row["body_sha256"] and h not in hashes
+              assert row["audit_status"] == "ok" and not tw.hangul_count(body) and len(body) == row["chars"]
+              hashes.add(h)
+              assert f"Source: {row['url']}" in header.splitlines()
+              bodies.append(f"Chapter: {row['printed']}\nSource: {row['url']}\nCN-Title: {row['title'] or row['catalog_title']}\n\n{body}")
+          separator = "\n\n" + "=" * 72 + "\n\n"
+          assert original.read_text(encoding="utf-8") == separator.join(bodies) + "\n"
+          report = json.loads((root / "audit.json").read_text(encoding="utf-8"))
+          assert report["problems"] == ["Catalog order inconsistent: chapters below 850 appear after the starting chapter."]
+          report["numbered_chapters_complete"] = True
+          report["novel_ending_confirmed"] = True
+          report["catalog_anomaly_explained"] = "The author afterword is numbered 0000, not a missing or misordered story chapter."
+          report["afterword_complete"] = False
+          report["problems"] = []
+          report["complete"] = False
+
+          session = requests.Session()
+          session.headers.update({"User-Agent": tw.DEFAULT_USER_AGENT,
+                                  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                                  "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.5"})
+          result = tw.fetch_twbook_chapter(session, last["url"], 1001, root, tw.load_mapping(tw.DEFAULT_MAPPING), 20, False, 6)
+          report["afterword_result"] = asdict(result)
+          try:
+              if result.status != "ok" or result.unknown_total or not result.file:
+                  raise ValueError(f"Afterword unavailable: {result.status}: {result.note}")
+              header, body = (root / result.file).read_text(encoding="utf-8").split("\n\n", 1)
+              body = body.strip()
+              h = digest(body.encode("utf-8"))
+              if h in hashes or tw.hangul_count(body) or len(body) != result.chars:
+                  raise ValueError("Afterword integrity check failed")
+              if f"Source: {last['url']}" not in header.splitlines():
+                  raise ValueError("Afterword source mismatch")
+              if result.title and "第" in result.title and not any(s in result.title for s in ("0000", "完結感言", "完结感言")):
+                  raise ValueError("Afterword title mismatch")
+              extra = f"Author afterword\nSource: {last['url']}\nCN-Title: {last['catalog_title']}\n\n{body}"
+              (root / "afterword.txt").write_text(extra + "\n", encoding="utf-8")
+              (root / "combined-with-afterword.txt").write_text(separator.join(bodies + [extra]) + "\n", encoding="utf-8")
+              report["afterword_complete"] = True
+              report["afterword_sha256"] = h
+              report["combined_with_afterword_sha256"] = digest((root / "combined-with-afterword.txt").read_bytes())
+              report["complete"] = True
+              report["validated_extra_entries"] = 1
+              report["body_characters_with_afterword"] = report["body_characters"] + len(body)
+          except (ValueError, OSError) as exc:
+              report["problems"].append(str(exc))
+          (root / "final-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          if not report["complete"]:
+              raise SystemExit(1)
+          PY
+      - name: Upload final verified corpus
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twbook-2103544610-final
+          path: out/final/**
+          if-no-files-found: warn
+          retention-days: 7
