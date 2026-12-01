@@ -150,12 +150,27 @@ def scan(delay, max_pages):
                     result["pages"].append(row)
                     break
                 row.update(inspect(response.text, number))
+                if row["state"] == "short_or_unverified":
+                    # Inspect only short HTTP-200 responses for explicit access gates.
+                    # Never save the body or treat a gate/placeholder as a chapter.
+                    visible = " ".join(soup.stripped_strings)
+                    markers = {
+                        "login": ("請先登錄", "请先登录", "請先登入"),
+                        "paid": ("請購買", "请购买", "付費閱讀", "付费阅读",
+                                 "VIP章節", "VIP章节", "尚未解鎖", "尚未解锁"),
+                        "subscription": ("請訂閱", "请订阅", "訂閱后", "订阅后"),
+                        "permission": ("沒有權限", "没有权限", "無權閱讀", "无权阅读"),
+                    }
+                    matched = sorted(key for key, labels in markers.items()
+                                     if any(label in visible for label in labels))
+                    if matched:
+                        row.update({"state": "restricted_content", "access_markers": matched})
                 row["split_urls"] = detect_split_links(response.text, number, response.url)
                 if row["split_urls"]:
                     row["state"] = "possible_split_page"
                 result["pages"].append(row)
                 print(f"p{locator} chapter={number} state={row['state']} CJK={row.get('cjk_chars', 0)}", flush=True)
-                if row["state"] != "readable":
+                if row["state"] not in {"readable", "short_or_unverified"}:
                     break
             except requests.RequestException as error:
                 row.update({"state": "network_error", "error_type": type(error).__name__,

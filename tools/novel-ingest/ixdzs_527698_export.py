@@ -28,6 +28,9 @@ from ixdzs_527698_probe import (
 )
 
 START, END = 1, 20
+EXPECTED_BOOK_TITLE = "在漫威当大忽悠的那些年"
+NOTICE_LOCATOR = 66
+NOTICE_TITLE = EXPECTED_BOOK_TITLE + " 上架感言"
 
 
 def parse_chapter(html, number, current_url):
@@ -92,6 +95,12 @@ def fetch_all(start, end, delay, session, first_locator, last_locator):
         soup = BeautifulSoup(page.text, "html.parser")
         heading_el = soup.select_one("h1") or soup.title
         heading = heading_el.get_text(" ", strip=True) if heading_el else ""
+        normalized = " ".join(heading.split())
+        if not normalized.startswith(EXPECTED_BOOK_TITLE):
+            raise ValueError(f"Book identity mismatch at p{locator}")
+        if locator == NOTICE_LOCATOR and normalized == NOTICE_TITLE:
+            print(f"p{locator}: verified author notice excluded from numbered chapters", flush=True)
+            continue
         match = NUM.search(heading)
         if not match:
             raise ValueError(f"Chapter number unavailable at p{locator}: {heading[:100]}")
@@ -130,7 +139,11 @@ def write_zip(records, out_dir):
     if missing:
         raise ValueError(f"Missing printed chapters in export: {missing}")
     locators = [r["url_number"] for r in records]
-    if locators != list(range(min(locators), max(locators) + 1)):
+    # The only allowed non-numbered locator is the notice independently verified
+    # by fetch_all before skipping it. Unknown gaps remain errors.
+    notices = [p for p in (NOTICE_LOCATOR,) if min(locators) < p < max(locators)
+               and p not in locators]
+    if locators != [p for p in range(min(locators), max(locators) + 1) if p not in notices]:
         raise ValueError("Nonconsecutive physical pages")
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / f"ixdzs-527698-{START}-{END}-cn.zip"
@@ -145,7 +158,9 @@ def write_zip(records, out_dir):
         zipped.writestr("combined.txt", "\n\n".join(combined))
         zipped.writestr("manifest.json", json.dumps({
             "source": INDEX, "start": START, "end": END,
-            "physical_pages": len(records), "unique_chapter_numbers": len(numbered),
+            "physical_pages": len(records) + len(notices),
+            "author_notice_locators": notices,
+            "unique_chapter_numbers": len(numbered),
             "duplicate_numbered_pages": len(records) - len(numbered),
             "missing_printed_ordinals": sorted(wanted - numbered),
             "number_regressions": [r["url_number"] for r in records if r["number_regression"]],
@@ -218,7 +233,7 @@ def selftest():
 
 
 
-def discover_latest(session, delay):
+def discover_latest(session, delay, requested_end=None):
     """Find actual locator boundaries despite an index missing middle chapters."""
     rp = check_robots(session)
     res = session.get(INDEX, timeout=(8, 25))
@@ -229,7 +244,10 @@ def discover_latest(session, delay):
     catalog = extract_catalog(res.text, res.url, START, 999999)
     if not catalog:
         raise ValueError("No numbered chapters in source catalog")
-    end = max(catalog)
+    latest = max(catalog)
+    end = latest if requested_end is None else requested_end
+    if end not in catalog or end > latest:
+        raise ValueError("Requested endpoint is not listed in source catalogue")
     if end < START or end - START + 1 > 3000:
         raise ValueError("Invalid final numbered chapter")
     prefix = backfill_missing_prefix(session, rp, catalog, START, min(catalog), delay)
@@ -242,7 +260,7 @@ def discover_latest(session, delay):
     print("DISCOVERED", {"start_chapter": START, "first_url": first_locator,
                          "last_chapter": end, "last_url": last_locator,
                          "catalog_count": len(catalog), "prefix": prefix}, flush=True)
-    return end, first_locator, last_locator
+    return end, first_locator, last_locator, latest
 
 def main():
     global END
@@ -267,16 +285,14 @@ def main():
     session = requests.Session()
     session.headers["User-Agent"] = UA
     try:
-        found_end, first_locator, last_locator = discover_latest(session, args.delay)
-        END = args.end if args.end is not None else found_end
-        if END != found_end:
-            raise ValueError("Use the full discovered range; partial export is not supported")
+        END, first_locator, last_locator, latest = discover_latest(session, args.delay, args.end)
         records = fetch_all(START, END, args.delay, session, first_locator, last_locator)
         archive = write_zip(records, args.out)
         report = {"source": INDEX, "start": START, "end": END, "count": len(records),
                   "distinct_numbers": len({r["number"] for r in records}),
                   "missing_printed_ordinals": sorted(set(range(START, END + 1)) - {r["number"] for r in records}),
-                  "archive": archive.name, "completed": True, "rights_confirmed": True}
+                  "archive": archive.name, "completed": True, "rights_confirmed": True,
+                  "latest_catalog_chapter": latest, "complete_book": END == latest}
         (args.out / "status.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
         print("COMPLETE", len(records), str(archive))
     except Exception as error:
