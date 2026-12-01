@@ -1,0 +1,76 @@
+name: Disciple Grandpa chapters 399-499 collection
+
+on:
+  push:
+    branches: [collect/disciple-grandpa-399-499]
+    paths:
+      - "tools/novel-ingest/disciple_grandpa_*"
+      - ".github/workflows/disciple-grandpa-tail.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: disciple-grandpa-tail
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install public-page parser dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Offline parser fixtures
+        run: python tools/novel-ingest/disciple_grandpa_tail.py --selftest
+      - name: Validate recipient
+        run: openssl x509 -in tools/novel-ingest/disciple_grandpa_recipient.pem -checkend 0 -noout
+      - name: Operator-attested collection (no access bypass)
+        run: |
+          python tools/novel-ingest/disciple_grandpa_tail.py \
+            --rights-confirmed --out out/disciple-grandpa
+      - name: Encrypt provisional archive; exclude all plaintext from artifacts
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p out/disciple-grandpa/export
+          archive=out/disciple-grandpa/private/chapters-399-499-provisional.zip
+          if test -f "$archive"; then
+            openssl cms -encrypt -binary -aes-256-gcm \
+              -in "$archive" -outform DER \
+              -out out/disciple-grandpa/export/chapters-399-499-provisional.zip.cms \
+              tools/novel-ingest/disciple_grandpa_recipient.pem
+            (cd out/disciple-grandpa/export && sha256sum *.cms > SHA256SUMS)
+          fi
+          rm -rf out/disciple-grandpa/private
+      - name: Upload metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disciple-grandpa-399-499-receipts
+          path: out/disciple-grandpa/manifest.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload encrypted provisional archive
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disciple-grandpa-399-499-encrypted
+          path: out/disciple-grandpa/export/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Reject incomplete result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("out/disciple-grandpa/manifest.json").read_text())
+          print("PROVISIONAL:", m["collected_provisional"], "/", m["expected"])
+          print("MISSING OR UNVERIFIED:", m["missing_or_unverified"])
+          if not m["verified_complete"]:
+              raise SystemExit("Full verified collection not established")
+          PY
