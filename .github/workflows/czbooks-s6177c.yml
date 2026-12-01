@@ -1,0 +1,63 @@
+name: CZBooks s6177c 140-233 metadata verification
+on:
+  pull_request:
+    paths:
+      - "tools/novel-ingest/czbooks_s6177c*.py"
+      - ".github/workflows/czbooks-s6177c.yml"
+  workflow_dispatch:
+    inputs:
+      rights_confirmed:
+        description: "I hold the necessary reproduction and artifact-sharing rights for this title"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python tools/novel-ingest/czbooks_s6177c.py --selftest
+      - run: python tools/novel-ingest/czbooks_s6177c_export.py --selftest
+      - run: python tools/novel-ingest/czbooks_s6177c.py --delay 2 --out out/s6177c
+      - name: Summarize
+        if: always()
+        run: |
+          if [ -f out/s6177c/summary.md ]; then
+            cat out/s6177c/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s6177c-140-233-metadata
+          path: out/s6177c/
+          if-no-files-found: warn
+          retention-days: 14
+  permitted-export:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.rights_confirmed == true }}
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - uses: actions/download-artifact@v4
+        with:
+          name: s6177c-140-233-metadata
+          path: staging/s6177c
+      - run: python tools/novel-ingest/czbooks_s6177c_export.py --rights-confirmed --receipt staging/s6177c/manifest.json --out out/s6177c-export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s6177c-140-233-cn
+          path: out/s6177c-export/s6177c-140-233-cn.zip
+          if-no-files-found: error
+          retention-days: 7
