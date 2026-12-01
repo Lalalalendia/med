@@ -1,11 +1,19 @@
-# IXDZS 527698 — Warning: This Is Not a Game
+# IXDZS 527698 — 在漫威当大忽悠的那些年
 
-Status: METADATA_WORKFLOW_PREPARED / RAW_NOT_COLLECTED
+Status: SOURCE_IDENTITY_CORRECTED / METADATA_CENSUS_PENDING / EXPORT_HOLD
 
 Requested source: https://ixdzs8.com/read/527698/
-Rulate: https://tl.rulate.ru/book/204345
-Working identity: 注意，这不是游戏; expected 233 numbered chapters, not independently verified at the requested source.
+Verified work identity from chapter page headings: 在漫威当大忽悠的那些年 (not 注意，这不是游戏).
+The initial Rulate association with book 204345 is unverified and must not be used.
 
-This adapts the existing IXDZS 643542 collection pattern (commit 33b678efbf1847d614cb7680c5dadc68933cb340). Metadata census runs on PR and checks source ordinals, physical page continuity, body fingerprints, possible split pages and robots/access restrictions. It stores no prose. Source-specific assumptions are intentionally strict: the specified HTTPS host, pNNN.html locators, and numbered headings must be verified; unexpected redirects or unavailable pages stop the job. No claim is made that the source's numbering starts at 1 or that the catalogue is complete until the census succeeds. Unnumbered extras require separate review.
+## First metadata run
+- https://github.com/Lalalalendia/med/actions/runs/46656594424
+- https://github.com/Lalalalendia/med/actions/runs/46656594424/artifacts/15493030182
+- 85 numbered catalogue entries; observed physical endpoints p1–p86.
+- 65 numbered pages verified, with distinct fingerprints; p66 returned HTTP 200 and heading `在漫威当大忽悠的那些年 上架感言` (author notice).
+- Remaining pages not verified in the first run. No book text was exported.
+- Metadata scanner now explicitly accounts for this known non-numbered page and requires the verified book-title prefix on every page. Unknown non-numbered pages, identity mismatches, denied access, and unresolved gaps still fail.
 
-The manual workflow permits ZIP export only when the operator explicitly confirms the necessary reproduction and sharing rights. The repository is public: Actions artifacts may be accessible to authenticated GitHub users. Do not use the export option for private-only permissions. No chapter bodies are committed to Git. Outputs: metadata manifest and summary, and on successful authorized export individual UTF-8 TXT, combined.txt and manifest.json with SHA-256 per chapter. The complete archive is not ready until an actual successful run and artifact integrity check.
+## Scope and next decision
+The supplied URL identifies a different novel from the earlier working assumption, 注意，这不是游戏. The alternate catalogue for that earlier title lists 233 numbered chapters (https://www.xingluochen.com/97/97535/). Do not combine the two corpora.
+This PR runs a metadata-only census of the supplied URL. The export job is disabled until the intended source/book is confirmed, the corpus is verified, and reproduction/distribution scope is established. This is a public repository; no novel text is committed or included in census artifacts.

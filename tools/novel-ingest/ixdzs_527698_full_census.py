@@ -25,6 +25,9 @@ from ixdzs_527698_probe import (
 from ixdzs_527698_export import check_robots
 
 START = 1
+EXPECTED_BOOK_TITLE = "在漫威当大忽悠的那些年"
+NOTICE_LOCATOR = 66
+NOTICE_TITLE = EXPECTED_BOOK_TITLE + " 上架感言"
 
 
 def review(rows, start, end, first_locator, last_locator):
@@ -35,7 +38,8 @@ def review(rows, start, end, first_locator, last_locator):
     digests = [row["body_sha256"] for row in good]
     missing = sorted(set(range(start, end + 1)) - counts.keys())
     duplicated = {str(number): count for number, count in counts.items() if count > 1}
-    failures = [row["locator"] for row in rows if row.get("state") != "readable"]
+    notices = [row["locator"] for row in rows if row.get("state") == "author_notice"]
+    failures = [row["locator"] for row in rows if row.get("state") not in {"readable", "author_notice"}]
     complete = (
         physical_actual == physical_expected
         and not missing and not failures
@@ -51,6 +55,7 @@ def review(rows, start, end, first_locator, last_locator):
         "duplicate_printed_ordinals": duplicated,
         "duplicate_body_hashes": len(digests) - len(set(digests)),
         "failed_physical_locators": failures,
+        "author_notice_locators": notices,
         "all_verified": bool(complete),
     }
 
@@ -123,6 +128,16 @@ def scan(delay, max_pages):
                     row["state"] = "challenge"
                     result["pages"].append(row)
                     break
+                normalized_title = " ".join(title.split())
+                if not normalized_title.startswith(EXPECTED_BOOK_TITLE):
+                    row.update({"state": "book_identity_mismatch", "page_title": title[:180]})
+                    result["pages"].append(row)
+                    break
+                if locator == NOTICE_LOCATOR and normalized_title == NOTICE_TITLE:
+                    row.update({"state": "author_notice", "page_title": normalized_title})
+                    result["pages"].append(row)
+                    print(f"p{locator} author_notice (not a numbered chapter)", flush=True)
+                    continue
                 match = NUM.search(title)
                 if not match:
                     row.update({"state": "missing_number_in_title", "page_title": title[:180]})
@@ -174,6 +189,7 @@ def save(result, out):
         f"- Missing printed ordinals: {t.get('missing_printed_ordinals', [])}\n"
         f"- Repeated printed ordinals: {t.get('duplicate_printed_ordinals', {})}\n"
         f"- Failed page locators: {t.get('failed_physical_locators', [])}\n"
+        f"- Verified non-numbered author notice locators: {t.get('author_notice_locators', [])}\n"
         f"- All physical source pages verified: {t.get('all_verified', False)}\n\n"
         f"- Error: {result.get('error', 'none')}\n\n"
         "This report contains metadata and fingerprints, not novel prose.\n"
@@ -193,6 +209,13 @@ def selftest():
                        make(662, 650, "c")], 660, 662, 648, 650)["all_verified"]
     assert not review([make(660, 648, "a"), make(662, 649, "b")],
                       660, 662, 648, 649)["all_verified"]
+    with_notice = [make(65, 65, "a"), {"locator": 66, "state": "author_notice"},
+                   make(66, 67, "b"), make(67, 68, "c")]
+    checked_notice = review(with_notice, 65, 67, 65, 68)
+    assert checked_notice["all_verified"] and checked_notice["author_notice_locators"] == [66]
+    assert checked_notice["distinct_chapter_ordinals"] == 3
+    with_notice[1]["state"] = "missing_number_in_title"
+    assert not review(with_notice, 65, 67, 65, 68)["all_verified"]
     print("FULL_METADATA_CENSUS_SELFTEST_PASS")
 
 

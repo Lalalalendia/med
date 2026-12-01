@@ -1,16 +1,10 @@
-name: IXDZS 527698 full source census and permitted export
+name: IXDZS 527698 source identity and metadata census
 on:
   pull_request:
     paths:
       - "tools/novel-ingest/ixdzs_527698_*.py"
       - ".github/workflows/ixdzs-527698.yml"
   workflow_dispatch:
-    inputs:
-      rights_confirmed:
-        description: "I hold the necessary rights to reproduce and share these chapters"
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -49,30 +43,3 @@ jobs:
           path: out/ixdzs-527698-metadata/
           if-no-files-found: warn
           retention-days: 14
-  permitted-export:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.rights_confirmed == true }}
-    needs: full-metadata
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
-      - name: Export authorized chapters
-        run: python tools/novel-ingest/ixdzs_527698_export.py --rights-confirmed --start 1 --delay 2 --out out/authorized-ixdzs-527698
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ixdzs-527698-export-status
-          path: out/authorized-ixdzs-527698/status.json
-          if-no-files-found: warn
-          retention-days: 14
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: ixdzs-527698-cn
-          path: out/authorized-ixdzs-527698/ixdzs-527698-*-cn.zip
-          if-no-files-found: error
-          retention-days: 7
