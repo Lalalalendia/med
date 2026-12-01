@@ -2,10 +2,19 @@
 
 Author: 一夕成道耶. Source: https://czbooks.net/n/s6177c
 Target: numbered chapters 140–233 (94 chapters).
-Rulate project: https://tl.rulate.ru/book/204345
+Rulate: https://tl.rulate.ru/book/204345
 
-The source catalogue lists the entire target range; chapter bodies have not yet been verified. The site labels the novel ongoing, despite the final catalogue entry being an announcement of a new novel. The source does not establish definitive author completion.
+## Verified source receipt (2026-12-01)
 
-Reuse the HTTP and parsing helpers from the verified CZBooks uk0ff collector. Accept only source-index chapter links, with the optional single chapterNumber query consistent with the displayed ordinal. Check novel identity, ordinals, CJK lengths, end markers, distinct fingerprints and possible split pages. Stop on denied access, rate limits, or unverified bodies. The PR workflow saves metadata, not prose. A full-text archive requires reproduction authorization for this specific work; the prior permission for another title is not assumed to transfer.
+- Census: https://github.com/Lalalalendia/med/actions/runs/46677398912
+- Metadata: https://github.com/Lalalalendia/med/actions/runs/46677398912/artifacts/15504670826
+- All 94 numbered chapters readable; 94 distinct body SHA-256 values.
+- 178144 Han characters, range 1758–2882 per chapter, 94/94 explicit chapter-end markers.
+- Catalogue SHA-256: 92791100ae9ce5a2e310c57de2a5f954a779869ba23cadefb33632d7cc3b5e86.
+- Source labels the novel ongoing; 233 is the verified target endpoint, not independently established author completion.
 
-Status: METADATA_WORKFLOW_PREPARED / RAW_NOT_COLLECTED.
+## Export workflow
+
+Metadata verification and offline tests run on PR. After the workflow is available for manual dispatch, select `rights_confirmed` only if you hold the necessary reproduction and artifact-sharing rights for this specific work. This is a public repository: authenticated GitHub users may access its Actions artifacts. The exporter requires a successful same-run census, independently validates the catalogue and all chapter fingerprints and rejects changed or incomplete bodies. Output: 94 TXT files, combined.txt and manifest.json with chapter/file/combined hashes, verified ZIP CRC, seven-day retention. No prose is committed to Git.
+
+Status: SOURCE_94_OF_94_VERIFIED / EXPORT_IMPLEMENTED_NOT_RUN.
