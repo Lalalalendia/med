@@ -1,0 +1,226 @@
+name: TWBook 2103544610 chapters 850 to current end
+
+on:
+  push:
+    branches:
+      - feat/twbook-2103544610-850-end
+    paths:
+      - ".github/workflows/twbook-2103544610-850-end.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: twbook-2103544610-850-end
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 pytest
+      - name: Test existing parser
+        run: pytest -q tools/twbook-public/test_twbook.py
+      - name: Collect and audit numbered chapter range
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import re
+          import sys
+          import time
+          import unicodedata
+          from collections import Counter
+          from dataclasses import asdict
+          from pathlib import Path
+          from urllib.parse import urlparse
+          
+          import requests
+          
+          sys.path.insert(0, "tools/twbook-public")
+          import fetch_twbook as tw
+          
+          BOOK = "2103544610"
+          START = 850
+          URL = f"https://www.twbook.cc/{BOOK}/dir"
+          ROOT = Path("out/twbook-2103544610-850-end")
+          ROOT.mkdir(parents=True, exist_ok=True)
+          errors = []
+          report = {"book_id": BOOK, "catalog_url": URL, "first_requested": START,
+                    "last_printed_in_catalog": None, "complete": False,
+                    "novel_ending_confirmed": False, "problems": errors}
+          def save_report():
+              (ROOT / "audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          def number(title):
+              t = unicodedata.normalize("NFKC", title or "").strip()
+              match = re.match(r"^(?:第\s*)?(\d+)\s*[章回話话節节]", t)
+              if not match:
+                  match = re.match(r"^(\d+)\s*[、.．:：]\s*\S", t)
+              return int(match.group(1)) if match else None
+          def valid_source(url):
+              p = urlparse(url)
+              return p.scheme == "https" and p.hostname in {"www.twbook.cc", "twbook.cc"} and p.path.startswith(f"/{BOOK}/")
+          def stop(message):
+              errors.append(message)
+              save_report()
+              raise SystemExit(message)
+          
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": tw.DEFAULT_USER_AGENT,
+              "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.5",
+          })
+          try:
+              response, html = tw.fetch_html(session, URL, 20)
+          except requests.RequestException as exc:
+              stop(f"Catalog request failed: {exc}")
+          if response.status_code != 200 or not valid_source(response.url):
+              stop(f"Catalog HTTP {response.status_code} or unexpected final URL: {response.url}")
+          catalog = tw.extract_catalog(html, URL)
+          entries = [{"ordinal": i, "url": url, "catalog_title": title, "printed": number(title)}
+                     for i, (url, title) in enumerate(catalog, 1)]
+          (ROOT / "catalog.json").write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          report["catalog_entries"] = len(entries)
+          starts = [e for e in entries if e["printed"] == START]
+          if not starts:
+              stop("No explicitly numbered chapter 850 found in the accessible catalog; do not infer it from ordinal positions.")
+          selected = [e for e in entries if e["ordinal"] >= starts[0]["ordinal"]]
+          if any(e["printed"] is not None and e["printed"] < START for e in selected):
+              errors.append("Catalog order inconsistent: chapters below 850 appear after the starting chapter.")
+              selected = [e for e in selected if e["printed"] is None or e["printed"] >= START]
+          numbers = [e["printed"] for e in selected if e["printed"] is not None]
+          last = max(numbers)
+          expected = set(range(START, last + 1))
+          counts = Counter(numbers)
+          missing_catalog = sorted(expected - set(numbers))
+          duplicate_catalog = sorted(n for n, c in counts.items() if c > 1)
+          if missing_catalog:
+              errors.append(f"Missing printed numbers in catalog: {missing_catalog}")
+          if duplicate_catalog:
+              errors.append(f"Repeated printed numbers in catalog: {duplicate_catalog}")
+          if numbers != sorted(numbers):
+              errors.append("Printed chapter numbers are not in increasing catalog order.")
+          report.update(last_printed_in_catalog=last, expected_numbered_chapters=len(expected),
+                        selected_catalog_entries=len(selected), missing_catalog_numbers=missing_catalog,
+                        repeated_catalog_numbers=duplicate_catalog)
+          save_report()
+          print(f"Catalog: {len(entries)} entries; requested {START}-{last}; selected {len(selected)} entries", flush=True)
+          
+          mapping = tw.load_mapping(tw.DEFAULT_MAPPING)
+          results = []
+          hashes = {}
+          accepted = {}
+          extras = []
+          manifest_path = ROOT / "manifest.jsonl"
+          consecutive_denials = 0
+          for e in selected:
+              ordinal, url, printed = e["ordinal"], e["url"], e["printed"]
+              if not valid_source(url):
+                  errors.append(f"Unexpected source URL for ordinal {ordinal}")
+                  continue
+              item = tw.fetch_twbook_chapter(session, url, ordinal, ROOT, mapping, 20, False, 6)
+              row = {**e, **asdict(item), "printed": printed, "catalog_title": e["catalog_title"]}
+              if item.status == "ok" and not item.unknown_total and item.file:
+                  try:
+                      content = (ROOT / item.file).read_text(encoding="utf-8")
+                      header, body = content.split("\n\n", 1)
+                      body = body.strip()
+                      actual = number(item.title)
+                      if f"Source: {url}" not in header.splitlines():
+                          raise ValueError("source header mismatch")
+                      if actual is not None and printed is not None and actual != printed:
+                          raise ValueError(f"chapter title number {actual} differs from catalog {printed}")
+                      if printed is None and actual is not None:
+                          raise ValueError(f"uncertain catalog assignment, body title number {actual}")
+                      if len(body) != item.chars or tw.cjk_count(body) != item.cjk_chars:
+                          raise ValueError("body length does not match manifest")
+                      if not tw.body_is_plausible(body) or tw.hangul_count(body):
+                          raise ValueError("short or unresolved body")
+                      digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+                      row["body_sha256"] = digest
+                      if digest in hashes:
+                          raise ValueError(f"duplicate body of ordinal {hashes[digest]}")
+                      if printed is not None and printed in accepted:
+                          raise ValueError("duplicate printed chapter number")
+                      hashes[digest] = ordinal
+                      title = item.title or e["catalog_title"]
+                      clean = f"Chapter: {printed if printed is not None else 'extra'}\nSource: {url}\nCN-Title: {title}\n\n{body}"
+                      if printed is None:
+                          extras.append((ordinal, clean))
+                      else:
+                          accepted[printed] = (ordinal, clean)
+                      row["audit_status"] = "ok"
+                  except (ValueError, OSError) as exc:
+                      row["audit_status"] = "failed"
+                      errors.append(f"Ordinal {ordinal}, chapter {printed}: {exc}")
+              else:
+                  row["audit_status"] = "failed"
+                  errors.append(f"Ordinal {ordinal}, chapter {printed}: {item.status}, {item.note}")
+              results.append(row)
+              with manifest_path.open("a", encoding="utf-8") as f:
+                  f.write(json.dumps(row, ensure_ascii=False) + "\n")
+              print(f"{printed if printed is not None else 'extra'} (ordinal {ordinal}): {row['audit_status']}", flush=True)
+              consecutive_denials = consecutive_denials + 1 if item.http_status in (401, 403, 429) else 0
+              if consecutive_denials >= 3:
+                  errors.append("Stopped after three consecutive denied or rate-limited chapter requests.")
+                  break
+              time.sleep(0.8)
+          
+          missing = sorted(expected - set(accepted))
+          if missing:
+              errors.append(f"Missing validated printed chapters: {missing}")
+          if len(results) != len(selected):
+              errors.append(f"Attempted {len(results)} of {len(selected)} selected entries.")
+          # Preserve missing numbers explicitly; include non-numbered catalog extras in source order.
+          chunks = []
+          extra_iter = iter(sorted(extras))
+          pending = next(extra_iter, None)
+          for n in range(START, last + 1):
+              if n in accepted:
+                  ordinal, text = accepted[n]
+                  while pending is not None and pending[0] < ordinal:
+                      chunks.append(pending[1])
+                      pending = next(extra_iter, None)
+                  chunks.append(text)
+              else:
+                  chunks.append(f"Chapter: {n}\n[Missing: source text not validated]")
+          while pending is not None:
+              chunks.append(pending[1])
+              pending = next(extra_iter, None)
+          combined = ROOT / "combined.txt"
+          if accepted or extras:
+              combined.write_text(("\n\n" + "=" * 72 + "\n\n").join(chunks) + "\n", encoding="utf-8")
+          report.update(attempted=len(results), validated_numbered_chapters=len(accepted),
+                        validated_extra_entries=len(extras), missing_validated_numbers=missing,
+                        body_characters=sum(r.get("chars", 0) for r in results if r.get("audit_status") == "ok"),
+                        combined_sha256=hashlib.sha256(combined.read_bytes()).hexdigest() if combined.exists() else None,
+                        complete=not errors and len(accepted) == len(expected))
+          save_report()
+          print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
+          if not report["complete"]:
+              raise SystemExit(1)
+          PY
+      - name: Write audit summary
+        if: always()
+        run: |
+          if [ -f out/twbook-2103544610-850-end/audit.json ]; then
+            cat out/twbook-2103544610-850-end/audit.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload temporary corpus and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twbook-2103544610-850-end
+          path: out/twbook-2103544610-850-end/**
+          if-no-files-found: warn
+          retention-days: 7
