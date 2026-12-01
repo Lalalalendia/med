@@ -1,23 +1,11 @@
 # IXDZS 527698 — Warning: This Is Not a Game
 
-Status: SOURCE_UNVERIFIED / RAW_NOT_COLLECTED
+Status: METADATA_WORKFLOW_PREPARED / RAW_NOT_COLLECTED
 
-- Requested source: https://ixdzs8.com/read/527698
-- Rulate project: https://tl.rulate.ru/book/204345
-- Working identity: 注意，这不是游戏 (一夕成道耶)
-- Expected numbered range: 1–233, pending verification against the requested source.
+Requested source: https://ixdzs8.com/read/527698/
+Rulate: https://tl.rulate.ru/book/204345
+Working identity: 注意，这不是游戏; expected 233 numbered chapters, not independently verified at the requested source.
 
-## Evidence (2026-12-01)
+This adapts the existing IXDZS 643542 collection pattern (commit 33b678efbf1847d614cb7680c5dadc68933cb340). Metadata census runs on PR and checks source ordinals, physical page continuity, body fingerprints, possible split pages and robots/access restrictions. It stores no prose. Source-specific assumptions are intentionally strict: the specified HTTPS host, pNNN.html locators, and numbered headings must be verified; unexpected redirects or unavailable pages stop the job. No claim is made that the source's numbering starts at 1 or that the catalogue is complete until the census succeeds. Unnumbered extras require separate review.
 
-- The requested source URL, its trailing-slash variant, and the first chapter locator could not be opened through the available web reader. The mapping of IXDZS ID to the working identity is not independently verified.
-- https://www.xingluochen.com/97/97535/ lists 233 numbered chapters plus an unnumbered new-book notice (234 catalogue entries).
-- https://www.fanmtl.com/novel/6985007.html reports 233 chapters and labels the work ongoing; the actual author completion status is unresolved.
-
-## Acceptance criteria
-
-- Verify the original title, author, first and last numbered chapters, and catalogue order against the requested source.
-- Preserve source ordinals and explicitly account for announcements, gaps, duplicated ordinals, and multi-page chapters.
-- For a permitted original supplied by the rights holder or user, validate UTF-8, unique chapter locators, nonempty bodies, SHA-256 per chapter and combined archive, and a complete manifest before declaring RAW ready.
-- Do not commit chapter prose to this public repository without confirmed redistribution authorization.
-
-No original chapter bodies have been collected or committed. No completeness or translation claim is made.
+The manual workflow permits ZIP export only when the operator explicitly confirms the necessary reproduction and sharing rights. The repository is public: Actions artifacts may be accessible to authenticated GitHub users. Do not use the export option for private-only permissions. No chapter bodies are committed to Git. Outputs: metadata manifest and summary, and on successful authorized export individual UTF-8 TXT, combined.txt and manifest.json with SHA-256 per chapter. The complete archive is not ready until an actual successful run and artifact integrity check.
