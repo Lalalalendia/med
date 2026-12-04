@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-03T01:02:00+00:00
+Run: 2026-12-04T03:33:25+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-03T01:02:00+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `121221` [Picking Up Trash from All Over the World to Build a Bed and Breakfast Has Elevated the World to a Higher Dimension](https://wtr-lab.com/en/novel/121221/picking-up-trash-from-all-over-the-world-to-build-a-bed-and-breakfast-has-elevated-the-world-to-a-higher-dimension) — catalog
-- **wtr-lab** `119129` [A Tomboy Transmigrates Into the Body of a Noble Lady and Becomes Famous Throughout the Capital](https://wtr-lab.com/en/novel/119129/a-tomboy-transmigrates-into-the-body-of-a-noble-lady-and-becomes-famous-throughout-the-capital) — catalog
-- **wtr-lab** `120250` [After Obtaining a Farming Space, I Quit My Job and Returned Home to Farm](https://wtr-lab.com/en/novel/120250/after-obtaining-a-farming-space-i-quit-my-job-and-returned-home-to-farm) — catalog
-- **wtr-lab** `120760` [Element World: Why is the Traveler Still in Slow Start Mode?](https://wtr-lab.com/en/novel/120760/element-world-why-is-the-traveler-still-in-slow-start-mode) — catalog
-- **wtr-lab** `120584` [Tokyo: The Shady Intelligence of Private Detectives](https://wtr-lab.com/en/novel/120584/tokyo-the-shady-intelligence-of-private-detectives) — catalog
-- **wtr-lab** `121321` [Anime Crossover: Invincible from Demon Hunting World Onward](https://wtr-lab.com/en/novel/121321/anime-crossover-invincible-from-demon-hunting-world-onward) — catalog
-- **wtr-lab** `120984` [Hp: Those Years Chasing a Colleague at Magic School](https://wtr-lab.com/en/novel/120984/hp-those-years-chasing-a-colleague-at-magic-school) — catalog
-- **wtr-lab** `121062` [Whatever You Do, Do Not Trigger My Killing Rules](https://wtr-lab.com/en/novel/121062/whatever-you-do-do-not-trigger-my-killing-rules) — catalog
-- **wtr-lab** `121294` [Everyone is Dead, Why Do Zombies Call Me Zu](https://wtr-lab.com/en/novel/121294/everyone-is-dead-why-do-zombies-call-me-zu) — catalog
-- **wtr-lab** `119268` [After a Flash Marriage, the Cold Ceo Loses Control and Falls for Her](https://wtr-lab.com/en/novel/119268/after-a-flash-marriage-the-cold-ceo-loses-control-and-falls-for-her) — catalog
-- **mtl-novel** `football-flagship` [Football Flagship](https://mtl-novel.com/novel/football-flagship/) — catalog
-- **mtl-novel** `surviving-on-a-deserted-island-he-threatened-the-landlady-at-the-start` [Surviving on a Deserted Island, He Threatened the Landlady at the Start](https://mtl-novel.com/novel/surviving-on-a-deserted-island-he-threatened-the-landlady-at-the-start/) — catalog
-- **mtl-novel** `primordial-era-starting-with-the-humanity-treasure-the-kongtong-seal` [Primordial Era: Starting with the Humanity Treasure, the Kongtong Seal](https://mtl-novel.com/novel/primordial-era-starting-with-the-humanity-treasure-the-kongtong-seal/) — catalog
-- **mtl-novel** `young-female-runs-away-with-her-cub-big-shots-line-up-to-be-the-father` [Young Female Runs Away with Her Cub, Big Shots Line Up to Be the Father](https://mtl-novel.com/novel/young-female-runs-away-with-her-cub-big-shots-line-up-to-be-the-father/) — catalog
-- **mtl-novel** `beast-taming-i-raised-a-caterpillar-into-a-true-dragon` [Beast Taming: I Raised a Caterpillar Into a True Dragon](https://mtl-novel.com/novel/beast-taming-i-raised-a-caterpillar-into-a-true-dragon/) — catalog
-- **mtl-novel** `transmigrated-into-demi-gods-and-semi-devils-i-duan-yu-am-unmatched-in-martial-arts` [Transmigrated Into Demi-gods and Semi-devils: I, Duan Yu, am Unmatched in Martial Arts](https://mtl-novel.com/novel/transmigrated-into-demi-gods-and-semi-devils-i-duan-yu-am-unmatched-in-martial-arts/) — catalog
-- **mtl-novel** `genshin-impact-i-the-archons-white-moonlight-just-wish-to-find-my-master` [Genshin Impact: I, the Archons’ White Moonlight Just Wish to Find My Master](https://mtl-novel.com/novel/genshin-impact-i-the-archons-white-moonlight-just-wish-to-find-my-master/) — catalog
-- **mtl-novel** `all-out-lords-i-drew-a-human-but-from-warhammer` [All-out Lords: I Drew a Human, But from Warhammer](https://mtl-novel.com/novel/all-out-lords-i-drew-a-human-but-from-warhammer/) — catalog
-- **mtl-novel** `after-transmigrating-and-serving-as-emperor-for-five-years-i-suddenly-found-myself-back-in-the-modern-world` [After Transmigrating and Serving As Emperor for Five Years, I Suddenly Found Myself Back in the Modern World](https://mtl-novel.com/novel/after-transmigrating-and-serving-as-emperor-for-five-years-i-suddenly-found-myself-back-in-the-modern-world/) — catalog
-- **mtl-novel** `beast-taming-gate-of-nine-contracts` [Beast Taming: Gate of Nine Contracts](https://mtl-novel.com/novel/beast-taming-gate-of-nine-contracts/) — catalog
+- **wtr-lab** `120817` [Republic-era Police Chief: Notices Plastered with Bounties Offered by the Japanese Invaders](https://wtr-lab.com/en/novel/120817/republic-era-police-chief-notices-plastered-with-bounties-offered-by-the-japanese-invaders) — catalog
+- **wtr-lab** `121689` [Her Majesty the Dragon Girl Certainly Wouldn't Like Girls!](https://wtr-lab.com/en/novel/121689/her-majesty-the-dragon-girl-certainly-wouldnt-like-girls) — catalog
+- **wtr-lab** `121673` [After the Sect Goes Bankrupt, the Senior Sister Decides to Make a Living Through Entertainment](https://wtr-lab.com/en/novel/121673/after-the-sect-goes-bankrupt-the-senior-sister-decides-to-make-a-living-through-entertainment) — catalog
+- **wtr-lab** `121709` [From the Beginning of the Smiling Proud Wanderer, He Cultivated to Become a Mythical Great Luo Immortal](https://wtr-lab.com/en/novel/121709/from-the-beginning-of-the-smiling-proud-wanderer-he-cultivated-to-become-a-mythical-great-luo-immortal) — catalog
+- **wtr-lab** `121345` [Fired by Red Bull, He Returned to F1 with a Chinese Driver](https://wtr-lab.com/en/novel/121345/fired-by-red-bull-he-returned-to-f-1-with-a-chinese-driver) — catalog
+- **wtr-lab** `121406` [Apocalypse: Global Mutation, I Cultivate Immortality](https://wtr-lab.com/en/novel/121406/apocalypse-global-mutation-i-cultivate-immortality) — catalog
+- **wtr-lab** `120133` [Shugo Chara! Lin Huashang](https://wtr-lab.com/en/novel/120133/shugo-chara-lin-huashang) — catalog
+- **wtr-lab** `121362` [Who Might You Be? I am Xing Daorong, the Supreme General of Lingling!](https://wtr-lab.com/en/novel/121362/who-might-you-be-i-am-xing-daorong-the-supreme-general-of-lingling) — catalog
+- **wtr-lab** `121660` [Comprehensive Comics: Because I Like It, I Want It All](https://wtr-lab.com/en/novel/121660/comprehensive-comics-because-i-like-it-i-want-it-all) — catalog
+- **wtr-lab** `121429` [Global High Martial Arts: Director of Magical Martial Arts](https://wtr-lab.com/en/novel/121429/global-high-martial-arts-director-of-magical-martial-arts) — catalog
+- **mtl-novel** `this-hidden-sect-is-way-too-powerful` [This Hidden Sect is Way Too Powerful](https://mtl-novel.com/novel/this-hidden-sect-is-way-too-powerful/) — catalog
+- **mtl-novel** `douluo-tianmu-live-room-gangzi-was-set-on-fire-at-the-beginning` [Douluo Tianmu Live Room: Gangzi Was Set on Fire at the Beginning](https://mtl-novel.com/novel/douluo-tianmu-live-room-gangzi-was-set-on-fire-at-the-beginning/) — catalog
+- **mtl-novel** `kamen-rider-the-beginning-is-a-locust-monster` [Kamen Rider: The Beginning is a Locust Monster?](https://mtl-novel.com/novel/kamen-rider-the-beginning-is-a-locust-monster/) — catalog
+- **mtl-novel** `fairy-stop-fooling-around-you-were-the-one-who-insisted-on-marrying-me-in-the-first-place` [Fairy, Stop Fooling Around. You Were the One Who Insisted on Marrying Me in the First Place](https://mtl-novel.com/novel/fairy-stop-fooling-around-you-were-the-one-who-insisted-on-marrying-me-in-the-first-place/) — catalog
+- **mtl-novel** `divine-comprehension-one-day-countless-divine-skills-are-suddenly-mastered` [Divine Comprehension: One Day, Countless Divine Skills are Suddenly Mastered](https://mtl-novel.com/novel/divine-comprehension-one-day-countless-divine-skills-are-suddenly-mastered/) — catalog
+- **mtl-novel** `douluo-continent-i-divorced-ning-rongrong-im-falling-in-love-with-qian-renxue` [Douluo Continent: I Divorced Ning Rongrong, I’m Falling in Love with Qian Renxue](https://mtl-novel.com/novel/douluo-continent-i-divorced-ning-rongrong-im-falling-in-love-with-qian-renxue/) — catalog
+- **mtl-novel** `i-only-spend-money-on-in-game-purchases-how-did-that-make-me-invincible` [I Only Spend Money on In-game Purchases, How Did That Make Me Invincible?](https://mtl-novel.com/novel/i-only-spend-money-on-in-game-purchases-how-did-that-make-me-invincible/) — catalog
+- **mtl-novel** `douluo-continent-qian-daoliu-adopted-me-my-seven-sins-angel-martial-soul-will-bring-the-entire-continent-to-its-knees` [Douluo Continent: Qian Daoliu Adopted Me, My Seven Sins Angel Martial Soul Will Bring the Entire Continent to Its Knees](https://mtl-novel.com/novel/douluo-continent-qian-daoliu-adopted-me-my-seven-sins-angel-martial-soul-will-bring-the-entire-continent-to-its-knees/) — catalog
+- **mtl-novel** `american-comics-descending-as-the-father-of-heroes` [American Comics: Descending As the Father of Heroes](https://mtl-novel.com/novel/american-comics-descending-as-the-father-of-heroes/) — catalog
+- **mtl-novel** `transmigrated-into-the-body-of-the-yandre-saviors-girlfriend` [Transmigrated Into the Body of the Yandre Saviors Girlfriend](https://mtl-novel.com/novel/transmigrated-into-the-body-of-the-yandre-saviors-girlfriend/) — catalog
