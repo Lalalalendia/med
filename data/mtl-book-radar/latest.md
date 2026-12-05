@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-04T03:33:25+00:00
+Run: 2026-12-05T11:08:54+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-04T03:33:25+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `120817` [Republic-era Police Chief: Notices Plastered with Bounties Offered by the Japanese Invaders](https://wtr-lab.com/en/novel/120817/republic-era-police-chief-notices-plastered-with-bounties-offered-by-the-japanese-invaders) — catalog
-- **wtr-lab** `121689` [Her Majesty the Dragon Girl Certainly Wouldn't Like Girls!](https://wtr-lab.com/en/novel/121689/her-majesty-the-dragon-girl-certainly-wouldnt-like-girls) — catalog
-- **wtr-lab** `121673` [After the Sect Goes Bankrupt, the Senior Sister Decides to Make a Living Through Entertainment](https://wtr-lab.com/en/novel/121673/after-the-sect-goes-bankrupt-the-senior-sister-decides-to-make-a-living-through-entertainment) — catalog
-- **wtr-lab** `121709` [From the Beginning of the Smiling Proud Wanderer, He Cultivated to Become a Mythical Great Luo Immortal](https://wtr-lab.com/en/novel/121709/from-the-beginning-of-the-smiling-proud-wanderer-he-cultivated-to-become-a-mythical-great-luo-immortal) — catalog
-- **wtr-lab** `121345` [Fired by Red Bull, He Returned to F1 with a Chinese Driver](https://wtr-lab.com/en/novel/121345/fired-by-red-bull-he-returned-to-f-1-with-a-chinese-driver) — catalog
-- **wtr-lab** `121406` [Apocalypse: Global Mutation, I Cultivate Immortality](https://wtr-lab.com/en/novel/121406/apocalypse-global-mutation-i-cultivate-immortality) — catalog
-- **wtr-lab** `120133` [Shugo Chara! Lin Huashang](https://wtr-lab.com/en/novel/120133/shugo-chara-lin-huashang) — catalog
-- **wtr-lab** `121362` [Who Might You Be? I am Xing Daorong, the Supreme General of Lingling!](https://wtr-lab.com/en/novel/121362/who-might-you-be-i-am-xing-daorong-the-supreme-general-of-lingling) — catalog
-- **wtr-lab** `121660` [Comprehensive Comics: Because I Like It, I Want It All](https://wtr-lab.com/en/novel/121660/comprehensive-comics-because-i-like-it-i-want-it-all) — catalog
-- **wtr-lab** `121429` [Global High Martial Arts: Director of Magical Martial Arts](https://wtr-lab.com/en/novel/121429/global-high-martial-arts-director-of-magical-martial-arts) — catalog
-- **mtl-novel** `this-hidden-sect-is-way-too-powerful` [This Hidden Sect is Way Too Powerful](https://mtl-novel.com/novel/this-hidden-sect-is-way-too-powerful/) — catalog
-- **mtl-novel** `douluo-tianmu-live-room-gangzi-was-set-on-fire-at-the-beginning` [Douluo Tianmu Live Room: Gangzi Was Set on Fire at the Beginning](https://mtl-novel.com/novel/douluo-tianmu-live-room-gangzi-was-set-on-fire-at-the-beginning/) — catalog
-- **mtl-novel** `kamen-rider-the-beginning-is-a-locust-monster` [Kamen Rider: The Beginning is a Locust Monster?](https://mtl-novel.com/novel/kamen-rider-the-beginning-is-a-locust-monster/) — catalog
-- **mtl-novel** `fairy-stop-fooling-around-you-were-the-one-who-insisted-on-marrying-me-in-the-first-place` [Fairy, Stop Fooling Around. You Were the One Who Insisted on Marrying Me in the First Place](https://mtl-novel.com/novel/fairy-stop-fooling-around-you-were-the-one-who-insisted-on-marrying-me-in-the-first-place/) — catalog
-- **mtl-novel** `divine-comprehension-one-day-countless-divine-skills-are-suddenly-mastered` [Divine Comprehension: One Day, Countless Divine Skills are Suddenly Mastered](https://mtl-novel.com/novel/divine-comprehension-one-day-countless-divine-skills-are-suddenly-mastered/) — catalog
-- **mtl-novel** `douluo-continent-i-divorced-ning-rongrong-im-falling-in-love-with-qian-renxue` [Douluo Continent: I Divorced Ning Rongrong, I’m Falling in Love with Qian Renxue](https://mtl-novel.com/novel/douluo-continent-i-divorced-ning-rongrong-im-falling-in-love-with-qian-renxue/) — catalog
-- **mtl-novel** `i-only-spend-money-on-in-game-purchases-how-did-that-make-me-invincible` [I Only Spend Money on In-game Purchases, How Did That Make Me Invincible?](https://mtl-novel.com/novel/i-only-spend-money-on-in-game-purchases-how-did-that-make-me-invincible/) — catalog
-- **mtl-novel** `douluo-continent-qian-daoliu-adopted-me-my-seven-sins-angel-martial-soul-will-bring-the-entire-continent-to-its-knees` [Douluo Continent: Qian Daoliu Adopted Me, My Seven Sins Angel Martial Soul Will Bring the Entire Continent to Its Knees](https://mtl-novel.com/novel/douluo-continent-qian-daoliu-adopted-me-my-seven-sins-angel-martial-soul-will-bring-the-entire-continent-to-its-knees/) — catalog
-- **mtl-novel** `american-comics-descending-as-the-father-of-heroes` [American Comics: Descending As the Father of Heroes](https://mtl-novel.com/novel/american-comics-descending-as-the-father-of-heroes/) — catalog
-- **mtl-novel** `transmigrated-into-the-body-of-the-yandre-saviors-girlfriend` [Transmigrated Into the Body of the Yandre Saviors Girlfriend](https://mtl-novel.com/novel/transmigrated-into-the-body-of-the-yandre-saviors-girlfriend/) — catalog
+- **wtr-lab** `122171` [Soul Land Continent: I Showed Off My Love for Xiao Wu in Front of Tang San, I Rule Both Empires](https://wtr-lab.com/en/novel/122171/soul-land-continent-i-showed-off-my-love-for-xiao-wu-in-front-of-tang-san-i-rule-both-empires) — catalog
+- **wtr-lab** `122030` [Painting Springtime](https://wtr-lab.com/en/novel/122030/painting-springtime) — catalog
+- **wtr-lab** `122141` [I Just Want to Live an Ordinary Life After Gaining the Abilities of Protagonists](https://wtr-lab.com/en/novel/122141/i-just-want-to-live-an-ordinary-life-after-gaining-the-abilities-of-protagonists) — catalog
+- **wtr-lab** `122116` [Persuades Father to Return, Forced to Stay As Chaebol Instead](https://wtr-lab.com/en/novel/122116/persuades-father-to-return-forced-to-stay-as-chaebol-instead) — catalog
+- **wtr-lab** `122123` [The Emperor Has No Children? Xiao Promises to Be Pregnant Again!](https://wtr-lab.com/en/novel/122123/the-emperor-has-no-children-xiao-promises-to-be-pregnant-again) — catalog
+- **wtr-lab** `122058` [Shock! The Princess is the Number One Killer in the World](https://wtr-lab.com/en/novel/122058/shock-the-princess-is-the-number-one-killer-in-the-world) — catalog
+- **wtr-lab** `122125` [Entering the Palace As a Double? The Noble Concubine is Crazy](https://wtr-lab.com/en/novel/122125/entering-the-palace-as-a-double-the-noble-concubine-is-crazy) — catalog
+- **wtr-lab** `122008` [Industrial Cthulhu Doesn't Believe in the Apocalypse](https://wtr-lab.com/en/novel/122008/industrial-cthulhu-doesnt-believe-in-the-apocalypse) — catalog
+- **wtr-lab** `122184` [I Really Don't Want to Be a Succubus Star God in Star Iron](https://wtr-lab.com/en/novel/122184/i-really-dont-want-to-be-a-succubus-star-god-in-star-iron) — catalog
+- **wtr-lab** `120639` [God Slayer: The King's Face and the Mysterious Listen to Her](https://wtr-lab.com/en/novel/120639/god-slayer-the-kings-face-and-the-mysterious-listen-to-her) — catalog
+- **mtl-novel** `beast-taming-transmigration-with-a-cheat` [Beast Taming: Transmigration with a Cheat](https://mtl-novel.com/novel/beast-taming-transmigration-with-a-cheat/) — catalog
+- **mtl-novel** `in-marvel-as-a-rider-with-all-capsule` [In Marvel As a Rider with All Capsule](https://mtl-novel.com/novel/in-marvel-as-a-rider-with-all-capsule/) — catalog
+- **mtl-novel** `highway-survival-i-can-exchange-for-superhuman-physique` [Highway Survival: I Can Exchange for Superhuman Physique](https://mtl-novel.com/novel/highway-survival-i-can-exchange-for-superhuman-physique/) — catalog
+- **mtl-novel** `game-of-thrones-i-can-listen-to-ghosts` [Game of Thrones: I Can Listen to Ghosts](https://mtl-novel.com/novel/game-of-thrones-i-can-listen-to-ghosts/) — catalog
+- **mtl-novel** `back-to-the-primitive-era-survival` [Back to the Primitive Era: Survival](https://mtl-novel.com/novel/back-to-the-primitive-era-survival/) — catalog
+- **mtl-novel** `desert-highway-survival-choose-three-out-of-five-enhanced-talents` [Desert Highway Survival: Choose Three Out of Five Enhanced Talents](https://mtl-novel.com/novel/desert-highway-survival-choose-three-out-of-five-enhanced-talents/) — catalog
+- **mtl-novel** `mc-my-world-cultivator` [MC: My World Cultivator](https://mtl-novel.com/novel/mc-my-world-cultivator/) — catalog
+- **mtl-novel** `1882-building-the-most-powerful-chinese-family-in-north-america` [1882: Building the Most Powerful Chinese Family in North America](https://mtl-novel.com/novel/1882-building-the-most-powerful-chinese-family-in-north-america/) — catalog
+- **mtl-novel** `i-an-inquisitor-of-the-holy-see-reincarnated-as-a-beautiful-young-noblewoman` [I, an Inquisitor of the Holy See, Reincarnated As a Beautiful Young Noblewoman](https://mtl-novel.com/novel/i-an-inquisitor-of-the-holy-see-reincarnated-as-a-beautiful-young-noblewoman/) — catalog
+- **mtl-novel** `one-person-living-in-north-china-the-hashtag-is-all-over-the-internet` [One Person: “living in North China, the Hashtag is All Over the Internet!”](https://mtl-novel.com/novel/one-person-living-in-north-china-the-hashtag-is-all-over-the-internet/) — catalog
