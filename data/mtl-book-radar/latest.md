@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-05T11:08:54+00:00
+Run: 2026-12-06T10:50:58+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-05T11:08:54+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `122171` [Soul Land Continent: I Showed Off My Love for Xiao Wu in Front of Tang San, I Rule Both Empires](https://wtr-lab.com/en/novel/122171/soul-land-continent-i-showed-off-my-love-for-xiao-wu-in-front-of-tang-san-i-rule-both-empires) — catalog
-- **wtr-lab** `122030` [Painting Springtime](https://wtr-lab.com/en/novel/122030/painting-springtime) — catalog
-- **wtr-lab** `122141` [I Just Want to Live an Ordinary Life After Gaining the Abilities of Protagonists](https://wtr-lab.com/en/novel/122141/i-just-want-to-live-an-ordinary-life-after-gaining-the-abilities-of-protagonists) — catalog
-- **wtr-lab** `122116` [Persuades Father to Return, Forced to Stay As Chaebol Instead](https://wtr-lab.com/en/novel/122116/persuades-father-to-return-forced-to-stay-as-chaebol-instead) — catalog
-- **wtr-lab** `122123` [The Emperor Has No Children? Xiao Promises to Be Pregnant Again!](https://wtr-lab.com/en/novel/122123/the-emperor-has-no-children-xiao-promises-to-be-pregnant-again) — catalog
-- **wtr-lab** `122058` [Shock! The Princess is the Number One Killer in the World](https://wtr-lab.com/en/novel/122058/shock-the-princess-is-the-number-one-killer-in-the-world) — catalog
-- **wtr-lab** `122125` [Entering the Palace As a Double? The Noble Concubine is Crazy](https://wtr-lab.com/en/novel/122125/entering-the-palace-as-a-double-the-noble-concubine-is-crazy) — catalog
-- **wtr-lab** `122008` [Industrial Cthulhu Doesn't Believe in the Apocalypse](https://wtr-lab.com/en/novel/122008/industrial-cthulhu-doesnt-believe-in-the-apocalypse) — catalog
-- **wtr-lab** `122184` [I Really Don't Want to Be a Succubus Star God in Star Iron](https://wtr-lab.com/en/novel/122184/i-really-dont-want-to-be-a-succubus-star-god-in-star-iron) — catalog
-- **wtr-lab** `120639` [God Slayer: The King's Face and the Mysterious Listen to Her](https://wtr-lab.com/en/novel/120639/god-slayer-the-kings-face-and-the-mysterious-listen-to-her) — catalog
-- **mtl-novel** `beast-taming-transmigration-with-a-cheat` [Beast Taming: Transmigration with a Cheat](https://mtl-novel.com/novel/beast-taming-transmigration-with-a-cheat/) — catalog
-- **mtl-novel** `in-marvel-as-a-rider-with-all-capsule` [In Marvel As a Rider with All Capsule](https://mtl-novel.com/novel/in-marvel-as-a-rider-with-all-capsule/) — catalog
-- **mtl-novel** `highway-survival-i-can-exchange-for-superhuman-physique` [Highway Survival: I Can Exchange for Superhuman Physique](https://mtl-novel.com/novel/highway-survival-i-can-exchange-for-superhuman-physique/) — catalog
-- **mtl-novel** `game-of-thrones-i-can-listen-to-ghosts` [Game of Thrones: I Can Listen to Ghosts](https://mtl-novel.com/novel/game-of-thrones-i-can-listen-to-ghosts/) — catalog
-- **mtl-novel** `back-to-the-primitive-era-survival` [Back to the Primitive Era: Survival](https://mtl-novel.com/novel/back-to-the-primitive-era-survival/) — catalog
-- **mtl-novel** `desert-highway-survival-choose-three-out-of-five-enhanced-talents` [Desert Highway Survival: Choose Three Out of Five Enhanced Talents](https://mtl-novel.com/novel/desert-highway-survival-choose-three-out-of-five-enhanced-talents/) — catalog
-- **mtl-novel** `mc-my-world-cultivator` [MC: My World Cultivator](https://mtl-novel.com/novel/mc-my-world-cultivator/) — catalog
-- **mtl-novel** `1882-building-the-most-powerful-chinese-family-in-north-america` [1882: Building the Most Powerful Chinese Family in North America](https://mtl-novel.com/novel/1882-building-the-most-powerful-chinese-family-in-north-america/) — catalog
-- **mtl-novel** `i-an-inquisitor-of-the-holy-see-reincarnated-as-a-beautiful-young-noblewoman` [I, an Inquisitor of the Holy See, Reincarnated As a Beautiful Young Noblewoman](https://mtl-novel.com/novel/i-an-inquisitor-of-the-holy-see-reincarnated-as-a-beautiful-young-noblewoman/) — catalog
-- **mtl-novel** `one-person-living-in-north-china-the-hashtag-is-all-over-the-internet` [One Person: “living in North China, the Hashtag is All Over the Internet!”](https://mtl-novel.com/novel/one-person-living-in-north-china-the-hashtag-is-all-over-the-internet/) — catalog
+- **wtr-lab** `122466` [I am a late bloomer in the world of immortality](https://wtr-lab.com/en/novel/122466/i-am-a-late-bloomer-in-the-world-of-immortality) — catalog
+- **wtr-lab** `122232` [Guild World: The Legacy of Light](https://wtr-lab.com/en/novel/122232/guild-world-the-legacy-of-light) — catalog
+- **wtr-lab** `122291` [From the Night of Extermination to the Strongest](https://wtr-lab.com/en/novel/122291/from-the-night-of-extermination-to-the-strongest) — catalog
+- **wtr-lab** `122161` [Gossip from the 70s: After My Flash Marriage to a Research Guru, I Won Without Even Trying](https://wtr-lab.com/en/novel/122161/gossip-from-the-70-s-after-my-flash-marriage-to-a-research-guru-i-won-without-even-trying) — catalog
+- **wtr-lab** `122233` [Lobotomy Corporation: Am I the Blood Fiend ? Really?](https://wtr-lab.com/en/novel/122233/lobotomy-corporation-am-i-the-blood-fiend-really) — catalog
+- **wtr-lab** `122461` [Huayu: If You've Been Reborn, Who'd Still Go on to Graduate School?!](https://wtr-lab.com/en/novel/122461/huayu-if-youve-been-reborn-whod-still-go-on-to-graduate-school) — catalog
+- **wtr-lab** `122283` [Powerful Lord: Starting with Controlling the Weather](https://wtr-lab.com/en/novel/122283/powerful-lord-starting-with-controlling-the-weather) — catalog
+- **wtr-lab** `121830` [Our '70s-era Cannon-fodder Sisters Save Up Merit with the Supernatural](https://wtr-lab.com/en/novel/121830/our-70-s-era-cannon-fodder-sisters-save-up-merit-with-the-supernatural) — catalog
+- **wtr-lab** `122226` [Let You Make Games, You Make Ninja World!](https://wtr-lab.com/en/novel/122226/let-you-make-games-you-make-ninja-world) — catalog
+- **wtr-lab** `122271` [Demonic Immortal Clan](https://wtr-lab.com/en/novel/122271/demonic-immortal-clan) — catalog
+- **mtl-novel** `spiritual-energy-recovery-im-just-a-slightly-fat-cat` [Spiritual Energy Recovery: I’m Just a Slightly Fat Cat](https://mtl-novel.com/novel/spiritual-energy-recovery-im-just-a-slightly-fat-cat/) — catalog
+- **mtl-novel** `apocalyptic-train-survival-i-can-integrate-the-entire-station` [Apocalyptic Train Survival: I Can Integrate the Entire Station](https://mtl-novel.com/novel/apocalyptic-train-survival-i-can-integrate-the-entire-station/) — catalog
+- **mtl-novel** `primordial-era-kunpengs-path-to-enlightenment` [Primordial Era: Kunpeng’s Path to Enlightenment](https://mtl-novel.com/novel/primordial-era-kunpengs-path-to-enlightenment/) — catalog
+- **mtl-novel** `transmigrating-to-another-world-transforming-into-zi-o-at-the-start` [Transmigrating to Another World, Transforming Into Zi-o at the Start](https://mtl-novel.com/novel/transmigrating-to-another-world-transforming-into-zi-o-at-the-start/) — catalog
+- **mtl-novel** `jujutsu-kaisen-teaming-up-with-kenjaku-he-said-i-was-too-extreme` [Jujutsu Kaisen: Teaming Up with Kenjaku, He Said I Was Too Extreme](https://mtl-novel.com/novel/jujutsu-kaisen-teaming-up-with-kenjaku-he-said-i-was-too-extreme/) — catalog
+- **mtl-novel** `even-if-youre-cultivating-immortality-do-you-still-have-to-participate-in-the-gods-game` [Even If You’re Cultivating Immortality, Do You Still Have to Participate in the God’s Game?](https://mtl-novel.com/novel/even-if-youre-cultivating-immortality-do-you-still-have-to-participate-in-the-gods-game/) — catalog
+- **mtl-novel** `one-person-even-a-dog-owes-me-a-favor-if-it-comes-here` [One Person: Even a Dog Owes Me a Favor If It Comes Here](https://mtl-novel.com/novel/one-person-even-a-dog-owes-me-a-favor-if-it-comes-here/) — catalog
+- **mtl-novel** `dont-panic-tang-dynasty-ive-already-taken-in-this-enchanting-beauty-amidst-the-chaos` [Don’t Panic, Tang Dynasty, I’ve Already Taken in This Enchanting Beauty Amidst the Chaos](https://mtl-novel.com/novel/dont-panic-tang-dynasty-ive-already-taken-in-this-enchanting-beauty-amidst-the-chaos/) — catalog
+- **mtl-novel** `the-era-of-high-martial-arts-starting-with-body-refinement-to-reach-the-top` [The Era of High Martial Arts: Starting with Body Refinement to Reach the Top](https://mtl-novel.com/novel/the-era-of-high-martial-arts-starting-with-body-refinement-to-reach-the-top/) — catalog
+- **mtl-novel** `chaos-sword-emperor-refining-all-things-with-one-cauldron-invincible-across-the-myriad-heavens` [Chaos Sword Emperor: Refining All Things with One Cauldron, Invincible Across the Myriad Heavens](https://mtl-novel.com/novel/chaos-sword-emperor-refining-all-things-with-one-cauldron-invincible-across-the-myriad-heavens/) — catalog
