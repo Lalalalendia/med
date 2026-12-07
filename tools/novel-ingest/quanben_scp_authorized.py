@@ -242,9 +242,34 @@ def encrypt(data):
 
 def run(out):
     out.mkdir(parents=True,exist_ok=True)
-    receipt={"status":"NOT_COMPLETE","source":CATALOG,"expected_story_chapters":503,"verified_story_chapters":0,"verified_source_pages":0}
+    receipt={"status":"NOT_COMPLETE","source":CATALOG,"expected_story_chapters":503,
+             "verified_story_chapters":0,"verified_source_pages":0,"visited_source_pages":0,
+             "omitted_supplements":[]}
+    records=[]
+    combined=[]
+    files=io.BytesIO()
     def save():
         (out/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    def finalize(path, status):
+        data=("\n\n".join(combined)+"\n").encode("utf-8")
+        manifest={"source":CATALOG,"discovery":"public_next_links","status":status,
+                  "chapters":records,"omitted_supplements":receipt["omitted_supplements"],
+                  "combined_sha256":hashlib.sha256(data).hexdigest(),
+                  "verified_story_chapters":receipt["verified_story_chapters"]}
+        with zipfile.ZipFile(files,"a",compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("combined.txt",data)
+            z.writestr("manifest.json",json.dumps(manifest,ensure_ascii=False,indent=2))
+        with zipfile.ZipFile(files) as z:
+            if z.testzip() is not None:
+                raise ValueError("ZIP CRC check failed")
+            for r in records:
+                if hashlib.sha256(z.read(r["file"])).hexdigest()!=r["file_sha256"]:
+                    raise ValueError("ZIP hash check failed")
+            if hashlib.sha256(z.read("combined.txt")).hexdigest()!=manifest["combined_sha256"]:
+                raise ValueError("Combined hash check failed")
+        ciphertext=encrypt(files.getvalue())
+        (out/path).write_bytes(ciphertext)
+        return hashlib.sha256(ciphertext).hexdigest()
     try:
         source=Source()
         previews=preview_rows(source.get(CATALOG))
@@ -253,9 +278,6 @@ def run(out):
         receipt["discovery"]="public_next_links"
         save()
         print(f"Preview verified: {len(previews)} entries; following public next links",flush=True)
-        files=io.BytesIO()
-        combined=[]
-        records=[]
         hashes_seen=set()
         seen_story=[]
         current_url=previews[1]["url"]
@@ -267,8 +289,23 @@ def run(out):
                 if number is not None:
                     if number != len(seen_story)+1 or number>503:
                         raise ValueError(f"Unexpected story ordinal {number} at page {page_id}; expected {len(seen_story)+1}")
-                    seen_story.append(number)
-                text,n=body(soup,row)
+                try:
+                    text,n=body(soup,row)
+                except ValueError as exc:
+                    # Only the independently diagnosed non-story notice is eligible.
+                    # Never waive a story-body or access restriction failure.
+                    if (page_id != 168 or number is not None or norm(row["title"])!="改名了"
+                            or str(exc)!="Unrecognized or short body at page 168"):
+                        raise
+                    node=soup.select_one("[itemprop=articleBody]")
+                    if node is None or CJK.search(node.get_text()):
+                        raise
+                    receipt["omitted_supplements"].append({**row,"reason":"Verified non-story notice; source body has no CJK text","next_url":next_url})
+                    receipt["visited_source_pages"]+=1
+                    save()
+                    print("Recorded omitted non-story notice at page 168",flush=True)
+                    current_url=next_url
+                    continue
                 digest=hashlib.sha256(text.encode("utf-8")).hexdigest()
                 if digest in hashes_seen:
                     raise ValueError(f"Duplicate body at page {page_id}")
@@ -279,31 +316,40 @@ def run(out):
                 z.writestr(name,data)
                 combined.append(full.rstrip())
                 records.append({**row,"file":name,"cjk_chars":n,"body_sha256":digest,"file_sha256":hashlib.sha256(data).hexdigest(),"next_url":next_url})
+                if number is not None:
+                    seen_story.append(number)
                 receipt["verified_source_pages"]+=1
+                receipt["visited_source_pages"]+=1
                 receipt["verified_story_chapters"]+=int(number is not None)
                 receipt["status"]="COLLECTING"
                 save()
                 if page_id==1 or page_id%25==0 or page_id==514:
-                    print(f"Verified {page_id}/514 physical pages, {receipt['verified_story_chapters']}/503 numbered chapters",flush=True)
+                    print(f"Visited {page_id}/514 physical pages, {receipt['verified_story_chapters']}/503 numbered chapters",flush=True)
                 current_url=next_url
             if seen_story != list(range(1,504)) or current_url is not None:
                 raise ValueError("Final public navigation coverage check failed")
-            data=("\n\n".join(combined)+"\n").encode("utf-8")
-            z.writestr("combined.txt",data)
-            z.writestr("manifest.json",json.dumps({"source":CATALOG,"discovery":"public_next_links","chapters":records,"combined_sha256":hashlib.sha256(data).hexdigest()},ensure_ascii=False,indent=2))
-        if receipt["verified_story_chapters"]!=503 or len(records)!=514:
+        if (receipt["verified_story_chapters"]!=503 or receipt["visited_source_pages"]!=514
+                or len(records)+len(receipt["omitted_supplements"])!=514):
             raise ValueError("Completeness gate failed")
-        with zipfile.ZipFile(files) as z:
-            if z.testzip() is not None:
-                raise ValueError("ZIP CRC check failed")
-            for r in records:
-                if hashlib.sha256(z.read(r["file"])).hexdigest()!=r["file_sha256"]:
-                    raise ValueError("ZIP hash check failed")
-        ciphertext=encrypt(files.getvalue())
-        (out/"quanben-scp.zip.enc").write_bytes(ciphertext)
-        receipt.update(status="COMPLETE_ENCRYPTED",encrypted_sha256=hashlib.sha256(ciphertext).hexdigest(),cjk_chars=sum(r["cjk_chars"] for r in records))
+        archive_status="COMPLETE_STORY_SUPPLEMENTS_PARTIAL" if receipt["omitted_supplements"] else "COMPLETE_ENCRYPTED"
+        digest=finalize("quanben-scp.zip.enc",archive_status)
+        receipt.update(status=archive_status,encrypted_sha256=digest,cjk_chars=sum(r["cjk_chars"] for r in records))
     except Exception as exc:
         receipt.update(status="BLOCKED_OR_INCOMPLETE",error=type(exc).__name__+": "+str(exc)[:700])
+        if records:
+            try:
+                # The with block has closed the partial ZIP. Repack only validated records.
+                prior=files
+                files=io.BytesIO()
+                with zipfile.ZipFile(prior) as original, zipfile.ZipFile(files,"w",compression=zipfile.ZIP_DEFLATED) as partial:
+                    for row in records:
+                        data=original.read(row["file"])
+                        if hashlib.sha256(data).hexdigest()!=row["file_sha256"]:
+                            raise ValueError("Partial archive hash mismatch")
+                        partial.writestr(row["file"],data)
+                receipt["partial_encrypted_sha256"]=finalize("quanben-scp-partial.zip.enc","PARTIAL")
+            except Exception as partial_exc:
+                receipt["partial_archive_error"]=type(partial_exc).__name__+": "+str(partial_exc)[:300]
         save()
         print(json.dumps(receipt,ensure_ascii=False),flush=True)
         return 1
