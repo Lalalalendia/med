@@ -27,7 +27,7 @@ jobs:
       - name: Offline regression tests
         run: python tools/novel-ingest/quanben_scp_authorized.py --self-test
       - name: Authorized export with robots and completeness gates
-        run: python tools/novel-ingest/quanben_scp_authorized.py --authorized
+        run: python tools/novel-ingest/quanben_scp_authorized.py --authorized --tail
       - name: Publish metadata receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -40,7 +40,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: quanben-scp-encrypted
+          name: quanben-scp-tail-encrypted
           path: out/quanben-scp/quanben-scp.zip.enc
           if-no-files-found: error
           retention-days: 14
@@ -48,7 +48,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: quanben-scp-partial-encrypted
+          name: quanben-scp-tail-partial-encrypted
           path: out/quanben-scp/quanben-scp-partial.zip.enc
           if-no-files-found: warn
           retention-days: 14
