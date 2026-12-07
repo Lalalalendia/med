@@ -55,17 +55,27 @@
       "url": "https://www.hsrnsw1.org/xshs/215061/",
       "status": "catalog_visible",
       "latest_number": 379
+    },
+    {
+      "source": "Youwei",
+      "url": "https://www.youweisw.com/ywsk/38514750799/",
+      "status": "search_index_catalog",
+      "latest_number": 380,
+      "body_access": "unverified"
     }
   ],
   "notes": [
     "Numbered chapters must be distinguished from announcements and volume notes; catalog row count does not establish a gap-free sequence.",
     "Latest numbers are observations from source pages and may differ between sources.",
-    "Rights to reproduce the full text and permission for automated source access have not been established for this book. Do not fetch chapter bodies until these conditions are satisfied.",
-    "No text fetched, no workflow dispatched, no paywall or access-control bypass."
+    "User confirmed all necessary permissions on 2026-12-07; confirmation is user-provided, not independent legal verification.",
+    "Direct web access to Shengxuxu, FY4 and Qiumao could not be verified; search-index metadata is not proof of chapter access.",
+    "Target 381 is provisional; fresh search metadata confirms Qiumao and Youwei at 380, Huoshan at 379."
   ],
   "collection": {
-    "state": "catalog_preflight",
+    "state": "collector_prepared",
     "numbered_chapters_collected": 0,
-    "text_files": 0
+    "text_files": 0,
+    "collector": "tools/novel-ingest/what_they_are_real.py",
+    "target": 381
   }
 }
