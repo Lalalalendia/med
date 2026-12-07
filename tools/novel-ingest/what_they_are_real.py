@@ -95,6 +95,8 @@ class Client:
                     raise Reject("redirect downgrade")
                 if not r.headers.get("Location") or target == url:
                     raise Reject("invalid redirect")
+                print("REDIRECT", urlsplit(url).hostname, "->", urlsplit(target).hostname, urlsplit(target).path[:160], flush=True)
+                self.validate(target)
                 url = target
                 continue
             if r.status_code in (401, 403, 429, 451):
@@ -113,31 +115,67 @@ def parse_catalog(html, base):
     headings = " ".join(n.get_text(" ", strip=True) for n in soup.select("h1,title"))
     if compact(TITLE) not in compact(headings) or AUTHOR not in soup.get_text(" ", strip=True):
         raise Reject("catalog title or author mismatch")
-    found = {}
     prefix = urlsplit(base).path.rstrip("/") + "/"
+    direct = {}
+    groups = {}
+    stats = {"anchors": 0, "numbered": 0, "same_host": 0, "same_prefix": 0, "examples": []}
+    def add(mapping, n, row):
+        if n in mapping and mapping[n]["url"] != row["url"]:
+            raise Reject(f"conflicting URLs for chapter {n}")
+        if n not in mapping or len(row["title"]) > len(mapping[n]["title"]):
+            mapping[n] = row
     for a in soup.select("a[href]"):
+        stats["anchors"] += 1
         label = a.get_text(" ", strip=True)
         n = chapter_number(label)
         if n is None or n < 1:
             continue
+        stats["numbered"] += 1
         url = urldefrag(urljoin(base, a["href"]))[0]
         p = urlsplit(url)
+        if len(stats["examples"]) < 5:
+            stats["examples"].append({"ordinal":n,"host":p.hostname,"path":p.path[:200],"scheme":p.scheme})
         if (p.hostname != urlsplit(base).hostname or p.scheme not in ("http","https")
-                or not p.path.startswith(prefix) or p.path == prefix):
+                or p.username or p.password or p.port not in (None,80,443)
+                or (urlsplit(base).scheme == "https" and p.scheme != "https")
+                or p.path == urlsplit(base).path):
             continue
-        if n in found and found[n]["url"] != url:
-            raise Reject(f"conflicting URLs for chapter {n}")
-        if n not in found or len(label) > len(found[n]["title"]):
-            found[n] = {"ordinal": n, "title": label, "url": url}
-    if not found or len({c["url"] for c in found.values()}) != len(found):
+        stats["same_host"] += 1
+        row = {"ordinal": n, "title": label, "url": url, "catalog_url":base}
+        if p.path.startswith(prefix) and p.path != prefix:
+            stats["same_prefix"] += 1
+            add(direct,n,row)
+            continue
+        # A book catalog may link to a different directory on the same host.
+        # Require a coherent path family and book identity on every chapter.
+        parent, _, name = p.path.rpartition("/")
+        family = re.sub(r"\d+(?=(?:\.[a-zA-Z0-9]+)?$)", "{chapter}", name)
+        if family == name:
+            continue
+        group = groups.setdefault((parent,family),{})
+        add(group,n,dict(row,require_book_identity=True))
+    print("CATALOG_DIAGNOSTICS", json.dumps(stats,ensure_ascii=False),flush=True)
+    candidates = [direct] + [g for g in groups.values() if contiguous(g) >= 379]
+    candidates = [g for g in candidates if g and len({c["url"] for c in g.values()})==len(g)]
+    if not candidates:
         raise Reject("empty catalog or duplicate chapter URLs")
-    return found
+    candidates.sort(key=contiguous,reverse=True)
+    if len(candidates)>1 and contiguous(candidates[0])==contiguous(candidates[1]) and candidates[0]!=candidates[1]:
+        raise Reject("ambiguous chapter URL families")
+    return candidates[0]
 
 def parse_body(html, chapter):
     soup = BeautifulSoup(html, "html.parser")
     heads = [x.get_text(" ", strip=True) for x in soup.select("h1,h2,.chapter-title")]
     if not any(chapter_number(h) == chapter["ordinal"] for h in heads):
         raise Reject("chapter heading missing or ordinal mismatch")
+    if chapter.get("require_book_identity"):
+        book_url = chapter["catalog_url"]
+        titles = " ".join(n.get_text(" ",strip=True) for n in soup.select("title,h1,.breadcrumb,.bookname,.book-title"))
+        backlink = any(urldefrag(urljoin(chapter["url"],a["href"]))[0].rstrip("/") == book_url.rstrip("/")
+                       for a in soup.select("a[href]"))
+        if compact(TITLE) not in compact(titles) and not backlink:
+            raise Reject("alternate-path chapter book identity unverified")
     heading = next(h for h in heads if chapter_number(h) == chapter["ordinal"])
     label = compact(chapter["title"])
     if len(label) > 10 and compact(heading) != label:
@@ -269,6 +307,17 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(chapter_number("第372章"),372)
         with self.assertRaises(Reject):
             parse_catalog(html+'<a href="other.html">第一章：甲</a>',"https://example.com/123/")
+    def test_alternate_catalog_path(self):
+        html=f'<h1>{TITLE}</h1><p>{AUTHOR}</p>'
+        html += "".join(f'<a href="/read/123/{n}.html">第{n}章：测试</a>' for n in range(1,381))
+        cat=parse_catalog(html,"https://example.com/book/123/")
+        self.assertEqual(contiguous(cat),380)
+        self.assertTrue(cat[1]["require_book_identity"])
+        chapter='<h1>第1章：测试</h1><div id="content">'+("这是测试文字。"*100)+'</div>'
+        with self.assertRaises(Reject):
+            parse_body(chapter,cat[1])
+        self.assertGreater(parse_body(f'<title>{TITLE}</title>'+chapter,cat[1])[2],400)
+
     def test_body_and_pagination(self):
         row={"ordinal":1,"title":"第一章：甲"}
         html='<h1>第一章：甲</h1><div id="content">'+("这是测试文字。"*100)+'</div>'
