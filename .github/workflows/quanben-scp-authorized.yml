@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: quanben-scp-authorized
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   collect:
     if: github.ref_name == 'collect/quanben-scp-20261207'
@@ -43,4 +43,12 @@ jobs:
           name: quanben-scp-encrypted
           path: out/quanben-scp/quanben-scp.zip.enc
           if-no-files-found: error
+          retention-days: 14
+      - name: Publish encrypted partial archive on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quanben-scp-partial-encrypted
+          path: out/quanben-scp/quanben-scp-partial.zip.enc
+          if-no-files-found: warn
           retention-days: 14
