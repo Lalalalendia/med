@@ -112,7 +112,7 @@ class Source:
         self.robot = RobotFileParser()
         self.delay = 3.0
         self.last = 0.0
-        response = self.session.get(BASE+"/robots.txt",timeout=30,allow_redirects=False)
+        response = self.request(BASE+"/robots.txt", timeout=30)
         if response.status_code in (404,410):
             self.robot.parse(["User-agent: *","Allow: /"])
         elif response.status_code == 200 and "<html" not in response.text[:2000].lower():
@@ -129,14 +129,35 @@ class Source:
             self.delay=max(self.delay,rate.seconds/rate.requests)
         self.last=time.monotonic()
 
+    def request(self, url, timeout):
+        """Retry transient transport failures only; never retry access denials."""
+        for attempt in range(3):
+            time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
+            try:
+                response=self.session.get(url,timeout=timeout,allow_redirects=False)
+            except requests.exceptions.SSLError:
+                raise
+            except (requests.exceptions.Timeout,requests.exceptions.ConnectionError):
+                self.last=time.monotonic()
+                if attempt==2:
+                    raise
+                print(f"Transient network failure; bounded retry {attempt+1}/2",flush=True)
+                time.sleep(max(self.delay,15*(2**attempt)))
+                continue
+            self.last=time.monotonic()
+            if response.status_code in (502,503,504) and attempt<2 and not response.headers.get("Retry-After"):
+                print(f"Transient HTTP {response.status_code}; bounded retry {attempt+1}/2",flush=True)
+                time.sleep(max(self.delay,15*(2**attempt)))
+                continue
+            return response
+        raise AssertionError("Unreachable retry state")
+
     def get(self,url):
         if url != CATALOG and locator(url) is None:
             raise ValueError("URL outside fixed source")
         if not self.robot.can_fetch(AGENT,url):
             raise ValueError("robots.txt disallows requested page")
-        time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
-        response=self.session.get(url,timeout=40,allow_redirects=False)
-        self.last=time.monotonic()
+        response=self.request(url,timeout=40)
         if response.status_code != 200:
             raise ValueError(f"HTTP {response.status_code}; stopping without bypass")
         if "html" not in response.headers.get("Content-Type","").lower():
@@ -401,6 +422,31 @@ def self_test():
         pass
     else:
         raise AssertionError("Skipped next page accepted")
+    from unittest.mock import Mock, patch
+    src=Source.__new__(Source)
+    src.session=Mock()
+    src.delay=3.0
+    src.last=0.0
+    ok=Mock(status_code=200,headers={})
+    with patch.object(time,"sleep"):
+        src.session.get.side_effect=[requests.exceptions.ConnectTimeout("fixture"),ok]
+        assert src.request(BASE+"/robots.txt",30) is ok
+        assert src.session.get.call_count==2
+        for status in (403,429,503):
+            src.session.get.reset_mock()
+            denied=Mock(status_code=status,headers={"Retry-After":"120"} if status==503 else {})
+            src.session.get.side_effect=[denied]
+            assert src.request(BASE+"/robots.txt",30) is denied
+            assert src.session.get.call_count==1
+        src.session.get.reset_mock()
+        src.session.get.side_effect=[requests.exceptions.ConnectTimeout("fixture")]*3
+        try:
+            src.request(BASE+"/robots.txt",30)
+        except requests.exceptions.ConnectTimeout:
+            pass
+        else:
+            raise AssertionError("Exhausted retry accepted")
+        assert src.session.get.call_count==3
     print("Offline regression checks passed")
 
 if __name__=="__main__":
