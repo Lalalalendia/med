@@ -1,0 +1,46 @@
+name: Quanben SCP authorized export
+on:
+  push:
+    branches:
+      - collect/quanben-scp-20261207
+    paths:
+      - '.github/workflows/quanben-scp-authorized.yml'
+      - 'tools/novel-ingest/quanben_scp_authorized.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quanben-scp-authorized
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == 'collect/quanben-scp-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 cryptography
+      - name: Offline regression tests
+        run: python tools/novel-ingest/quanben_scp_authorized.py --self-test
+      - name: Authorized export with robots and completeness gates
+        run: python tools/novel-ingest/quanben_scp_authorized.py --authorized
+      - name: Publish metadata receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quanben-scp-receipt
+          path: out/quanben-scp/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish encrypted archive only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quanben-scp-encrypted
+          path: out/quanben-scp/quanben-scp.zip.enc
+          if-no-files-found: error
+          retention-days: 14
