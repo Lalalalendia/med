@@ -114,11 +114,12 @@ class Client:
             return r
         raise Reject("too many redirects")
 
-def parse_catalog(html, base):
+def parse_catalog(html, base, page_url=None):
     soup = BeautifulSoup(html, "html.parser")
     headings = " ".join(n.get_text(" ", strip=True) for n in soup.select("h1,title"))
     if compact(TITLE) not in compact(headings) or AUTHOR not in soup.get_text(" ", strip=True):
         raise Reject("catalog title or author mismatch")
+    page_url = page_url or base
     prefix = urlsplit(base).path.rstrip("/") + "/"
     direct = {}
     groups = {}
@@ -135,7 +136,7 @@ def parse_catalog(html, base):
         if n is None or n < 1:
             continue
         stats["numbered"] += 1
-        url = urldefrag(urljoin(base, a["href"]))[0]
+        url = urldefrag(urljoin(page_url, a["href"]))[0]
         p = urlsplit(url)
         if len(stats["examples"]) < 5:
             stats["examples"].append({"ordinal":n,"host":p.hostname,"path":p.path[:200],"scheme":p.scheme})
@@ -277,6 +278,66 @@ def contiguous(catalog):
         end += 1
     return end
 
+def sgshu_catalog_pages(html, page_url, base):
+    """Only explicit same-book pagination URLs, never guessed URLs or script execution."""
+    soup = BeautifulSoup(html, "html.parser")
+    result = set()
+    root = urlsplit(base)
+    book_prefix = root.path.rstrip("/")
+    for node in soup.select("a[href],select option[value]"):
+        label = node.get_text(" ",strip=True)
+        if node.name == "a":
+            raw = node.get("href","")
+            if chapter_number(label) is not None:
+                continue
+            if not (re.fullmatch(r"\s*(?:\d{1,4}|下一页|下一頁|下页|下頁|上一页|上一頁|末页|尾页|首页|下一页[>»]+|[>»]+)\s*",label)
+                    or "next" in (node.get("rel") or [])
+                    or re.search(r"\d+\s*[-~—至]\s*\d+",label)):
+                continue
+        else:
+            raw = node.get("value","")
+            if not re.search(r"\d+\s*[-~—至]\s*\d+|第\s*\d+\s*页",label):
+                continue
+        url = urldefrag(urljoin(page_url,raw))[0]
+        p = urlsplit(url)
+        if (p.scheme != root.scheme or p.netloc != root.netloc or p.username or p.password):
+            continue
+        if not (p.path.rstrip("/") == book_prefix or p.path.startswith(book_prefix+"/")
+                or re.fullmatch(re.escape(book_prefix)+r"[_-]\d+(?:\.html)?",p.path)):
+            continue
+        if url != page_url and url != base and (p.path != root.path or p.query != root.query):
+            result.add(url)
+    return sorted(result)
+
+def read_sgshu_catalog(client, response, base, catalog):
+    """Expand only advertised catalog links and retain verified rows on partial failure."""
+    visited = {response.url}
+    queued = sgshu_catalog_pages(response.text,response.url,base)
+    print("SGSHU_PAGINATION",len(queued),flush=True)
+    for _ in range(8):
+        if not queued:
+            break
+        url = queued.pop(0)
+        if url in visited:
+            continue
+        visited.add(url)
+        try:
+            page = client.request(url)
+            extra = parse_catalog(page.text,base,page.url)
+            for n,row in extra.items():
+                if n in catalog and catalog[n]["url"] != row["url"]:
+                    raise Reject(f"conflicting SGshu page entry {n}")
+            catalog.update(extra)
+            if len({r["url"] for r in catalog.values()})!=len(catalog):
+                raise Reject("duplicate chapter URLs in combined catalog")
+            queued.extend(u for u in sgshu_catalog_pages(page.text,page.url,base)
+                          if u not in visited and u not in queued)
+            print("SGSHU_CATALOG_PAGE",len(extra),contiguous(catalog),flush=True)
+        except (Reject,requests.RequestException,ValueError) as e:
+            print("SGSHU_CATALOG_PAGE_STOP",str(e)[:300],flush=True)
+            break
+    return catalog
+
 def collect(out):
     out.mkdir(parents=True, exist_ok=True)
     manifest = {"title": TITLE, "author": AUTHOR, "target": TARGET,
@@ -292,7 +353,7 @@ def collect(out):
     # Previous live probes returned gates, TLS failure or HTTP 403. Do not retry their chapter bodies.
     previously_blocked = {"fy4", "youwei", "qiumao", "aidu38", "bokank", "shengxuxu", "zhgjwdw", "huoshan"}
     for source,url in SOURCES:
-        if source in {"shengxuxu", "zhgjwdw", "huoshan"}:
+        if source in previously_blocked:
             manifest["probes"].append({"source":source,"url":url,"status":"skipped_previous_access_failure"})
             save()
             continue
@@ -302,11 +363,13 @@ def collect(out):
             client = Client(url)
             resp = client.request(url)
             catalog = parse_catalog(resp.text, resp.url)
+            if source == "sgshu":
+                catalog = read_sgshu_catalog(client,resp,resp.url,catalog)
             end = contiguous(catalog)
             probe.update(status="catalog_ok", count=len(catalog), contiguous=end,
                          max_number=max(catalog), missing=[n for n in range(1,TARGET+1) if n not in catalog])
             (catalog_dir / (source + ".json")).write_text(json.dumps({"title":TITLE,"source":source,"catalog_url":resp.url,"contiguous":end,"chapters":[catalog[n] for n in sorted(catalog)]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-            if source not in previously_blocked and end >= 350:
+            if source not in previously_blocked and end >= 1:
                 choices.append((min(end,TARGET), source,client,catalog))
             elif source in previously_blocked:
                 probe["body_status"] = "not_retried_previous_access_failure"
@@ -323,7 +386,7 @@ def collect(out):
     for end, source, client, catalog in choices:
         try:
             pilot = {}
-            for n in sorted({1, min(2,end), end}):
+            for n in [1]:
                 row = catalog[n]
                 pilot[n] = read_chapter(client,row)
             if len({hashlib.sha256(x[0].encode()).hexdigest() for x in pilot.values()}) != len(pilot):
@@ -420,6 +483,13 @@ class FixtureTests(unittest.TestCase):
         response._content=b'{"error":"unavailable"}'
         with self.assertRaises(Reject):
             read_chapter(client,{"ordinal":1,"title":"第一章：甲","url":response.url})
+
+    def test_sgshu_catalog_pagination(self):
+        base="https://example.com/id128209/"
+        html='<a href="?page=2">下一页</a><a href="/id128209/2.html">第二章：乙</a><a href="https://other.example/?page=2">下一页</a><a href="/id555/">下一页</a>'
+        self.assertEqual(sgshu_catalog_pages(html,base,base),[base+"?page=2"])
+        html=f'<h1>{TITLE}</h1><p>{AUTHOR}</p><a href="2.html">第二章：乙</a>'
+        self.assertEqual(parse_catalog(html,base,base+"?page=2")[2]["url"],base+"2.html")
 
     def test_body_and_pagination(self):
         row={"ordinal":1,"title":"第一章：甲"}
