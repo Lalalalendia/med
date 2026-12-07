@@ -1,0 +1,54 @@
+name: Quanben public catalog inspection
+on:
+  push:
+    branches:
+      - collect/quanben-scp-20261207
+    paths:
+      - '.github/workflows/quanben-scp-catalog-inspection.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 cryptography
+      - name: Inspect public navigation controls without storing prose
+        run: |
+          python - <<'PY'
+          import sys, re, json
+          sys.path.insert(0,"tools/novel-ingest")
+          from quanben_scp_authorized import Source, CATALOG, locator
+          from urllib.parse import urljoin, urlsplit
+          src=Source()
+          soup=src.get(CATALOG)
+          print("CATALOG",CATALOG)
+          for el in soup.find_all(string=lambda v:v and "展开完整列表" in v):
+              for parent in [el.parent,el.parent.parent]:
+                  print("EXPAND_CONTROL",str(parent)[:1500] if parent.name in ("a","button","span","div","li") and len(parent.get_text(strip=True))<100 else json.dumps({"tag":parent.name,"attrs":parent.attrs},ensure_ascii=False))
+          for tag in soup.select("script[src]"):
+              print("SCRIPT_SRC",urlsplit(urljoin(CATALOG,tag["src"])).path)
+          for tag in soup.select("a[href],button,[data-url],[data-href],[onclick]"):
+              title=tag.get_text(" ",strip=True)
+              if any(x in title for x in ("展开","完整","目录","下一页","全部")) and len(title)<100:
+                  print("NAV_CONTROL",json.dumps({"tag":tag.name,"attrs":tag.attrs,"label":title},ensure_ascii=False)[:1200])
+          rows=[(locator(urljoin(CATALOG,a["href"])),a.get_text(" ",strip=True)) for a in soup.select("a[href]")]
+          rows=[r for r in rows if r[0] is not None]
+          print("CATALOG_LINKS",len(rows),"UNIQUE_IDS",len(set(r[0] for r in rows)))
+          first=next((urljoin(CATALOG,a["href"]) for a in soup.select("a[href]") if locator(urljoin(CATALOG,a["href"]))==1),None)
+          if first:
+              page=src.get(first)
+              print("FIRST_PAGE_HEADINGS",json.dumps([x.get_text(" ",strip=True) for x in page.select("h1,h2")][:4],ensure_ascii=False))
+              for a in page.select("a[href]"):
+                  t=a.get_text(" ",strip=True)
+                  if t in ("下一章","下一页","目录","返回目录"):
+                      print("READER_NAV",json.dumps({"label":t,"path":urlsplit(urljoin(first,a["href"])).path},ensure_ascii=False))
+              for sel in ("[itemprop=articleBody]","#content","#articlebody","#chaptercontent",".articlebody",".article-content",".read-content",".chapter-content"):
+                  node=page.select_one(sel)
+                  if node:
+                      print("BODY_CANDIDATE",sel,"paragraphs",len(node.select("p")),"CJK",len(re.findall(r"[\u3400-\u9fff]",node.get_text())))
+          PY
