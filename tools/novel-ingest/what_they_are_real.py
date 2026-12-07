@@ -9,7 +9,7 @@ import sys
 import time
 import unittest
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urldefrag
+from urllib.parse import urljoin, urlsplit, urldefrag, parse_qs
 from urllib.robotparser import RobotFileParser
 
 import requests
@@ -189,7 +189,7 @@ def heading_matches(value, chapter):
     # Require exact agreement with a substantial catalog title; never guess.
     return len(suffix) >= 6 and value == suffix
 
-def parse_body(html, chapter):
+def parse_body(html, chapter, *, selectors=SELECTORS, allow_pagination=False, min_cjk=400):
     soup = BeautifulSoup(html, "html.parser")
     page = soup.get_text(" ", strip=True)
     if any(x in page.lower() for x in GATES):
@@ -213,11 +213,11 @@ def parse_body(html, chapter):
                        for a in soup.select("a[href]"))
         if compact(TITLE) not in compact(titles) and not backlink:
             raise Reject("alternate-path chapter book identity unverified")
-    if any(re.fullmatch(r"\s*(?:下一[页頁]|下[一]?页|继续阅读下一页)\s*[>»]?\s*",
+    if not allow_pagination and any(re.fullmatch(r"\s*(?:下一[页頁]|下[一]?[页頁]|继续阅读下一[页頁])\s*[>»]*\s*",
                         a.get_text(" ", strip=True)) for a in soup.select("a[href]")):
         raise Reject("pagination requires a verified source-specific adapter")
     candidates = []
-    for sel in SELECTORS:
+    for sel in selectors:
         node = soup.select_one(sel)
         if not node:
             continue
@@ -226,7 +226,7 @@ def parse_body(html, chapter):
             junk.decompose()
         body = normalize_body(clone.get_text("\n", strip=True))
         chars = len(re.findall(r"[\u3400-\u9fff]", body))
-        if chars >= 400 and chars / max(len(re.sub(r"\s", "", body)),1) >= .45:
+        if chars >= min_cjk and chars / max(len(re.sub(r"\s", "", body)),1) >= .45:
             candidates.append((sel,body,chars))
     if not candidates:
         print("BODY_DIAGNOSTICS",json.dumps({
@@ -244,6 +244,83 @@ def parse_body(html, chapter):
     if len(body) > 150_000:
         raise Reject("implausibly long chapter")
     return body, sel, chars
+
+SGSHU_PAGE_LABEL = re.compile(r"^(?:下一[页頁]|下[页頁]|继续阅读下一[页頁]|[>»]+)\s*[>»]*$")
+SGSHU_PREVIEW = re.compile(r"本章未完|本章尚未读完|试读结束|剩余内容.{0,12}(?:登录|订阅|付费)|(?:请|需)登录.{0,12}阅读|请订阅本章|阅读全文需|开通会员.{0,12}阅读")
+
+def sgshu_next_part(soup, page_url, chapter_url):
+    root = urlsplit(chapter_url)
+    stem = root.path.removesuffix(".html")
+    targets = set()
+    observed = []
+    for a in soup.select("a[href]"):
+        label = a.get_text(" ",strip=True)
+        if not (SGSHU_PAGE_LABEL.fullmatch(label) or "next" in (a.get("rel") or [])):
+            continue
+        target = urldefrag(urljoin(page_url,a["href"]))[0]
+        p = urlsplit(target)
+        observed.append({"label":label[:40],"path":p.path[:160],"same_host":p.netloc==root.netloc})
+        if p.scheme != root.scheme or p.netloc != root.netloc or p.username or p.password:
+            continue
+        q = parse_qs(p.query)
+        same_file_page = p.path==root.path and len(q)==1 and (
+            ("page" in q and len(q["page"])==1 and q["page"][0].isdigit()) or
+            ("p" in q and len(q["p"])==1 and q["p"][0].isdigit()))
+        same_stem_page = not q and bool(re.fullmatch(re.escape(stem)+r"[_-]\d+\.html",p.path))
+        if (same_file_page or same_stem_page) and target != page_url and target != chapter_url:
+            targets.add(target)
+    print("SGSHU_PART_LINKS",json.dumps(observed,ensure_ascii=False),flush=True)
+    if len(targets)>1:
+        raise Reject("ambiguous same-chapter continuation")
+    return next(iter(targets),None)
+
+def read_sgshu_chapter(client,row,first_response=None):
+    """Read only explicitly linked public pages of the same chapter."""
+    response = first_response or client.request(row["url"])
+    visited = set()
+    pieces = []
+    digests = set()
+    for _ in range(12):
+        if response.url in visited:
+            raise Reject("chapter page loop")
+        visited.add(response.url)
+        ctype = response.headers.get("Content-Type","").split(";")[0].lower()
+        if response.status_code != 200 or ctype not in ("text/html","application/xhtml+xml",""):
+            raise Reject("unexpected chapter-part HTTP response")
+        soup = BeautifulSoup(response.text,"html.parser")
+        article = soup.select_one("article.font_max")
+        if article is None:
+            raise Reject("SGshu reading article absent")
+        next_url = sgshu_next_part(soup,response.url,row["url"])
+        if any(x in response.text.lower() for x in GATES):
+            raise Reject("authentication, paid content, or challenge")
+        visible = soup.get_text(" ",strip=True)
+        if SGSHU_PREVIEW.search(visible) and not next_url:
+            raise Reject("preview/incomplete marker without public continuation")
+        body,sel,chars = parse_body(response.text,row,selectors=("article.font_max",),
+                                    allow_pagination=bool(next_url),min_cjk=150)
+        sha = hashlib.sha256(body.encode()).hexdigest()
+        if sha in digests:
+            raise Reject("duplicate chapter parts")
+        digests.add(sha)
+        pieces.append(body)
+        print("SGSHU_PART",row["ordinal"],len(pieces),chars,"more",bool(next_url),flush=True)
+        if not next_url:
+            joined = normalize_body("\n\n".join(pieces))
+            total = len(re.findall(r"[\u3400-\u9fff]",joined))
+            # The official publicly readable chapter 1 is substantially longer
+            # than the 710-character article observed in the previous run.
+            # A minimum is only a truncation screen, not proof of completeness.
+            minimum = 1200 if row["ordinal"]==1 else 1000
+            if total<minimum:
+                raise Reject(f"possible truncated chapter: {total} CJK chars < {minimum}; no explicit continuation")
+            if SGSHU_PREVIEW.search(joined):
+                raise Reject("remaining preview/incomplete marker in chapter text")
+            return joined,"article.font_max",total
+        if next_url in visited:
+            raise Reject("chapter continuation loop")
+        response = client.request(next_url)
+    raise Reject("chapter part limit exceeded")
 
 def read_chapter(client, row):
     response = client.request(row["url"])
@@ -267,6 +344,8 @@ def read_chapter(client, row):
         print("RESPONSE_DIAGNOSTICS",json.dumps(info),flush=True)
         raise Reject("challenge or empty response")
     try:
+        if urlsplit(row["url"]).hostname == "www.sgshu.com":
+            return read_sgshu_chapter(client,row,response)
         return parse_body(response.text,row)
     except Reject:
         print("RESPONSE_DIAGNOSTICS",json.dumps(info),flush=True)
@@ -483,6 +562,35 @@ class FixtureTests(unittest.TestCase):
         response._content=b'{"error":"unavailable"}'
         with self.assertRaises(Reject):
             read_chapter(client,{"ordinal":1,"title":"第一章：甲","url":response.url})
+
+    def test_sgshu_chapter_pagination(self):
+        from unittest.mock import Mock
+        base="https://www.sgshu.com/id128209/100727.html"
+        row={"ordinal":1,"title":"第一章：测试","url":base}
+        def response(url,article,nav=""):
+            r=requests.Response()
+            r.status_code=200
+            r.url=url
+            r.headers["Content-Type"]="text/html; charset=utf-8"
+            r.encoding="utf-8"
+            r._content=(f'<h1>第一章：测试</h1><article class="font_max">{article}</article>{nav}').encode()
+            return r
+        first=response(base,"这是测试文字。"*115,'<a href="100727_2.html">下一页</a>')
+        second=response(base.replace(".html","_2.html"),"另一段测试正文。"*115,'<a href="100728.html">下一章</a>')
+        client=Mock()
+        client.request.return_value=second
+        body,selector,count=read_sgshu_chapter(client,row,first)
+        self.assertGreaterEqual(count,1200)
+        self.assertEqual(selector,"article.font_max")
+        client.request.assert_called_once_with(second.url)
+        short=response(base,"这是测试文字。"*90,'<a href="100728.html">下一章</a>')
+        with self.assertRaises(Reject):
+            read_sgshu_chapter(client,row,short)
+        cross=BeautifulSoup('<a href="https://other.example/100727_2.html">下一页</a>',"html.parser")
+        self.assertIsNone(sgshu_next_part(cross,base,base))
+        gate=response(base,"这是测试文字。"*220,"<p>试读结束</p>")
+        with self.assertRaises(Reject):
+            read_sgshu_chapter(client,row,gate)
 
     def test_sgshu_catalog_pagination(self):
         base="https://example.com/id128209/"
