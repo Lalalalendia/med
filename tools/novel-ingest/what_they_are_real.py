@@ -24,6 +24,9 @@ SOURCES = [
     ("fy4", "https://www.fy4.net/fy/0217614750831/"),
     ("youwei", "https://www.youweisw.com/ywsk/38514750799/"),
     ("qiumao", "https://m.czqiumao.com/qiu/22915432861/"),
+    ("aidu38", "https://www.aidu38.com/aid/26314750840/"),
+    ("zhgjwdw", "https://www.zhgjwdw.com/book/110306.html"),
+    ("bokank", "https://m.bokank.com/novel-5/14750817/"),
     ("huoshan", "https://www.hsrnsw1.org/xshs/215061/"),
 ]
 UA = "NovelSourceIngest/1.0"
@@ -240,6 +243,33 @@ def parse_body(html, chapter):
         raise Reject("implausibly long chapter")
     return body, sel, chars
 
+def read_chapter(client, row):
+    response = client.request(row["url"])
+    soup = BeautifulSoup(response.text, "html.parser")
+    content_type = response.headers.get("Content-Type","").split(";")[0].lower()
+    scripts = soup.find_all("script")
+    info = {
+        "ordinal":row["ordinal"], "host":urlsplit(response.url).hostname,
+        "status":response.status_code,"content_type":content_type,
+        "bytes":len(response.content),"visible_chars":len(soup.get_text(strip=True)),
+        "headings":len(soup.select("title,h1,h2,h3")),
+        "scripts":len(scripts), "external_scripts":sum(bool(s.get("src")) for s in scripts),
+        "forms":len(soup.select("form")), "has_html":soup.html is not None,
+        "has_body":soup.body is not None,
+        "challenge_marker":any(x in response.text.lower() for x in GATES),
+    }
+    if content_type not in ("text/html","application/xhtml+xml",""):
+        print("RESPONSE_DIAGNOSTICS",json.dumps(info),flush=True)
+        raise Reject("non-HTML chapter response; source-specific authorized export required")
+    if info["challenge_marker"] or not response.content.strip():
+        print("RESPONSE_DIAGNOSTICS",json.dumps(info),flush=True)
+        raise Reject("challenge or empty response")
+    try:
+        return parse_body(response.text,row)
+    except Reject:
+        print("RESPONSE_DIAGNOSTICS",json.dumps(info),flush=True)
+        raise
+
 def contiguous(catalog):
     end = 0
     while end+1 in catalog:
@@ -283,7 +313,7 @@ def collect(out):
             pilot = {}
             for n in sorted({1, min(2,end), end}):
                 row = catalog[n]
-                pilot[n] = parse_body(client.request(row["url"]).text,row)
+                pilot[n] = read_chapter(client,row)
             if len({hashlib.sha256(x[0].encode()).hexdigest() for x in pilot.values()}) != len(pilot):
                 raise Reject("duplicate pilot bodies")
             selected = (end,source,client,catalog,pilot)
@@ -308,7 +338,7 @@ def collect(out):
             if n in pilot:
                 body,sel,chars = pilot[n]
             else:
-                body,sel,chars = parse_body(client.request(row["url"]).text,row)
+                body,sel,chars = read_chapter(client,row)
             digest = hashlib.sha256(body.encode()).hexdigest()
             if digest in seen:
                 raise Reject("duplicate chapter body")
@@ -362,6 +392,22 @@ class FixtureTests(unittest.TestCase):
             parse_body('<title>第1章：不同的章节名称</title>'+body,row)
         with self.assertRaises(Reject):
             parse_body('<title>第1章：这是测试章节标题</title>'+body+'<p>本章为付费章节</p>',row)
+
+    def test_response_diagnostics(self):
+        from unittest.mock import Mock
+        client=Mock()
+        response=requests.Response()
+        response.status_code=200
+        response.url="https://example.com/1.html"
+        response.headers["Content-Type"]="text/html"
+        response._content=b'<script src="/reader.js"></script>'
+        client.request.return_value=response
+        with self.assertRaises(Reject):
+            read_chapter(client,{"ordinal":1,"title":"第一章：甲","url":response.url})
+        response.headers["Content-Type"]="application/json"
+        response._content=b'{"error":"unavailable"}'
+        with self.assertRaises(Reject):
+            read_chapter(client,{"ordinal":1,"title":"第一章：甲","url":response.url})
 
     def test_body_and_pagination(self):
         row={"ordinal":1,"title":"第一章：甲"}
