@@ -20,6 +20,7 @@ TITLE = "什么？她们都是真实存在的？"
 AUTHOR = "鸡蛋战士"
 TARGET = 381
 SOURCES = [
+    ("sgshu", "https://www.sgshu.com/id128209/"),
     ("shengxuxu", "https://www.shengxuxu.info/240504/"),
     ("fy4", "https://www.fy4.net/fy/0217614750831/"),
     ("youwei", "https://www.youweisw.com/ywsk/38514750799/"),
@@ -158,7 +159,7 @@ def parse_catalog(html, base):
         group = groups.setdefault((parent,family),{})
         add(group,n,dict(row,require_book_identity=True))
     print("CATALOG_DIAGNOSTICS", json.dumps(stats,ensure_ascii=False),flush=True)
-    candidates = [direct] + [g for g in groups.values() if contiguous(g) >= 379]
+    candidates = [direct] + [g for g in groups.values() if contiguous(g) >= 350]
     candidates = [g for g in candidates if g and len({c["url"] for c in g.values()})==len(g)]
     if not candidates:
         raise Reject("empty catalog or duplicate chapter URLs")
@@ -286,7 +287,15 @@ def collect(out):
         (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     save()
     choices = []
+    catalog_dir = out / "catalogs"
+    catalog_dir.mkdir(exist_ok=True)
+    # Previous live probes returned gates, TLS failure or HTTP 403. Do not retry their chapter bodies.
+    previously_blocked = {"fy4", "youwei", "qiumao", "aidu38", "bokank", "shengxuxu", "zhgjwdw", "huoshan"}
     for source,url in SOURCES:
+        if source in {"shengxuxu", "zhgjwdw", "huoshan"}:
+            manifest["probes"].append({"source":source,"url":url,"status":"skipped_previous_access_failure"})
+            save()
+            continue
         probe = {"source":source,"url":url}
         manifest["probes"].append(probe)
         try:
@@ -296,14 +305,17 @@ def collect(out):
             end = contiguous(catalog)
             probe.update(status="catalog_ok", count=len(catalog), contiguous=end,
                          max_number=max(catalog), missing=[n for n in range(1,TARGET+1) if n not in catalog])
-            if end >= 379:
+            (catalog_dir / (source + ".json")).write_text(json.dumps({"title":TITLE,"source":source,"catalog_url":resp.url,"contiguous":end,"chapters":[catalog[n] for n in sorted(catalog)]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            if source not in previously_blocked and end >= 350:
                 choices.append((min(end,TARGET), source,client,catalog))
+            elif source in previously_blocked:
+                probe["body_status"] = "not_retried_previous_access_failure"
         except (Reject, requests.RequestException, ValueError) as e:
             probe.update(status="rejected",reason=str(e)[:400])
         print(source,probe["status"],probe.get("contiguous"),probe.get("reason",""),flush=True)
         save()
     if not choices:
-        manifest["status"] = "NO_VERIFIED_CATALOG"
+        manifest["status"] = "CATALOG_ONLY_NO_AVAILABLE_BODY_SOURCE"
         save()
         return 2
     choices.sort(key=lambda x:x[0], reverse=True)
