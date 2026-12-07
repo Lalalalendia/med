@@ -1,0 +1,104 @@
+name: MED Shoutu CZBooks 1-546 manual import
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/novel-ingest/shoutu_czbooks_local.py'
+      - 'tools/novel-ingest/test_shoutu_czbooks_local.py'
+      - '.github/workflows/shoutu-czbooks-collect.yml'
+  workflow_dispatch:
+    inputs:
+      authorized:
+        description: 'I am authorized to copy the text from this source'
+        type: boolean
+        default: false
+        required: true
+      delay:
+        description: 'Seconds between requests (3-120; robots delay takes precedence)'
+        type: number
+        default: 3
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: med-shoutu-czbooks-manual
+  cancel-in-progress: false
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "protego>=0.3,<1"
+      - run: python -m unittest discover -s tools/novel-ingest -p test_shoutu_czbooks_local.py
+
+  collect:
+    needs: offline-tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.authorized == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Require archive encryption secret before accessing source
+        env:
+          ARCHIVE_PASSPHRASE: ${{ secrets.MED_SHOUTU_ARCHIVE_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [[ ${#ARCHIVE_PASSPHRASE} -lt 24 || "$ARCHIVE_PASSPHRASE" == *$'\n'* || "$ARCHIVE_PASSPHRASE" == *$'\r'* ]]; then
+            echo "::error::Set MED_SHOUTU_ARCHIVE_PASSPHRASE to a strong single-line secret (at least 24 characters)."
+            exit 1
+          fi
+          command -v gpg >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "protego>=0.3,<1"
+      - name: Import authorized chapters without bypassing restrictions
+        env:
+          REQUEST_DELAY: ${{ inputs.delay }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python -u tools/novel-ingest/shoutu_czbooks_local.py \
+            --authorized --delay "$REQUEST_DELAY" \
+            --out "$RUNNER_TEMP/med-shoutu-private"
+      - name: Encrypt and verify complete ZIP
+        env:
+          ARCHIVE_PASSPHRASE: ${{ secrets.MED_SHOUTU_ARCHIVE_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          source="$RUNNER_TEMP/med-shoutu-private/shoutu-czbooks-001-546.zip"
+          mkdir -p "$RUNNER_TEMP/med-shoutu-encrypted"
+          output="$RUNNER_TEMP/med-shoutu-encrypted/shoutu-czbooks-001-546.zip.gpg"
+          test -s "$source"
+          printf '%s\n' "$ARCHIVE_PASSPHRASE" | gpg --batch --yes --no-symkey-cache \
+            --pinentry-mode loopback --passphrase-fd 0 --symmetric \
+            --cipher-algo AES256 --s2k-mode 3 --s2k-digest-algo SHA256 \
+            --s2k-count 65011712 --output "$output" "$source"
+          expected="$(sha256sum "$source" | cut -d' ' -f1)"
+          actual="$(printf '%s\n' "$ARCHIVE_PASSPHRASE" | gpg --batch --no-symkey-cache \
+            --pinentry-mode loopback --passphrase-fd 0 --decrypt "$output" | sha256sum | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          test -s "$output"
+          echo "Encrypted archive verified. No plaintext will be uploaded."
+      - name: Upload encrypted result only
+        uses: actions/upload-artifact@v4
+        with:
+          name: shoutu-czbooks-001-546-encrypted
+          path: ${{ runner.temp }}/med-shoutu-encrypted/shoutu-czbooks-001-546.zip.gpg
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Remove temporary private files
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/med-shoutu-private" "$RUNNER_TEMP/med-shoutu-encrypted"
