@@ -123,3 +123,119 @@ jobs:
               print('Chapter', n, 'direct access passed; content not persisted')
           print('PREFLIGHT PASS: access only, not chapter completeness or archive acceptance')
           PY
+
+  alternative-catalog-audit:
+    if: github.head_ref == 'collect/shoutu-1-806-20261130' || github.ref_name == 'collect/shoutu-1-806-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        catalog:
+          - https://www.readnovel.com/bookquery/qbclycrhfozf
+          - https://m.bqgsn.cc/read/136824/list.html
+          - https://www.5hu.net/book/XXM_2/
+    steps:
+      - name: Audit catalog metadata only
+        env:
+          CATALOG_URL: ${{ matrix.catalog }}
+        run: |
+          python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+          python - <<'PY'
+          import os, re, time
+          from urllib.parse import urljoin, urlsplit
+          import requests
+          from bs4 import BeautifulSoup
+          from protego import Protego
+
+          catalog = os.environ['CATALOG_URL']
+          base = urlsplit(catalog)
+          agent = 'MED-CatalogAudit/1.0'
+          session = requests.Session()
+          session.headers['User-Agent'] = agent
+
+          def stop(reason):
+              raise SystemExit('STOP: ' + reason)
+
+          def get(url, robots=False):
+              u = urlsplit(url)
+              if u.scheme != 'https' or u.netloc != base.netloc or u.username or u.password:
+                  stop('unexpected URL')
+              try:
+                  with session.get(url, timeout=(10, 25), stream=True, allow_redirects=False) as response:
+                      print('HTTP', response.status_code, u.path, flush=True)
+                      if response.headers.get('cf-mitigated'):
+                          stop('challenge; no bypass')
+                      if robots and response.status_code in (404, 410):
+                          return b''
+                      if response.status_code != 200:
+                          stop('non-200; no redirect or bypass')
+                      ct = response.headers.get('Content-Type', '').lower()
+                      if robots and 'html' in ct:
+                          stop('robots returned HTML')
+                      if not robots and 'html' not in ct:
+                          stop('unexpected catalog content type')
+                      data = bytearray()
+                      for chunk in response.iter_content(65536):
+                          data.extend(chunk)
+                          if len(data) > 4000000:
+                              stop('response exceeded bound')
+                      return bytes(data)
+              except requests.RequestException as exc:
+                  stop('network error: ' + type(exc).__name__)
+
+          raw = get(base.scheme + '://' + base.netloc + '/robots.txt', True)
+          try:
+              rules = raw.decode('utf-8-sig', errors='strict')
+          except UnicodeError:
+              stop('invalid robots encoding')
+          if rules.strip() and not re.search(r'(?im)^\s*(user-agent|sitemap|#)\s*[: ]', rules):
+              stop('unrecognized robots format')
+          policy = Protego.parse(rules)
+          if not policy.can_fetch(catalog, agent):
+              stop('robots disallows catalog')
+          delay = max(3.0, float(policy.crawl_delay(agent) or 0))
+          if delay > 15:
+              stop('crawl delay outside bound')
+          time.sleep(delay)
+          soup = BeautifulSoup(get(catalog), 'html.parser')
+          visible = re.sub(r'\s+', '', soup.get_text(' ', strip=True).lower())
+          for marker in ('verifyyouarehuman', 'accessdenied', 'justamoment',
+                         '\u9875\u9762\u5185\u5bb9\u6b63\u5728\u5ba1\u6838\u4e2d',
+                         '\u5f53\u524d\u9875\u9762\u6682\u4e0d\u4e88\u5c55\u793a'):
+              if marker in visible:
+                  stop('restricted catalog')
+          digits = dict(zip('\u96f6\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d', range(10)))
+          digits.update({'\u3007': 0, '\u4e24': 2, '\u5169': 2})
+          units = {'\u5341': 10, '\u767e': 100, '\u5343': 1000}
+          def number(s):
+              if s.isdecimal():
+                  return int(s)
+              total, digit = 0, 0
+              for ch in s:
+                  if ch in digits:
+                      digit = digits[ch]
+                  elif ch in units:
+                      total += (digit or 1) * units[ch]
+                      digit = 0
+                  else:
+                      return None
+              return total + digit
+          pattern = re.compile(r'^\s*\u7b2c\s*([\u96f6\u3007\u4e00\u4e8c\u4e24\u5169\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\d]+)\s*\u7ae0')
+          numbers = set()
+          for a in soup.select('a[href]'):
+              u = urlsplit(urljoin(catalog, a['href']))
+              if u.scheme != 'https' or u.netloc != base.netloc:
+                  continue
+              m = pattern.match(a.get_text(' ', strip=True))
+              if m:
+                  n = number(m.group(1))
+                  if n and 1 <= n <= 806:
+                      numbers.add(n)
+          missing = sorted(set(range(1, 807)) - numbers)
+          print('Catalog linked chapter numbers:', len(numbers), '/ 806')
+          print('Missing linked numbers:', missing)
+          print('METADATA ONLY: no chapter URLs requested, no chapter text retained, no archive created.')
+          if not numbers:
+              stop('no linked numbered chapters recognized')
+          PY
