@@ -21,47 +21,67 @@
   "source_checks": [
     {
       "source": "shengxuxu",
-      "url": "http://www.shengxuxu.net/240504/",
-      "status": "unreachable_from_web_tool",
-      "robots_status": "unverified",
-      "identity_verified": false
+      "url": "https://www.shengxuxu.info/240504/",
+      "status": "tls_certificate_verification_failed"
     },
     {
       "source": "FY4",
       "url": "https://www.fy4.net/fy/0217614750831/",
-      "status": "catalog_visible",
-      "latest_number": 381,
-      "catalog_rows_observed": 384,
-      "robots_status": "unverified",
-      "body_access": "unverified"
-    },
-    {
-      "source": "Qiumao",
-      "url": "https://m.czqiumao.com/qiu/22915432861/",
-      "status": "catalog_visible",
-      "latest_number": 381,
-      "catalog_rows_observed": 384,
-      "robots_status": "unverified",
-      "body_access": "unverified"
-    },
-    {
-      "source": "Hongxiu",
-      "url": "https://www.hongxiu.com/bqa/osenambp",
-      "status": "official_reference_visible",
-      "latest_number": 379
-    },
-    {
-      "source": "Huoshan",
-      "url": "https://www.hsrnsw1.org/xshs/215061/",
-      "status": "catalog_visible",
-      "latest_number": 379
+      "status": "catalog_verified",
+      "contiguous": 381,
+      "body_status": "nonchapter_html_forms"
     },
     {
       "source": "Youwei",
       "url": "https://www.youweisw.com/ywsk/38514750799/",
-      "status": "search_index_catalog",
-      "latest_number": 380,
-      "body_access": "unverified"
+      "status": "catalog_verified",
+      "contiguous": 381,
+      "body_status": "nonchapter_html_forms"
+    },
+    {
+      "source": "Qiumao",
+      "url": "https://m.czqiumao.com/qiu/22915432861/",
+      "status": "catalog_verified",
+      "contiguous": 381,
+      "body_status": "script_response_no_body"
+    },
+    {
+      "source": "Aidu38",
+      "url": "https://www.aidu38.com/aid/26314750840/",
+      "status": "catalog_verified",
+      "contiguous": 381,
+      "body_status": "nonchapter_html_forms"
+    },
+    {
+      "source": "Bokank",
+      "url": "https://m.bokank.com/novel-5/14750817/",
+      "status": "catalog_verified",
+      "contiguous": 381,
+      "body_status": "script_response_no_body"
+    },
+    {
+      "source": "SGshu",
+      "url": "https://www.sgshu.com/id128209/",
+      "status": "catalog_verified",
+      "contiguous": 381,
+      "body_status": "short_first_chapter_without_continuation"
+    },
+    {
+      "source": "Huoshan",
+      "url": "https://www.hsrnsw1.org/xshs/215061/",
+      "status": "http_403"
+    },
+    {
+      "source": "Zhgjwdw",
+      "url": "https://www.zhgjwdw.com/book/110306.html",
+      "status": "http_403"
+    },
+    {
+      "source": "Hongxiu",
+      "url": "https://www.hongxiu.com/bqa/osenambp",
+      "status": "official_search_index_reference",
+      "indexed_latest_number": 379,
+      "automated_body_access": "unverified"
     }
   ],
   "notes": [
@@ -69,13 +89,57 @@
     "Latest numbers are observations from source pages and may differ between sources.",
     "User confirmed all necessary permissions on 2026-12-07; confirmation is user-provided, not independent legal verification.",
     "Direct web access to Shengxuxu, FY4 and Qiumao could not be verified; search-index metadata is not proof of chapter access.",
-    "Target 381 is provisional; fresh search metadata confirms Qiumao and Youwei at 380, Huoshan at 379."
+    "Target 381 is provisional; fresh search metadata confirms Qiumao and Youwei at 380, Huoshan at 379.",
+    "Seven CI collection attempts concluded without complete chapter text. Catalog artifacts from runs 47819041312 and 47820768137 were downloaded and independently checked for ordinal and URL uniqueness. No further speculative retries; retain existing checks and await an accessible authorized export."
   ],
   "collection": {
-    "state": "collector_prepared",
+    "state": "blocked_no_complete_body_source",
     "numbered_chapters_collected": 0,
     "text_files": 0,
+    "target": 381,
     "collector": "tools/novel-ingest/what_they_are_real.py",
-    "target": 381
+    "last_run_id": 47820768137,
+    "tests_passed": 7,
+    "tests_total": 7,
+    "latest_catalog_artifact_id": 16060610243,
+    "previous_catalog_artifact_id": 16059099200,
+    "verified_catalogs": [
+      "aidu38",
+      "bokank",
+      "fy4",
+      "qiumao",
+      "sgshu",
+      "youwei"
+    ],
+    "catalog_audit": {
+      "per_source": 381,
+      "missing_ordinals": [],
+      "duplicate_ordinals": 0,
+      "duplicate_urls": 0,
+      "all_six_normalized_title_agreement": 370,
+      "variant_title_ordinals": [
+        42,
+        88,
+        127,
+        228,
+        253,
+        254,
+        288,
+        294,
+        310,
+        318,
+        337
+      ],
+      "normalization": "NFKC; remove leading chapter number, Unicode punctuation and whitespace",
+      "body_completeness_verified": false
+    },
+    "last_pilot": {
+      "source": "sgshu",
+      "ordinal": 1,
+      "cjk_chars": 569,
+      "explicit_continuation": false,
+      "result": "rejected_possible_truncation"
+    },
+    "next_input": "Publisher/rights-holder supplied original TXT, EPUB or chapter export, or an explicitly authorized export endpoint without access-control circumvention."
   }
 }
