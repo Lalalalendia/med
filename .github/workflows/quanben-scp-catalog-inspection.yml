@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 cryptography
-      - name: Inspect linked pages surrounding rejected page without retaining prose
+      - name: Inspect linked pages surrounding rejected page and final entries without retaining prose
         run: |
           python - <<'PY'
           import sys,json
@@ -25,7 +25,7 @@ jobs:
           from quanben_scp_authorized import Source, BASE, ROOT, CJK, ordinal, norm
           from urllib.parse import urljoin
           src=Source()
-          for n in (167,168,169):
+          for n in (376,377,378,513,514):
               url=BASE+ROOT+str(n)+".html"
               soup=src.get(url)
               print("PAGE",n,"HEADINGS",json.dumps([x.get_text(" ",strip=True) for x in soup.select("h1,h2")][:4],ensure_ascii=False))
