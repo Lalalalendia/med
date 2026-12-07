@@ -8,6 +8,8 @@ import json
 import re
 import sys
 import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -70,10 +72,29 @@ def reject_block(text: str):
         raise Stop("access restriction or placeholder; no bypass")
 
 
+def rate_limit_wait(value: str | None, now: datetime | None = None) -> int:
+    """Honor Retry-After, and use a conservative one-hour floor."""
+    minimum = 3600
+    seconds = minimum
+    if value:
+        try:
+            if value.strip().isdigit():
+                seconds = int(value.strip())
+            else:
+                date = parsedate_to_datetime(value)
+                if date.tzinfo is None:
+                    date = date.replace(tzinfo=timezone.utc)
+                seconds = int((date - (now or datetime.now(timezone.utc))).total_seconds()) + 1
+        except (ValueError, TypeError, OverflowError):
+            seconds = minimum
+    return max(minimum, seconds)
+
+
 class Client:
     def __init__(self, delay: float):
         self.delay = max(3.0, delay)
         self.last = 0.0
+        self.rate_limit_waited = False
         self.policy = None
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": AGENT,
@@ -87,27 +108,40 @@ class Client:
             raise Stop("unexpected chapter URL")
         elif self.policy is None or not self.policy.can_fetch(url, AGENT):
             raise Stop("robots.txt disallows URL")
-        time.sleep(max(0.0, self.delay - (time.monotonic() - self.last)))
-        self.last = time.monotonic()
-        with self.session.get(url, timeout=(10, 35), stream=True,
-                              allow_redirects=False) as response:
-            if response.headers.get("cf-mitigated"):
-                raise Stop("challenge; no bypass")
-            if robots and response.status_code in (404, 410):
-                return b""
-            if response.status_code != 200:
-                raise Stop(f"HTTP {response.status_code}; no redirects or bypass")
-            ct = response.headers.get("Content-Type", "").lower()
-            if robots and "html" in ct:
-                raise Stop("robots returned HTML")
-            if not robots and "html" not in ct:
-                raise Stop("unexpected content type")
-            data = bytearray()
-            for chunk in response.iter_content(65536):
-                data.extend(chunk)
-                if len(data) > 5_000_000:
-                    raise Stop("response exceeded size limit")
-            return bytes(data)
+        while True:
+            time.sleep(max(0.0, self.delay - (time.monotonic() - self.last)))
+            self.last = time.monotonic()
+            with self.session.get(url, timeout=(10, 35), stream=True,
+                                  allow_redirects=False) as response:
+                if response.headers.get("cf-mitigated"):
+                    raise Stop("challenge; no bypass")
+                if response.status_code == 429:
+                    if self.rate_limit_waited:
+                        raise Stop("HTTP 429 repeated after cooldown; stop")
+                    wait = rate_limit_wait(response.headers.get("Retry-After"))
+                    if wait > 7200:
+                        raise Stop(f"HTTP 429: server requests {wait}s cooldown; stop")
+                    self.rate_limit_waited = True
+                    self.delay = max(self.delay, 15.0)
+                else:
+                    if robots and response.status_code in (404, 410):
+                        return b""
+                    if response.status_code != 200:
+                        raise Stop(f"HTTP {response.status_code}; no redirects or bypass")
+                    ct = response.headers.get("Content-Type", "").lower()
+                    if robots and "html" in ct:
+                        raise Stop("robots returned HTML")
+                    if not robots and "html" not in ct:
+                        raise Stop("unexpected content type")
+                    data = bytearray()
+                    for chunk in response.iter_content(65536):
+                        data.extend(chunk)
+                        if len(data) > 5_000_000:
+                            raise Stop("response exceeded size limit")
+                    return bytes(data)
+            print(f"RATE_LIMIT HTTP 429; waiting {wait}s before a single retry",
+                  flush=True)
+            time.sleep(wait)
 
     def start(self):
         raw = self.get("https://" + HOST + "/robots.txt", robots=True)

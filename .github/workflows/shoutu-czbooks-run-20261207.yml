@@ -26,10 +26,62 @@ jobs:
       - run: python -m pip install --disable-pip-version-check "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "protego>=0.3,<1"
       - name: Validate collector
         run: python -m unittest discover -s tools/novel-ingest -p test_shoutu_czbooks_local.py
+      - name: Respect cooldown following previous HTTP 429
+        run: |
+          python - <<'PY'
+          import datetime, time
+          until = datetime.datetime(2026, 12, 7, 15, 15, 59, tzinfo=datetime.timezone.utc)
+          seconds = max(0, (until - datetime.datetime.now(datetime.timezone.utc)).total_seconds())
+          print(f"Previous rate limit cooldown: {seconds:.0f}s remaining", flush=True)
+          time.sleep(seconds)
+          PY
       - name: Collect owner-authorized chapters from directly accessible pages
+        id: collection
         run: |
           set -euo pipefail
-          python -u tools/novel-ingest/shoutu_czbooks_local.py --authorized --delay 3 --out "$RUNNER_TEMP/med-shoutu"
+          python -u tools/novel-ingest/shoutu_czbooks_local.py --authorized --delay 10 --out "$RUNNER_TEMP/med-shoutu"
+      - name: Preserve verified partial checkpoint after interruption
+        id: checkpoint
+        if: failure() && steps.collection.outcome == 'failure'
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          root = Path(os.environ["RUNNER_TEMP"]) / "med-shoutu"
+          manifest = root / "manifest.json"
+          if not manifest.is_file():
+              print("No checkpoint available")
+              raise SystemExit(0)
+          data = json.loads(manifest.read_text(encoding="utf-8"))
+          records = data["records"]
+          if not records:
+              print("No chapters collected")
+              raise SystemExit(0)
+          assert data["status"] == "INCOMPLETE"
+          assert sorted(map(int, records)) == list(range(1, len(records) + 1))
+          archive = root / "checkpoint-INCOMPLETE.zip"
+          with ZipFile(archive, "w", ZIP_DEFLATED) as z:
+              z.write(manifest, "manifest.json")
+              for k, rec in sorted(records.items(), key=lambda row: int(row[0])):
+                  path = root / "chapters" / f"{int(k):04d}.txt"
+                  assert hashlib.sha256(path.read_bytes()).hexdigest() == rec["file_sha256"]
+                  z.write(path, f"chapters/{path.name}")
+          with ZipFile(archive) as z:
+              assert z.testzip() is None
+          print(f"Verified partial checkpoint: {len(records)}/546")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("exists=true\n")
+          PY
+      - name: Upload incomplete checkpoint for later resume
+        if: failure() && steps.checkpoint.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: shoutu-czbooks-INCOMPLETE-checkpoint
+          path: ${{ runner.temp }}/med-shoutu/checkpoint-INCOMPLETE.zip
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
       - name: Verify completed archive
         run: |
           python - <<'PY'

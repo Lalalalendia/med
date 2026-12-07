@@ -3,7 +3,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+from datetime import datetime, timezone
 from zipfile import ZipFile
 
 import shoutu_czbooks_local as m
@@ -78,6 +79,39 @@ class TestShoutu(unittest.TestCase):
             (p / ".git").mkdir()
             with self.assertRaises(m.Stop):
                 m.local_output(p / "output")
+
+    def test_retry_after(self):
+        now = datetime(2026, 12, 7, 14, 0, tzinfo=timezone.utc)
+        self.assertEqual(m.rate_limit_wait(None, now), 3600)
+        self.assertEqual(m.rate_limit_wait("60", now), 3600)
+        self.assertEqual(m.rate_limit_wait("7200", now), 7200)
+        self.assertEqual(m.rate_limit_wait("Mon, 07 Dec 2026 15:30:00 GMT", now), 5401)
+        self.assertEqual(m.rate_limit_wait("invalid", now), 3600)
+
+    def test_429_wait_once_then_stop(self):
+        client = m.Client(10)
+        blocked = MagicMock()
+        blocked.__enter__.return_value = blocked
+        blocked.status_code = 429
+        blocked.headers = {"Retry-After": "30"}
+        with patch.object(client.session, "get", return_value=blocked) as get:
+            with patch.object(m.time, "sleep") as sleep:
+                with self.assertRaisesRegex(m.Stop, "429 repeated"):
+                    client.get("https://czbooks.net/robots.txt", robots=True)
+                self.assertEqual(get.call_count, 2)
+                sleep.assert_any_call(3600)
+
+    def test_429_long_retry_after_stops(self):
+        client = m.Client(10)
+        blocked = MagicMock()
+        blocked.__enter__.return_value = blocked
+        blocked.status_code = 429
+        blocked.headers = {"Retry-After": "86400"}
+        with patch.object(client.session, "get", return_value=blocked) as get:
+            with patch.object(m.time, "sleep"):
+                with self.assertRaisesRegex(m.Stop, "86400"):
+                    client.get("https://czbooks.net/robots.txt", robots=True)
+                get.assert_called_once()
 
     def test_client_rejects_unexpected_url(self):
         client = m.Client(3)
