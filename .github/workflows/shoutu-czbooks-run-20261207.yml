@@ -1,0 +1,59 @@
+name: MED Shoutu CZBooks 1-546 collection
+on:
+  push:
+    branches:
+      - collect/shoutu-czbooks-001-546-20261207
+    paths:
+      - '.github/workflows/shoutu-czbooks-run-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: med-shoutu-czbooks-001-546-20261207
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == 'collect/shoutu-czbooks-001-546-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "protego>=0.3,<1"
+      - name: Validate collector
+        run: python -m unittest discover -s tools/novel-ingest -p test_shoutu_czbooks_local.py
+      - name: Collect owner-authorized chapters from directly accessible pages
+        run: |
+          set -euo pipefail
+          python -u tools/novel-ingest/shoutu_czbooks_local.py --authorized --delay 3 --out "$RUNNER_TEMP/med-shoutu"
+      - name: Verify completed archive
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path(os.environ["RUNNER_TEMP"]) / "med-shoutu"
+          with ZipFile(root / "shoutu-czbooks-001-546.zip") as z:
+              assert z.testzip() is None
+              manifest = json.loads(z.read("manifest.json"))
+              assert manifest["status"] == "COMPLETE"
+              assert len(manifest["records"]) == 546
+              assert set(manifest["records"]) == {str(n) for n in range(1,547)}
+              assert set(z.namelist()) == {"combined.txt", "manifest.json", *(f"chapters/{n:04d}.txt" for n in range(1,547))}
+          print("PASS 546/546")
+          PY
+      - name: Upload completed archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: shoutu-czbooks-001-546
+          path: ${{ runner.temp }}/med-shoutu/shoutu-czbooks-001-546.zip
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+      - name: Remove temporary copies
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/med-shoutu"
