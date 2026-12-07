@@ -240,9 +240,13 @@ def encrypt(data):
     wrapped=pub.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
     return MAGIC+len(wrapped).to_bytes(2,"big")+wrapped+nonce+AESGCM(key).encrypt(nonce,data,MAGIC)
 
-def run(out):
+def run(out, tail=False):
+    start_page=377 if tail else 1
+    start_ordinal=371 if tail else 1
+    expected_story=504-start_ordinal
+    expected_pages=515-start_page
     out.mkdir(parents=True,exist_ok=True)
-    receipt={"status":"NOT_COMPLETE","source":CATALOG,"expected_story_chapters":503,
+    receipt={"status":"NOT_COMPLETE","source":CATALOG,"expected_story_chapters":expected_story,"start_page":start_page,"start_ordinal":start_ordinal,
              "verified_story_chapters":0,"verified_source_pages":0,"visited_source_pages":0,
              "omitted_supplements":[]}
     records=[]
@@ -255,7 +259,8 @@ def run(out):
         manifest={"source":CATALOG,"discovery":"public_next_links","status":status,
                   "chapters":records,"omitted_supplements":receipt["omitted_supplements"],
                   "combined_sha256":hashlib.sha256(data).hexdigest(),
-                  "verified_story_chapters":receipt["verified_story_chapters"]}
+                  "verified_story_chapters":receipt["verified_story_chapters"],
+                  "start_page":start_page,"start_ordinal":start_ordinal}
         with zipfile.ZipFile(files,"a",compression=zipfile.ZIP_DEFLATED) as z:
             z.writestr("combined.txt",data)
             z.writestr("manifest.json",json.dumps(manifest,ensure_ascii=False,indent=2))
@@ -281,21 +286,27 @@ def run(out):
         hashes_seen=set()
         seen_story=[]
         current_url=previews[1]["url"]
+        if tail:
+            predecessor=BASE+ROOT+"376.html"
+            row,current_url=navigation_row(source.get(predecessor),predecessor,376,previews)
+            if row["ordinal"]!=370 or locator(current_url)!=377:
+                raise ValueError("Verified prefix boundary changed")
         with zipfile.ZipFile(files,"w",compression=zipfile.ZIP_DEFLATED) as z:
-            for page_id in range(1,515):
+            for page_id in range(start_page,515):
                 soup=source.get(current_url)
                 row,next_url=navigation_row(soup,current_url,page_id,previews)
                 number=row["ordinal"]
                 if number is not None:
-                    if number != len(seen_story)+1 or number>503:
-                        raise ValueError(f"Unexpected story ordinal {number} at page {page_id}; expected {len(seen_story)+1}")
+                    if number != len(seen_story)+start_ordinal or number>503:
+                        raise ValueError(f"Unexpected story ordinal {number} at page {page_id}; expected {len(seen_story)+start_ordinal}")
                 try:
                     text,n=body(soup,row)
                 except ValueError as exc:
                     # Only the independently diagnosed non-story notice is eligible.
                     # Never waive a story-body or access restriction failure.
-                    if (page_id != 168 or number is not None or norm(row["title"])!="改名了"
-                            or str(exc)!="Unrecognized or short body at page 168"):
+                    known_notices={168:"改名了",377:"开新书啦！！！！"}
+                    if (page_id not in known_notices or number is not None or norm(row["title"])!=norm(known_notices[page_id])
+                            or str(exc)!=f"Unrecognized or short body at page {page_id}"):
                         raise
                     node=soup.select_one("[itemprop=articleBody]")
                     if node is None or CJK.search(node.get_text()):
@@ -303,7 +314,7 @@ def run(out):
                     receipt["omitted_supplements"].append({**row,"reason":"Verified non-story notice; source body has no CJK text","next_url":next_url})
                     receipt["visited_source_pages"]+=1
                     save()
-                    print("Recorded omitted non-story notice at page 168",flush=True)
+                    print(f"Recorded omitted non-story notice at page {page_id}",flush=True)
                     current_url=next_url
                     continue
                 digest=hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -323,15 +334,15 @@ def run(out):
                 receipt["verified_story_chapters"]+=int(number is not None)
                 receipt["status"]="COLLECTING"
                 save()
-                if page_id==1 or page_id%25==0 or page_id==514:
-                    print(f"Visited {page_id}/514 physical pages, {receipt['verified_story_chapters']}/503 numbered chapters",flush=True)
+                if page_id==start_page or page_id%25==0 or page_id==514:
+                    print(f"Visited {page_id}/514 physical pages, {receipt['verified_story_chapters']}/{expected_story} numbered chapters in this range",flush=True)
                 current_url=next_url
-            if seen_story != list(range(1,504)) or current_url is not None:
+            if seen_story != list(range(start_ordinal,504)) or current_url is not None:
                 raise ValueError("Final public navigation coverage check failed")
-        if (receipt["verified_story_chapters"]!=503 or receipt["visited_source_pages"]!=514
-                or len(records)+len(receipt["omitted_supplements"])!=514):
+        if (receipt["verified_story_chapters"]!=expected_story or receipt["visited_source_pages"]!=expected_pages
+                or len(records)+len(receipt["omitted_supplements"])!=expected_pages):
             raise ValueError("Completeness gate failed")
-        archive_status="COMPLETE_STORY_SUPPLEMENTS_PARTIAL" if receipt["omitted_supplements"] else "COMPLETE_ENCRYPTED"
+        archive_status=("COMPLETE_TAIL" if tail else "COMPLETE_STORY")+("_SUPPLEMENTS_PARTIAL" if receipt["omitted_supplements"] else "_ENCRYPTED")
         digest=finalize("quanben-scp.zip.enc",archive_status)
         receipt.update(status=archive_status,encrypted_sha256=digest,cjk_chars=sum(r["cjk_chars"] for r in records))
     except Exception as exc:
@@ -396,11 +407,12 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--self-test",action="store_true")
     p.add_argument("--authorized",action="store_true")
+    p.add_argument("--tail",action="store_true")
     p.add_argument("--out",type=Path,default=Path("out/quanben-scp"))
     args=p.parse_args()
     if args.self_test:
         self_test()
     elif args.authorized:
-        sys.exit(run(args.out))
+        sys.exit(run(args.out,tail=args.tail))
     else:
         p.error("Explicit authorization required")
