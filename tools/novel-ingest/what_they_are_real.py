@@ -181,6 +181,8 @@ def collect(out):
     manifest = {"title": TITLE, "author": AUTHOR, "target": TARGET,
                 "status": "RUNNING", "probes": [], "chapters": []}
     def save():
+        manifest["ok_count"] = sum(c["status"] == "ok" for c in manifest["chapters"])
+        manifest["missing"] = sorted(set(range(1, TARGET+1)) - {c["ordinal"] for c in manifest["chapters"] if c["status"] == "ok"})
         (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     save()
     choices = []
@@ -196,9 +198,6 @@ def collect(out):
                          max_number=max(catalog), missing=[n for n in range(1,TARGET+1) if n not in catalog])
             if end >= 379:
                 choices.append((min(end,TARGET), source,client,catalog))
-            if end >= TARGET:
-                save()
-                break
         except (Reject, requests.RequestException, ValueError) as e:
             probe.update(status="rejected",reason=str(e)[:400])
         print(source,probe["status"],probe.get("contiguous"),probe.get("reason",""),flush=True)
