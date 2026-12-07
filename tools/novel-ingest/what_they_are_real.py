@@ -20,7 +20,7 @@ TITLE = "什么？她们都是真实存在的？"
 AUTHOR = "鸡蛋战士"
 TARGET = 381
 SOURCES = [
-    ("shengxuxu", "http://www.shengxuxu.net/240504/"),
+    ("shengxuxu", "https://www.shengxuxu.info/240504/"),
     ("fy4", "https://www.fy4.net/fy/0217614750831/"),
     ("youwei", "https://www.youweisw.com/ywsk/38514750799/"),
     ("qiumao", "https://m.czqiumao.com/qiu/22915432861/"),
@@ -164,25 +164,50 @@ def parse_catalog(html, base):
         raise Reject("ambiguous chapter URL families")
     return candidates[0]
 
+CHAPTER_MARK = re.compile(r"第\s*([零〇一二三四五六七八九十百千\d]+)\s*章")
+
+def heading_matches(value, chapter):
+    value = compact(value)
+    expected = compact(chapter["title"])
+    expected_mark = CHAPTER_MARK.match(expected)
+    suffix = expected[expected_mark.end():].lstrip("：:-—") if expected_mark else ""
+    markers = list(CHAPTER_MARK.finditer(value))
+    if markers:
+        for mark in markers:
+            if parse_chinese_chapter_number(mark.group(1)) != chapter["ordinal"]:
+                continue
+            actual = value[mark.end():].lstrip("：:-—")
+            if not suffix or actual.startswith(suffix):
+                return True
+        return False
+    # Some readers display only the descriptive title in their heading.
+    # Require exact agreement with a substantial catalog title; never guess.
+    return len(suffix) >= 6 and value == suffix
+
 def parse_body(html, chapter):
     soup = BeautifulSoup(html, "html.parser")
-    heads = [x.get_text(" ", strip=True) for x in soup.select("h1,h2,.chapter-title")]
-    if not any(chapter_number(h) == chapter["ordinal"] for h in heads):
-        raise Reject("chapter heading missing or ordinal mismatch")
+    page = soup.get_text(" ", strip=True)
+    if any(x in page.lower() for x in GATES):
+        raise Reject("authentication, paid content, or challenge")
+    heads = [x.get_text(" ", strip=True) for x in soup.select(
+        "h1,h2,h3,title,.chapter-title,.read-title,.reader-title,.chaptername,.chapter_name")]
+    heads += [x.get("content","") for x in soup.select(
+        'meta[property="og:title"],meta[name="twitter:title"]')]
+    if not any(heading_matches(h,chapter) for h in heads):
+        print("HEADING_DIAGNOSTICS", json.dumps({
+            "ordinal":chapter["ordinal"],"url":chapter.get("url"),
+            "headings":[h[:160] for h in heads[:12]],
+            "containers":[{"selector":s,"chars":len(n.get_text(strip=True))}
+                          for s in SELECTORS if (n:=soup.select_one(s)) is not None],
+        },ensure_ascii=False),flush=True)
+        raise Reject("chapter heading missing or ordinal/title mismatch")
     if chapter.get("require_book_identity"):
         book_url = chapter["catalog_url"]
-        titles = " ".join(n.get_text(" ",strip=True) for n in soup.select("title,h1,.breadcrumb,.bookname,.book-title"))
+        titles = " ".join(heads + [n.get_text(" ",strip=True) for n in soup.select(".breadcrumb,.bookname,.book-title")])
         backlink = any(urldefrag(urljoin(chapter["url"],a["href"]))[0].rstrip("/") == book_url.rstrip("/")
                        for a in soup.select("a[href]"))
         if compact(TITLE) not in compact(titles) and not backlink:
             raise Reject("alternate-path chapter book identity unverified")
-    heading = next(h for h in heads if chapter_number(h) == chapter["ordinal"])
-    label = compact(chapter["title"])
-    if len(label) > 10 and compact(heading) != label:
-        raise Reject("chapter title mismatch")
-    page = soup.get_text(" ", strip=True)
-    if any(x in page.lower() for x in GATES):
-        raise Reject("authentication, paid content, or challenge")
     if any(re.fullmatch(r"\s*(?:下一[页頁]|下[一]?页|继续阅读下一页)\s*[>»]?\s*",
                         a.get_text(" ", strip=True)) for a in soup.select("a[href]")):
         raise Reject("pagination requires a verified source-specific adapter")
@@ -199,6 +224,13 @@ def parse_body(html, chapter):
         if chars >= 400 and chars / max(len(re.sub(r"\s", "", body)),1) >= .45:
             candidates.append((sel,body,chars))
     if not candidates:
+        print("BODY_DIAGNOSTICS",json.dumps({
+            "ordinal":chapter["ordinal"],
+            "nodes":[{"tag":n.name,"id":n.get("id"),"class":n.get("class"),
+                      "chars":len(n.get_text(strip=True))}
+                     for n in sorted(soup.select("article,main,div[id],div[class]"),
+                         key=lambda n:len(n.get_text(strip=True)),reverse=True)[:12]]
+        },ensure_ascii=False),flush=True)
         raise Reject("no plausible recognized chapter body")
     sel, body, chars = candidates[0]
     for _, other, _ in candidates[1:]:
@@ -257,7 +289,8 @@ def collect(out):
             selected = (end,source,client,catalog,pilot)
             break
         except (Reject, requests.RequestException, ValueError) as e:
-            manifest["probes"].append({"source":source,"status":"pilot_rejected","reason":str(e)[:400]})
+            print("PILOT_REJECTED",source,n,str(e)[:400],flush=True)
+            manifest["probes"].append({"source":source,"status":"pilot_rejected","ordinal":n,"reason":str(e)[:400]})
             save()
     if selected is None:
         manifest["status"] = "NO_VERIFIED_BODY"
@@ -317,6 +350,18 @@ class FixtureTests(unittest.TestCase):
         with self.assertRaises(Reject):
             parse_body(chapter,cat[1])
         self.assertGreater(parse_body(f'<title>{TITLE}</title>'+chapter,cat[1])[2],400)
+
+    def test_heading_metadata(self):
+        row={"ordinal":1,"title":"第一章：这是测试章节标题"}
+        body='<div id="content">'+("这是测试文字。"*100)+'</div>'
+        self.assertGreater(parse_body('<title>第1章：这是测试章节标题 - 书名</title>'+body,row)[2],400)
+        self.assertGreater(parse_body('<h3>这是测试章节标题</h3>'+body,row)[2],400)
+        with self.assertRaises(Reject):
+            parse_body('<title>第2章：这是测试章节标题 - 书名</title>'+body,row)
+        with self.assertRaises(Reject):
+            parse_body('<title>第1章：不同的章节名称</title>'+body,row)
+        with self.assertRaises(Reject):
+            parse_body('<title>第1章：这是测试章节标题</title>'+body+'<p>本章为付费章节</p>',row)
 
     def test_body_and_pagination(self):
         row={"ordinal":1,"title":"第一章：甲"}
