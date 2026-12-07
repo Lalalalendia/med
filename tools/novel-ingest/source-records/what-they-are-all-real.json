@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "book_key": "what-they-are-all-real",
+  "title_zh": "什么？她们都是真实存在的？",
+  "author_zh": "鸡蛋战士",
+  "language": "zh",
+  "observed_date": "2026-12-07",
+  "publication": {
+    "platform": "Qidian",
+    "official_reference": "https://www.hongxiu.com/baike/1pcbn19zp4pw8",
+    "official_catalog_reference": "https://www.hongxiu.com/bqa/osenambp",
+    "latest_number_seen_on_official_reference": 379,
+    "free_volume_entries_reported": 83,
+    "free_volume_reference": "https://www.hongxiu.com/bookquery/fogtqbhviqkg"
+  },
+  "requested_range": {
+    "start": 1,
+    "end": 381,
+    "provisional": true
+  },
+  "source_checks": [
+    {
+      "source": "shengxuxu",
+      "url": "http://www.shengxuxu.net/240504/",
+      "status": "unreachable_from_web_tool",
+      "robots_status": "unverified",
+      "identity_verified": false
+    },
+    {
+      "source": "FY4",
+      "url": "https://www.fy4.net/fy/0217614750831/",
+      "status": "catalog_visible",
+      "latest_number": 381,
+      "catalog_rows_observed": 384,
+      "robots_status": "unverified",
+      "body_access": "unverified"
+    },
+    {
+      "source": "Qiumao",
+      "url": "https://m.czqiumao.com/qiu/22915432861/",
+      "status": "catalog_visible",
+      "latest_number": 381,
+      "catalog_rows_observed": 384,
+      "robots_status": "unverified",
+      "body_access": "unverified"
+    },
+    {
+      "source": "Hongxiu",
+      "url": "https://www.hongxiu.com/bqa/osenambp",
+      "status": "official_reference_visible",
+      "latest_number": 379
+    },
+    {
+      "source": "Huoshan",
+      "url": "https://www.hsrnsw1.org/xshs/215061/",
+      "status": "catalog_visible",
+      "latest_number": 379
+    }
+  ],
+  "notes": [
+    "Numbered chapters must be distinguished from announcements and volume notes; catalog row count does not establish a gap-free sequence.",
+    "Latest numbers are observations from source pages and may differ between sources.",
+    "Rights to reproduce the full text and permission for automated source access have not been established for this book. Do not fetch chapter bodies until these conditions are satisfied.",
+    "No text fetched, no workflow dispatched, no paywall or access-control bypass."
+  ],
+  "collection": {
+    "state": "catalog_preflight",
+    "numbered_chapters_collected": 0,
+    "text_files": 0
+  }
+}
