@@ -30,6 +30,12 @@ jobs:
           for el in soup.find_all(string=lambda v:v and "展开完整列表" in v):
               for parent in [el.parent,el.parent.parent]:
                   print("EXPAND_CONTROL",str(parent)[:1500] if parent.name in ("a","button","span","div","li") and len(parent.get_text(strip=True))<100 else json.dumps({"tag":parent.name,"attrs":parent.attrs},ensure_ascii=False))
+          for script in soup.select("script"):
+              code=script.get_text()
+              for match in re.finditer(r"function\s+load_more\s*\(|load_more\s*=\s*function",code):
+                  print("EXPAND_IMPLEMENTATION",code[match.start():match.start()+3000].replace("\n"," ")[:3000])
+              for match in re.finditer(r"\bload_more\b",code):
+                  print("EXPAND_REFERENCE",code[max(0,match.start()-120):match.start()+900].replace("\n"," ")[:1020])
           for tag in soup.select("script[src]"):
               print("SCRIPT_SRC",urlsplit(urljoin(CATALOG,tag["src"])).path)
           for tag in soup.select("a[href],button,[data-url],[data-href],[onclick]"):
