@@ -146,6 +146,64 @@ class Source:
             raise ValueError("Access challenge; stopping")
         return soup
 
+
+def preview_rows(soup):
+    all_text = norm(soup.get_text(" ", strip=True))
+    if BOOK not in all_text or AUTHOR not in all_text:
+        raise ValueError("Book identity not confirmed")
+    rows = {}
+    for a in soup.select("a[href]"):
+        url = urljoin(CATALOG, a["href"])
+        page_id = locator(url)
+        title = a.get_text(" ", strip=True)
+        if page_id is None or not title:
+            continue
+        if ordinal(title) is None and norm(title) != AFTERWORD:
+            continue
+        row = dict(page_id=page_id, url=url, title=title, ordinal=ordinal(title))
+        if page_id in rows and norm(rows[page_id]["title"]) != norm(title):
+            raise ValueError(f"Conflicting preview title at page {page_id}")
+        rows[page_id] = row
+    if rows.get(1,{}).get("ordinal") != 1:
+        raise ValueError("First chapter not confirmed by public index")
+    if rows.get(513,{}).get("ordinal") != 503 or norm(rows.get(514,{}).get("title","")) != AFTERWORD:
+        raise ValueError("Final chapter and afterword not confirmed by public index")
+    return rows
+
+def navigation_row(soup, url, expected_id, previews):
+    if locator(url) != expected_id:
+        raise ValueError(f"Unexpected linked page at ordinal {expected_id}")
+    headings = [x.get_text(" ",strip=True) for x in soup.select("h1")]
+    if len(headings) != 1 or not headings[0]:
+        raise ValueError(f"Unique chapter heading not found at page {expected_id}")
+    title = headings[0]
+    row = dict(page_id=expected_id, url=url, title=title, ordinal=ordinal(title))
+    if expected_id in previews:
+        expected = previews[expected_id]
+        if norm(title) != norm(expected["title"]):
+            raise ValueError(f"Preview/reader heading disagreement at page {expected_id}")
+    next_urls = set()
+    for a in soup.select("a[href]"):
+        label = norm(a.get_text(" ",strip=True))
+        if label not in {"下一页","下一章","下一节","下一頁","下一個章節","下一個","下一篇","下一章>>","下一页>>"}:
+            continue
+        candidate=urljoin(url,a["href"])
+        if locator(candidate) is not None:
+            next_urls.add(candidate)
+        elif candidate != CATALOG and not a["href"].startswith(("#","javascript:")):
+            raise ValueError(f"Unexpected forward navigation at page {expected_id}")
+    if expected_id < 514:
+        if len(next_urls)!=1:
+            raise ValueError(f"Unique public next link not found at page {expected_id}")
+        next_url=next(iter(next_urls))
+        if locator(next_url)!=expected_id+1:
+            raise ValueError(f"Nonconsecutive public next link at page {expected_id}")
+    else:
+        if next_urls:
+            raise ValueError("Unexpected additional chapter after known afterword")
+        next_url=None
+    return row,next_url
+
 def body(soup, row):
     headers = [norm(x.get_text(" ",strip=True)) for x in soup.select("h1,h2,.chaptertitle,.chapter-title")]
     if norm(row["title"]) not in headers:
@@ -189,46 +247,50 @@ def run(out):
         (out/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     try:
         source=Source()
-        entries=catalog_rows(source.get(CATALOG))
-        receipt["catalog_story_chapters"]=503
-        receipt["catalog_source_pages"]=len(entries)
-        receipt["status"]="CATALOG_VERIFIED"
+        previews=preview_rows(source.get(CATALOG))
+        receipt["catalog_preview_entries"]=len(previews)
+        receipt["status"]="PREVIEW_VERIFIED"
+        receipt["discovery"]="public_next_links"
         save()
-        by_id={r["page_id"]:r for r in entries}
-        pilot_ids=[1,next(r["page_id"] for r in entries if r["ordinal"]==252),513,514]
-        cached={}
-        for page_id in pilot_ids:
-            cached[page_id]=body(source.get(by_id[page_id]["url"]),by_id[page_id])
-        receipt["pilot_pages"]=len(cached)
-        receipt["status"]="PILOT_VERIFIED"
-        save()
-        print("Catalog and four pilot pages verified",flush=True)
+        print(f"Preview verified: {len(previews)} entries; following public next links",flush=True)
         files=io.BytesIO()
         combined=[]
         records=[]
         hashes_seen=set()
+        seen_story=[]
+        current_url=previews[1]["url"]
         with zipfile.ZipFile(files,"w",compression=zipfile.ZIP_DEFLATED) as z:
-            for row in entries:
-                page_id=row["page_id"]
-                text,n=cached.pop(page_id) if page_id in cached else body(source.get(row["url"]),row)
+            for page_id in range(1,515):
+                soup=source.get(current_url)
+                row,next_url=navigation_row(soup,current_url,page_id,previews)
+                number=row["ordinal"]
+                if number is not None:
+                    if number != len(seen_story)+1 or number>503:
+                        raise ValueError(f"Unexpected story ordinal {number} at page {page_id}; expected {len(seen_story)+1}")
+                    seen_story.append(number)
+                text,n=body(soup,row)
                 digest=hashlib.sha256(text.encode("utf-8")).hexdigest()
                 if digest in hashes_seen:
                     raise ValueError(f"Duplicate body at page {page_id}")
                 hashes_seen.add(digest)
-                name=f"chapters/{row['ordinal']:04d}.txt" if row["ordinal"] is not None else f"supplement/page-{page_id:04d}.txt"
+                name=f"chapters/{number:04d}.txt" if number is not None else f"supplement/page-{page_id:04d}.txt"
                 full=row["title"]+"\n\n"+text
                 data=full.encode("utf-8")
                 z.writestr(name,data)
                 combined.append(full.rstrip())
-                records.append({**row,"file":name,"cjk_chars":n,"body_sha256":digest,"file_sha256":hashlib.sha256(data).hexdigest()})
+                records.append({**row,"file":name,"cjk_chars":n,"body_sha256":digest,"file_sha256":hashlib.sha256(data).hexdigest(),"next_url":next_url})
                 receipt["verified_source_pages"]+=1
-                receipt["verified_story_chapters"]+=int(row["ordinal"] is not None)
+                receipt["verified_story_chapters"]+=int(number is not None)
+                receipt["status"]="COLLECTING"
                 save()
-                if len(records)%25==0:
-                    print(f"Verified {len(records)}/{len(entries)} physical pages",flush=True)
+                if page_id==1 or page_id%25==0 or page_id==514:
+                    print(f"Verified {page_id}/514 physical pages, {receipt['verified_story_chapters']}/503 numbered chapters",flush=True)
+                current_url=next_url
+            if seen_story != list(range(1,504)) or current_url is not None:
+                raise ValueError("Final public navigation coverage check failed")
             data=("\n\n".join(combined)+"\n").encode("utf-8")
             z.writestr("combined.txt",data)
-            z.writestr("manifest.json",json.dumps({"source":CATALOG,"chapters":records,"combined_sha256":hashlib.sha256(data).hexdigest()},ensure_ascii=False,indent=2))
+            z.writestr("manifest.json",json.dumps({"source":CATALOG,"discovery":"public_next_links","chapters":records,"combined_sha256":hashlib.sha256(data).hexdigest()},ensure_ascii=False,indent=2))
         if receipt["verified_story_chapters"]!=503 or len(records)!=514:
             raise ValueError("Completeness gate failed")
         with zipfile.ZipFile(files) as z:
@@ -270,6 +332,18 @@ def self_test():
         pass
     else:
         raise AssertionError("Missing entry accepted")
+    preview=preview_rows(soup)
+    assert preview[1]["ordinal"]==1 and preview[513]["ordinal"]==503
+    linked=BeautifulSoup("<h1>第1章 test</h1><a href='2.html'>下一页</a>","html.parser")
+    row,next_url=navigation_row(linked,BASE+ROOT+"1.html",1,preview)
+    assert row["ordinal"]==1 and next_url==BASE+ROOT+"2.html"
+    broken=BeautifulSoup("<h1>第1章 test</h1><a href='3.html'>下一页</a>","html.parser")
+    try:
+        navigation_row(broken,BASE+ROOT+"1.html",1,preview)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Skipped next page accepted")
     print("Offline regression checks passed")
 
 if __name__=="__main__":
