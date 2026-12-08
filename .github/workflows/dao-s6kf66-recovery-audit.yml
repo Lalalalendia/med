@@ -1,0 +1,38 @@
+name: DAO recovery source audit
+on:
+  push:
+    branches:
+      - audit/dao-s6kf66-recovery-20261209
+    paths:
+      - 'tools/novel-ingest/dao_s6kf66_census.py'
+      - '.github/workflows/dao-s6kf66-recovery-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Offline parser checks
+        run: python tools/novel-ingest/dao_s6kf66_census.py --selftest
+      - name: Catalogue and limited readability verification
+        run: python tools/novel-ingest/dao_s6kf66_census.py --out out/dao-s6kf66-audit
+      - name: Record audit summary
+        if: always()
+        run: |
+          if [ -f out/dao-s6kf66-audit/summary.md ]; then
+            cat out/dao-s6kf66-audit/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-s6kf66-recovery-metadata
+          path: out/dao-s6kf66-audit/
+          if-no-files-found: warn
+          retention-days: 7
