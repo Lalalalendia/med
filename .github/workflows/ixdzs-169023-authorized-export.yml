@@ -1,0 +1,55 @@
+name: IXDZS 169023 Amazo authorized collection
+
+on:
+  push:
+    branches: [feat/ixdzs-169023-amazo-20261208]
+    paths:
+      - "tools/novel-ingest/ixdzs_169023_export.py"
+      - ".github/workflows/ixdzs-169023-authorized-export.yml"
+  workflow_dispatch:
+    inputs:
+      rights_confirmed:
+        description: "Permission to reproduce this specific work and share the Actions artifact"
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ixdzs-169023-authorized-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.event_name == 'push' || inputs.rights_confirmed == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Offline selftest
+        run: python tools/novel-ingest/ixdzs_169023_export.py --selftest
+      - name: Export permission-confirmed original ZIP
+        run: python tools/novel-ingest/ixdzs_169023_export.py --rights-confirmed
+      - name: Publish audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ixdzs-169023-status
+          path: out/authorized-ixdzs-169023/status.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Publish verified Chinese TXT
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ixdzs-169023-amazo-chapters-001-615-cn
+          path: out/authorized-ixdzs-169023/ixdzs-169023-1-615-cn.zip
+          retention-days: 7
+          if-no-files-found: error
