@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-07T12:03:43+00:00
+Run: 2026-12-08T13:40:07+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-07T12:03:43+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `122087` [My Dangerous Relationship with the Aloof Goddess](https://wtr-lab.com/en/novel/122087/my-dangerous-relationship-with-the-aloof-goddess) — catalog
-- **wtr-lab** `122467` [After the Cannon Fodder Awakens; She Gets Entangled with His Abstinent Older Brother](https://wtr-lab.com/en/novel/122467/after-the-cannon-fodder-awakens-she-gets-entangled-with-his-abstinent-older-brother) — catalog
-- **wtr-lab** `122549` [War Tabletop World? I'm a Necron!](https://wtr-lab.com/en/novel/122549/war-tabletop-world-im-a-necron) — catalog
-- **wtr-lab** `122650` [I Transmigrate Across the Heavens, and Whoever I Bind Dies](https://wtr-lab.com/en/novel/122650/i-transmigrate-across-the-heavens-and-whoever-i-bind-dies) — catalog
-- **wtr-lab** `122640` [Pocket Monsters: Starting As a Bug Catcher](https://wtr-lab.com/en/novel/122640/pocket-monsters-starting-as-a-bug-catcher) — catalog
-- **wtr-lab** `122608` [Element World, the Dragons of Stardew Valley](https://wtr-lab.com/en/novel/122608/element-world-the-dragons-of-stardew-valley) — catalog
-- **wtr-lab** `122330` [The All-round King of Song](https://wtr-lab.com/en/novel/122330/the-all-round-king-of-song) — catalog
-- **wtr-lab** `122638` [Wasteland Scavenging, Starting by Picking Up a Mutant Cow](https://wtr-lab.com/en/novel/122638/wasteland-scavenging-starting-by-picking-up-a-mutant-cow) — catalog
-- **wtr-lab** `122534` [Judging by Appearance: Zongjian is My Younger Brother](https://wtr-lab.com/en/novel/122534/judging-by-appearance-zongjian-is-my-younger-brother) — catalog
-- **wtr-lab** `122550` [Liuwei Dihuang Pills? I've Refined the Nine-turn Golden Elixir](https://wtr-lab.com/en/novel/122550/liuwei-dihuang-pills-ive-refined-the-nine-turn-golden-elixir) — catalog
-- **mtl-novel** `douluo-continent-the-legend-of-huo-yuhao-the-evil-god` [Douluo Continent: The Legend of Huo Yuhao, the Evil God](https://mtl-novel.com/novel/douluo-continent-the-legend-of-huo-yuhao-the-evil-god/) — catalog
-- **mtl-novel** `zhanshen-is-the-river-god-also-a-concept-god` [Zhanshen: Is the River God Also a Concept God?](https://mtl-novel.com/novel/zhanshen-is-the-river-god-also-a-concept-god/) — catalog
-- **mtl-novel** `the-gluttonous-bloodline-devours-all-heavens-your-cultivation-is-now-mine` [The Gluttonous Bloodline Devours All Heavens; Your Cultivation is Now Mine](https://mtl-novel.com/novel/the-gluttonous-bloodline-devours-all-heavens-your-cultivation-is-now-mine/) — catalog
-- **mtl-novel** `honghuang-reborn-as-jumang-change-the-fate-of-the-wu-race` [Honghuang: Reborn As Jumang, Change the Fate of the Wu Race!](https://mtl-novel.com/novel/honghuang-reborn-as-jumang-change-the-fate-of-the-wu-race/) — catalog
-- **mtl-novel** `this-is-not-the-bear-controlling-sect-this-is-the-human-controlling-sect` [This is Not the Bear Controlling Sect, This is the Human Controlling Sect!](https://mtl-novel.com/novel/this-is-not-the-bear-controlling-sect-this-is-the-human-controlling-sect/) — catalog
-- **mtl-novel** `all-realms-starting-as-a-witch-i-conquered-the-world` [All Realms: Starting As a Witch, I Conquered the World](https://mtl-novel.com/novel/all-realms-starting-as-a-witch-i-conquered-the-world/) — catalog
-- **mtl-novel** `yin-yang-creation-path` [Yin Yang Creation Path](https://mtl-novel.com/novel/yin-yang-creation-path/) — catalog
-- **mtl-novel** `fantasy-after-ten-years-in-the-gou-family-i-have-been-invincible-in-the-world` [Fantasy : After Ten Years in the Gou Family, I have been Invincible in the World](https://mtl-novel.com/novel/fantasy-after-ten-years-in-the-gou-family-i-have-been-invincible-in-the-world/) — catalog
-- **mtl-novel** `ancestor-pregnant-what-does-it-matter-to-me-a-servant` [Ancestor Pregnant, What Does It Matter to Me, a Servant?](https://mtl-novel.com/novel/ancestor-pregnant-what-does-it-matter-to-me-a-servant/) — catalog
-- **mtl-novel** `martial-arts-daily-settlement-starting-as-a-rickshaw-puller` [Martial Arts: Daily Settlement, Starting As a Rickshaw Puller](https://mtl-novel.com/novel/martial-arts-daily-settlement-starting-as-a-rickshaw-puller/) — catalog
+- **wtr-lab** `122891` [From Traffic Star to Business Titan: How Did It Happen?](https://wtr-lab.com/en/novel/122891/from-traffic-star-to-business-titan-how-did-it-happen) — catalog
+- **wtr-lab** `122889` [Life Painter Class? A Single Stroke Depicting Giant Beasts of Mountains and Seas](https://wtr-lab.com/en/novel/122889/life-painter-class-a-single-stroke-depicting-giant-beasts-of-mountains-and-seas) — catalog
+- **wtr-lab** `122840` [Reborn to Trick My Childhood Sweetheart Into Becoming My Wife](https://wtr-lab.com/en/novel/122840/reborn-to-trick-my-childhood-sweetheart-into-becoming-my-wife) — catalog
+- **wtr-lab** `122870` [Invasion from All Realms, Starting with the Creation of the Mythical Card Buzhou Mountain](https://wtr-lab.com/en/novel/122870/invasion-from-all-realms-starting-with-the-creation-of-the-mythical-card-buzhou-mountain) — catalog
+- **wtr-lab** `122832` [Pirates: All Legends are My Alt Accounts / Disguises](https://wtr-lab.com/en/novel/122832/pirates-all-legends-are-my-alt-accounts-disguises) — catalog
+- **wtr-lab** `122747` [The Fake Eunuch: The Emperor's True Identity is Revealed at the Beginning](https://wtr-lab.com/en/novel/122747/the-fake-eunuch-the-emperors-true-identity-is-revealed-at-the-beginning) — catalog
+- **wtr-lab** `122723` [Horror Game: Starting with Building Mother-child Stakes Scares the Entire World](https://wtr-lab.com/en/novel/122723/horror-game-starting-with-building-mother-child-stakes-scares-the-entire-world) — catalog
+- **wtr-lab** `122877` [Survival on a Train for Everyone: Starting with an SSS-Rank Enhancement](https://wtr-lab.com/en/novel/122877/survival-on-a-train-for-everyone-starting-with-an-sss-rank-enhancement) — catalog
+- **wtr-lab** `122902` [A Small Soldier in the Late Ming Border Army](https://wtr-lab.com/en/novel/122902/a-small-soldier-in-the-late-ming-border-army) — catalog
+- **wtr-lab** `122808` [Quick Transmigration: I Take Fourth Brother to Travel Through Small Worlds](https://wtr-lab.com/en/novel/122808/quick-transmigration-i-take-fourth-brother-to-travel-through-small-worlds) — catalog
+- **mtl-novel** `in-summary-he-is-michikatsu-tsugikuni-and-also-an-uchiha` [In Summary: He is Michikatsu Tsugikuni, and Also an Uchiha](https://mtl-novel.com/novel/in-summary-he-is-michikatsu-tsugikuni-and-also-an-uchiha/) — catalog
+- **mtl-novel** `in-the-ninja-world-tracing-up-his-ancestors` [In the Ninja World, Tracing Up His Ancestors](https://mtl-novel.com/novel/in-the-ninja-world-tracing-up-his-ancestors/) — catalog
+- **mtl-novel** `everyones-changing-jobs-they-call-me-the-machine-catastrophe` [Everyone’s Changing Jobs: They Call Me the Machine Catastrophe](https://mtl-novel.com/novel/everyones-changing-jobs-they-call-me-the-machine-catastrophe/) — catalog
+- **mtl-novel** `the-demonic-power-of-otogakure` [The Demonic Power of Otogakure](https://mtl-novel.com/novel/the-demonic-power-of-otogakure/) — catalog
+- **mtl-novel** `transmigrated-into-an-invincible-young-hero-he-grows-stronger-by-taking-hits` [Transmigrated Into an Invincible Young Hero, He Grows Stronger by Taking Hits](https://mtl-novel.com/novel/transmigrated-into-an-invincible-young-hero-he-grows-stronger-by-taking-hits/) — catalog
+- **mtl-novel** `if-i-were-to-time-travel-at-the-same-time-would-i-also-become-doctor-doom` [If I Were to Time-travel at the Same Time, Would I Also Become Doctor Doom?](https://mtl-novel.com/novel/if-i-were-to-time-travel-at-the-same-time-would-i-also-become-doctor-doom/) — catalog
+- **mtl-novel** `primordial-era-is-reincarnated-as-a-slime-a-little-off` [Primordial Era: Is Reincarnated As a Slime a Little Off?](https://mtl-novel.com/novel/primordial-era-is-reincarnated-as-a-slime-a-little-off/) — catalog
+- **mtl-novel** `1986-started-by-repairing-electrical-appliances` [1986, Started by Repairing Electrical Appliances](https://mtl-novel.com/novel/1986-started-by-repairing-electrical-appliances/) — catalog
+- **mtl-novel** `konoha-awakens-wood-release-defectes-from-the-village-at-the-start-of-the-game` [Konoha: Awakens Wood Release, Defectes from the Village at the Start of the Game](https://mtl-novel.com/novel/konoha-awakens-wood-release-defectes-from-the-village-at-the-start-of-the-game/) — catalog
+- **mtl-novel** `others-burn-paper-money-at-graves-but-you-burn-a-gaming-helmet` [Others Burn Paper Money at Graves, But You Burn a Gaming Helmet?](https://mtl-novel.com/novel/others-burn-paper-money-at-graves-but-you-burn-a-gaming-helmet/) — catalog
