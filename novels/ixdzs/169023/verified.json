@@ -1,0 +1,32 @@
+{
+  "title": "美漫之亚魔卓装甲",
+  "author": "迷途陌客",
+  "source": "https://ixdzs8.com/read/169023/",
+  "official_zip": "https://down7.ixdzs8.tw/169023_tw.zip",
+  "verified_at_utc": "2026-12-08",
+  "status": "PASS",
+  "chapters": 615,
+  "total_han": 1182656,
+  "missing": [],
+  "duplicate_bodies": [],
+  "short_chapters": [],
+  "source_zip_sha256": "889af9c21071b434f694c81decdc7a17ac7dadb027c16b896afbd20c19440de3",
+  "source_zip_bytes": 1580020,
+  "archive_sha256": "16e354b065947fdf23b72a66d5c68682311b58176c33b65fb8f596b0e01a8fa7",
+  "archive_bytes": 4146398,
+  "combined_sha256": "53fab3fa67e9cd3f230cc1f1361df49b83949fb77ab72c60760cd9383fa7c118",
+  "normalizations": [
+    {
+      "position": 313,
+      "source_number": 331,
+      "normalized_number": 313,
+      "source_heading": "第三百三十一章客廳中的黑影",
+      "normalized_heading": "第313章 客廳中的黑影",
+      "body_sha256": "33f8478019aa958d179ec30ff07c85e8a501a32ca0fd6fab47bf863ff9131a56"
+    }
+  ],
+  "run_id": 48109711715,
+  "artifact_id": 16191135387,
+  "artifact_expires_at_utc": "2026-12-15T16:44:54Z",
+  "raw_committed_to_git": false
+}
