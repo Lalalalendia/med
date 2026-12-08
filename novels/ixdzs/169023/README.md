@@ -20,3 +20,15 @@ Workflow: .github/workflows/ixdzs-169023-authorized-export.yml
 ## 2026-12-08: TLS failure and source discovery
 
 Initial run 48109074941 passed offline tests but the down7.ixdzs8.com certificate had expired. The next revision verifies both public catalogue hosts, follows only matching-book ZIP links or the established same-provider URL convention, and requires valid HTTPS. No TLS verification is disabled. A successful strict chapter audit is still required; an advertised 615th chapter is not proof of 615 actual records.
+
+## Source ZIP receipt — 2026-12-08
+
+Run 48109445013 downloaded https://down7.ixdzs8.tw/169023_tw.zip with valid TLS.
+Source ZIP size: 1,580,020 bytes; SHA-256: 889af9c21071b434f694c81decdc7a17ac7dadb027c16b896afbd20c19440de3.
+615 headings, 1,182,656 Han characters, zero repeated bodies, zero short chapters.
+The source uses number 331 at position 313 and again at the real 331.
+ReadNovel's public catalogue independently shows the same typo: https://www.readnovel.com/bookquery/peqbmimisk.
+The new acceptance rule permits only this exact ordinal sequence and matching titles;
+it retains the original heading and body SHA-256 in the manifest, without changing prose.
+The partial catalog probe did not enumerate all pages; its missing-number list is not
+proof of missing text. Final archive acceptance remains pending until the next run.
