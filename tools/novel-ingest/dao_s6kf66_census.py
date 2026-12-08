@@ -62,14 +62,29 @@ def catalogue(html, base):
     author_verified = any(a in text for a in AUTHORS)
     entries = {}
     internal = {}
+    internal_diagnostics = []
+    internal_title_seen = "魏半仙" in text
     for a in soup.select("a[href]"):
         label = norm(a.get_text(" ", strip=True))
+        if base == INTERNAL:
+            # Index discovery only: href structures may differ from /book/9135/.
+            # Do not request any chapter body here or treat a different book as a match.
+            if "魏半仙" not in label:
+                continue
+            u = urlsplit(urljoin(base, a["href"]))
+            origin_ok = ((u.scheme, u.netloc) == ("https", urlsplit(base).netloc)
+                         and not u.username and not u.password)
+            match = bool(re.search(r"(?<!\d)611\s*(?:[章节節]\s*)?[、，,及与和\-—～至]\s*612(?!\d)", label))
+            link = safe_link(base, a["href"])
+            diagnostic = {"title": label[:200], "same_origin": origin_ok,
+                          "path": u.path[:300] if origin_ok else None,
+                          "number_match": match, "strict_url_match": bool(link)}
+            internal_diagnostics.append(diagnostic)
+            if link and match:
+                internal[link] = {"title": label, "url": link, "sections": [611, 612]}
+            continue
         link = safe_link(base, a["href"])
         if not link:
-            continue
-        if base == INTERNAL:
-            if "魏半仙" in label and re.search(r"611\s*[、，,及与和\-—～至]\s*612", label):
-                internal[link] = {"title": label, "url": link, "sections": [611, 612]}
             continue
         m = NUM.search(label)
         if not m:
@@ -79,7 +94,9 @@ def catalogue(html, base):
             continue
         entries.setdefault(n, {})[link] = {"number": n, "title": label, "url": link}
     if base == INTERNAL:
-        return {"author_verified": author_verified, "internal_candidates": list(internal.values())}
+        return {"author_verified": author_verified, "internal_candidates": list(internal.values()),
+                "internal_title_seen": internal_title_seen,
+                "internal_diagnostics": internal_diagnostics}
     rows = [r for n in sorted(entries) for r in entries[n].values()]
     unique = {n for n, links in entries.items() if len(links) == 1}
     wrong_gaps = [n for n in GAPS if n in unique and not any(
@@ -177,6 +194,11 @@ def selftest():
     assert m["explicit_end_marker"] and "body" not in m
     alt = f'<title>{TITLES[1]}</title><a href="/book/9135/99.html">611、612节 魏半仙</a>'
     assert len(catalogue(alt, INTERNAL)["internal_candidates"]) == 1
+    outside = f'<title>{TITLES[1]}</title><a href="/read/9135/99.html">611节、612节 魏半仙</a>'
+    m = catalogue(outside, INTERNAL)
+    assert not m["internal_candidates"]
+    assert m["internal_diagnostics"][0]["number_match"]
+    assert m["internal_diagnostics"][0]["path"] == "/read/9135/99.html"
     print("OFFLINE_SELFTEST_PASS")
 
 def audit(out):
@@ -222,10 +244,17 @@ def audit(out):
     coverage = (cz["status"] == "CATALOGUE_READ" and cz.get("author_verified")
                 and not cz.get("missing") and not cz.get("ambiguous")
                 and not cz.get("gap_title_mismatch"))
-    report["status"] = "CATALOGUE_AND_PILOT_PASS" if (
+    report["external_status"] = "CATALOGUE_AND_PILOT_PASS" if (
         coverage and len(cz.get("pilot", [])) == len(PILOT)
-        and len({r["body_sha256"] for r in cz["pilot"]}) == len(PILOT)
-        and len(it.get("internal_candidates", [])) == 1) else "INCOMPLETE"
+        and len({r["body_sha256"] for r in cz["pilot"]}) == len(PILOT)) else "INCOMPLETE"
+    report["internal_status"] = "CATALOGUE_LINK_PASS" if (
+        len(it.get("internal_candidates", [])) == 1) else "UNRESOLVED"
+    report["status"] = "CATALOGUE_AND_PILOT_PASS" if (
+        report["external_status"] == "CATALOGUE_AND_PILOT_PASS"
+        and report["internal_status"] == "CATALOGUE_LINK_PASS") else "INCOMPLETE"
+    print("EXTERNAL_STATUS", report["external_status"], flush=True)
+    print("INTERNAL_STATUS", report["internal_status"],
+          json.dumps(it.get("internal_diagnostics", []), ensure_ascii=False), flush=True)
     (out / "manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "summary.md").write_text(
         f"# DAO recovery audit: {report['status']}\n\n"
