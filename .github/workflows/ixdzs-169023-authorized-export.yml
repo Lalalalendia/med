@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependency
-        run: python -m pip install --disable-pip-version-check requests
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
       - name: Offline selftest
         run: python tools/novel-ingest/ixdzs_169023_export.py --selftest
       - name: Export permission-confirmed original ZIP

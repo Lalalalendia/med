@@ -10,10 +10,11 @@ import re
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import requests
+from bs4 import BeautifulSoup
 
 BOOK = "169023"
 TOTAL = 615
@@ -60,20 +61,89 @@ def decode(raw):
     raise ValueError("No readable Chinese chapter headings in TXT")
 
 
-def download():
+def download(report):
+    """Discover download links from the matching public catalog; use validated HTTPS only."""
+    hosts = {"ixdzs8.com", "ixdzs.tw", "ixdzs8.tw", "down7.ixdzs8.com", "down7.ixdzs8.tw"}
+    catalog_hosts = ("ixdzs.tw", "ixdzs8.com")
+    allowed_paths = {f"/{BOOK}.zip", f"/{BOOK}_tw.zip", f"/{BOOK}_cn.zip"}
+    title_forms = ("美漫之亚魔卓装甲", "美漫之亞魔卓裝甲")
+    report["catalog_probes"] = []
+    report["download_attempts"] = []
+    candidates = []
     with requests.Session() as session:
         session.headers["User-Agent"] = USER_AGENT
-        with session.get(DOWNLOAD, timeout=(15, 120), stream=True, allow_redirects=False) as response:
-            if response.status_code != 200:
-                raise RuntimeError(f"Official ZIP HTTP {response.status_code}; no alternate access attempted")
-            if urlparse(response.url).netloc != "down7.ixdzs8.com":
-                raise ValueError("Unexpected source host")
-            buffer = io.BytesIO()
-            for chunk in response.iter_content(131072):
-                buffer.write(chunk)
-                if buffer.tell() > 50 * 1024 * 1024:
-                    raise ValueError("Download exceeds 50 MiB")
-            return buffer.getvalue()
+        for host in catalog_hosts:
+            url = f"https://{host}/read/{BOOK}/"
+            info = {"url": url}
+            report["catalog_probes"].append(info)
+            try:
+                with session.get(url, timeout=(10, 25), stream=True, allow_redirects=False) as response:
+                    info["http"] = response.status_code
+                    if response.status_code != 200:
+                        continue
+                    data = bytearray()
+                    for chunk in response.iter_content(65536):
+                        data.extend(chunk)
+                        if len(data) > 5*1024*1024:
+                            raise ValueError("Catalog too large")
+                soup = BeautifulSoup(bytes(data), "html.parser")
+                page_heading = " ".join(x.get_text(" ", strip=True) for x in soup.select("title,h1,h2"))
+                if not any(t in page_heading for t in title_forms):
+                    info["title_match"] = False
+                    continue
+                info["title_match"] = True
+                chapters = {}
+                linked = []
+                for a in soup.select("a[href]"):
+                    target = urljoin(url, a["href"])
+                    u = urlparse(target)
+                    if u.scheme != "https" or u.netloc not in hosts:
+                        continue
+                    if u.path in allowed_paths:
+                        linked.append(target)
+                    if re.fullmatch(rf"/read/{BOOK}/p\d+\.html", u.path):
+                        heading = a.get_text(" ", strip=True)
+                        m = HEAD.match(heading)
+                        if m:
+                            chapters[u.path] = ordinal(m.group(1))
+                nums = list(chapters.values())
+                info.update(catalog_numbered_links=len(nums),
+                            catalog_missing=sorted(set(range(1,TOTAL+1))-set(nums)),
+                            catalog_repeated=sorted(n for n,v in Counter(nums).items() if v>1),
+                            linked_downloads=list(dict.fromkeys(linked)))
+                candidates.extend(linked)
+                # Same official host and URL convention previously verified for IXDZS books.
+                # Only try the conventional URL after matching this book's public catalog.
+                if host == "ixdzs.tw":
+                    candidates.append(f"https://down7.ixdzs8.tw/{BOOK}_tw.zip")
+                else:
+                    candidates.append(DOWNLOAD)
+            except (requests.RequestException, ValueError) as exc:
+                info["error"] = str(exc)[:400]
+        for url in dict.fromkeys(candidates):
+            info = {"url": url}
+            report["download_attempts"].append(info)
+            try:
+                with session.get(url, timeout=(15, 120), stream=True, allow_redirects=False) as response:
+                    info["http"] = response.status_code
+                    if response.status_code != 200:
+                        continue
+                    if urlparse(response.url).netloc not in hosts:
+                        raise ValueError("Unexpected source host")
+                    buffer = io.BytesIO()
+                    for chunk in response.iter_content(131072):
+                        buffer.write(chunk)
+                        if buffer.tell() > 50*1024*1024:
+                            raise ValueError("Download exceeds 50 MiB")
+                    raw = buffer.getvalue()
+                    if not raw.startswith(b"PK"):
+                        info["error"] = "Not a ZIP"
+                        continue
+                    report["download_url"] = url
+                    return raw
+            except (requests.RequestException, ValueError) as exc:
+                info["error"] = str(exc)[:400]
+    raise RuntimeError("No matching official ZIP available with valid TLS; see catalog and download diagnostics")
 
 
 def extract(raw):
@@ -182,7 +252,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     report = {"source": INDEX, "expected": TOTAL, "verified": False, "completed": False}
     try:
-        raw = download()
+        raw = download(report)
         report.update(source_zip_sha256=digest(raw), source_zip_bytes=len(raw))
         text, encoding = extract(raw)
         records, audit = inspect(text)

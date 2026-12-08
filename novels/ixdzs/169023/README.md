@@ -16,3 +16,7 @@ The source is not yet verified by a live run. The verified source count may diff
 from the advertised catalogue because of duplicate or missing headings.
 
 Workflow: .github/workflows/ixdzs-169023-authorized-export.yml
+
+## 2026-12-08: TLS failure and source discovery
+
+Initial run 48109074941 passed offline tests but the down7.ixdzs8.com certificate had expired. The next revision verifies both public catalogue hosts, follows only matching-book ZIP links or the established same-provider URL convention, and requires valid HTTPS. No TLS verification is disabled. A successful strict chapter audit is still required; an advertised 615th chapter is not proof of 615 actual records.
