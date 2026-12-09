@@ -1,0 +1,141 @@
+name: DAO late catalogue pages audit
+on:
+  push:
+    branches:
+      - audit/dao-s6kf66-recovery-20261209
+    paths:
+      - '.github/workflows/dao-wei-banxian-late-catalogue.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Inspect late public catalogue pages and official source metadata
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import json,re,time
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urljoin,urlsplit
+          from urllib.robotparser import RobotFileParser
+          from pathlib import Path
+          import requests
+          from bs4 import BeautifulSoup
+          UA="MedNovelAvailabilityAudit/1.0 (+https://github.com/Lalalalendia/med)"
+          SOURCES=[
+              ("xs8 late catalogue","https://m.xs8.cn/bqx/ycgtjdkg/p39"),
+              ("jpshu catalogue","https://www.jpshu.com/shu10403/"),
+              ("Qidian official","https://www.qidian.com/book/1039053193/"),
+          ]
+          BOOK=re.compile(r"从婴儿开始肝成道君|從嬰兒開始肝成道君")
+          TARGET=re.compile(r"魏半仙|輪迴不止|轮回不止|封神台|神金|祭祀名單|祭祀名单")
+          PAGINATION=re.compile(r"目录|目錄|全部章節|全部章节|倒序|正序|下一页|下一頁|末页|末頁|尾页|尾頁|(?:第\s*)?\d+\s*[-~至—]\s*\d+\s*[章集]?|第\s*\d+\s*页")
+          def clean(s):return re.sub(r"\s+"," ",s).strip()
+          def origin(u):
+              p=urlsplit(u)
+              return p.scheme,p.netloc
+          def safe(base,href):
+              u=urljoin(base,href)
+              p=urlsplit(u)
+              return u if origin(u)==origin(base) and p.scheme=="https" and not(p.username or p.password or p.fragment) else None
+          def inspect(source):
+              name,base=source
+              row={"source":name,"start":base,"requests":[],"chapter_links":[],"controls":[],"status":"UNVERIFIED"}
+              with requests.Session() as s:
+                  s.headers["User-Agent"]=UA
+                  s.headers["Accept"]="text/html,application/xhtml+xml,text/plain"
+                  try:
+                      r=s.get(urljoin(base,"/robots.txt"),timeout=(8,15),allow_redirects=False)
+                      row["robots_http"]=r.status_code
+                      rp=RobotFileParser()
+                      if r.status_code==200 and "<html" not in r.text[:400].lower():rp.parse(r.text.splitlines())
+                      elif r.status_code in (404,410):rp.parse(["User-agent: *","Allow: /"])
+                      else:
+                          row["status"]="ROBOTS_UNAVAILABLE"
+                          return row
+                      rate=rp.request_rate(UA)
+                      delay=max(2,rp.crawl_delay(UA) or 0,rate.seconds/rate.requests if rate and rate.requests else 0)
+                      if delay>15:
+                          row["status"]="PUBLISHED_DELAY_TOO_LONG"
+                          return row
+                      todo=[base]
+                      seen=set()
+                      while todo and len(seen)<6:
+                          u=todo.pop(0)
+                          if u in seen:continue
+                          seen.add(u)
+                          if not safe(base,u) or not rp.can_fetch(UA,u):
+                              row["requests"].append({"url":u,"status":"POLICY_STOP"})
+                              break
+                          time.sleep(delay)
+                          r=s.get(u,timeout=(8,22),allow_redirects=False)
+                          rec={"url":u,"http":r.status_code,"bytes":len(r.content)}
+                          row["requests"].append(rec)
+                          if r.status_code in (301,302,307,308):
+                              dest=urljoin(u,r.headers.get("Location",""))
+                              rec["redirect"]=dest
+                              if safe(base,dest) and dest not in seen:todo.insert(0,dest)
+                              continue
+                          if r.status_code!=200 or len(r.content)>5_000_000:break
+                          if "html" not in r.headers.get("Content-Type","").lower():break
+                          r.encoding=r.apparent_encoding or "utf-8"
+                          soup=BeautifulSoup(r.text,"html.parser")
+                          title=clean(soup.title.get_text(" ",strip=True)) if soup.title else ""
+                          rec["title"]=title[:220]
+                          if not BOOK.search(title+" "+clean(soup.get_text(" ",strip=True))[:3000]):
+                              rec["status"]="BOOK_IDENTITY_UNCONFIRMED"
+                              break
+                          if re.search(r"captcha|access denied|verify you are human|just a moment",title,re.I):
+                              rec["status"]="ACCESS_CHALLENGE"
+                              break
+                          row["status"]="PUBLIC_CATALOGUE_READ"
+                          links=[]
+                          for a in soup.select("a[href],option[value]"):
+                              label=clean(a.get_text(" ",strip=True))
+                              href=a.get("href") or a.get("value")
+                              if not href or not label or len(label)>180:continue
+                              if TARGET.search(label):
+                                  item={"title":label,"url":safe(u,href)}
+                                  if item not in row["chapter_links"]:row["chapter_links"].append(item)
+                              p=safe(u,href)
+                              if not p:continue
+                              if name=="xs8 late catalogue" and re.fullmatch(r"/bqx/ycgtjdkg/p(?:39|40|41|42)",urlsplit(p).path):
+                                  links.append(p)
+                              if name=="jpshu catalogue" and (PAGINATION.search(label) or re.fullmatch(r"[567]",label)):
+                                  if urlsplit(p).path.startswith("/shu10403") and not re.search(r"/\d+\.html$",urlsplit(p).path):
+                                      links.append(p)
+                          # Inspect ordinary pagination controls even if a link requires a human interaction.
+                          for e in soup.select("select, [class*=page], [id*=page], [class*=sort], [id*=sort], [class*=catalog], [id*=catalog]"):
+                              if e.name not in ("select","a","button","div","span","ul"):continue
+                              label=clean(e.get_text(" ",strip=True))
+                              if len(label)>350 or not (PAGINATION.search(label) or re.search(r"39\s+40|第1章|501|601|618",label)):continue
+                              item={"tag":e.name,"id":e.get("id"),"class":e.get("class"),"label":label[:300]}
+                              if e.name=="select":
+                                  item["options"]=[{"text":clean(o.get_text(" ",strip=True))[:80],"value":str(o.get("value",""))[:300]} for o in e.select("option")][:20]
+                              if item not in row["controls"] and len(row["controls"])<25:row["controls"].append(item)
+                          rec["pagination_links"]=list(dict.fromkeys(links))[:15]
+                          for link in sorted(set(links),reverse=True):
+                              if link not in seen and link not in todo:todo.append(link)
+                          if any("魏半仙" in a["title"] for a in row["chapter_links"]):
+                              row["status"]="TARGET_TITLE_FOUND"
+                              break
+                  except (ValueError,requests.RequestException) as exc:
+                      row["error"]=str(exc)[:240]
+              return row
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              rows=list(pool.map(inspect,SOURCES))
+          Path("out/manifest.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+          for row in rows:print("SOURCE_RESULT",json.dumps(row,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-late-catalogue-metadata
+          path: out/manifest.json
+          retention-days: 7
