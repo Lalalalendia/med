@@ -234,7 +234,9 @@ def collect(group, out):
         with requests.Session() as s:
             s.headers["User-Agent"] = base.UA
             rp = base.policy(s, source)
-            c = base.catalogue(base.load(s, rp, source, source), source)
+            # Resume with a conservative sequential pace after the earlier 429.
+            delay = 8 if group == "initial-resume" else 2
+            c = base.catalogue(base.load(s, rp, source, source, min_delay=delay), source)
             if not c["author_verified"]:
                 raise ValueError("author identity not verified")
             if group == "internal":
@@ -254,11 +256,11 @@ def collect(group, out):
                 rows = {r["number"]: r for r in c["rows"]}
                 for n in GROUPS[group]:
                     row = rows[n]
-                    body, meta = external(base.load(s, rp, source, row["url"]), row)
+                    body, meta = external(base.load(s, rp, source, row["url"], min_delay=delay), row)
                     store(out, report, body, meta)
                 if group in ("initial", "initial-resume"):
                     row = rows[199]
-                    _, meta = external(base.load(s, rp, source, row["url"]), row)
+                    _, meta = external(base.load(s, rp, source, row["url"], min_delay=delay), row)
                     report["boundary_199"] = meta
     except (ValueError, requests.RequestException) as e:
         # Keep previous verified entries, stop on a challenge or HTTP error; no bypass.
