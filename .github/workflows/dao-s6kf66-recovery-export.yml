@@ -1,0 +1,98 @@
+name: DAO authorized recovery export
+# One title-specific run initiated after explicit rights attestation by requester.
+# Branch-only push trigger; no general automatic export and no prose committed.
+on:
+  push:
+    branches:
+      - audit/dao-s6kf66-recovery-20261209
+    paths:
+      - '.github/workflows/dao-s6kf66-recovery-export.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dao-s6kf66-authorized-recovery
+  cancel-in-progress: false
+jobs:
+  gaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python tools/novel-ingest/dao_s6kf66_census.py --selftest
+      - run: python tools/novel-ingest/dao_s6kf66_export.py --selftest
+      - name: Recover four external gaps
+        run: python tools/novel-ingest/dao_s6kf66_export.py --rights-confirmed --group gaps --out out/gaps
+      - name: Record summary
+        if: always()
+        run: |
+          if [ -f out/gaps/summary.md ]; then
+            cat out/gaps/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-s6kf66-gaps-cn
+          path: out/dao-s6kf66-gaps-cn.zip
+          if-no-files-found: warn
+          retention-days: 1
+  internal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python tools/novel-ingest/dao_s6kf66_export.py --selftest
+      - name: Recover paired internal sections 611-612
+        run: python tools/novel-ingest/dao_s6kf66_export.py --rights-confirmed --group internal --out out/internal
+      - name: Record summary
+        if: always()
+        run: |
+          if [ -f out/internal/summary.md ]; then
+            cat out/internal/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-s6kf66-internal-cn
+          path: out/dao-s6kf66-internal-cn.zip
+          if-no-files-found: warn
+          retention-days: 1
+  initial:
+    needs: gaps
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python tools/novel-ingest/dao_s6kf66_export.py --selftest
+      - name: Recover chapters 1-198 and verify boundary 199
+        run: python tools/novel-ingest/dao_s6kf66_export.py --rights-confirmed --group initial --out out/initial
+      - name: Record summary
+        if: always()
+        run: |
+          if [ -f out/initial/summary.md ]; then
+            cat out/initial/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-s6kf66-initial-cn
+          path: out/dao-s6kf66-initial-cn.zip
+          if-no-files-found: warn
+          retention-days: 1
