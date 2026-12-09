@@ -46,8 +46,9 @@ def safe_link(base, href):
         if not re.fullmatch(r"/book/88313/[A-Za-z0-9_-]+(?:\.htm[l]?)?/?", u.path) or u.query:
             return None
     elif base == INTERNAL:
-        # Only record same-origin catalogue links. No chapter-body request to this source.
-        if not u.path.startswith("/book/9135/") or u.path == b.path or u.query:
+        # Accept only known same-book chapter paths; do not broaden to other books.
+        # This source is checked at catalogue level only.
+        if not re.fullmatch(r"/(?:book|read)/9135/[0-9]+\.html", u.path) or u.query:
             return None
     else:
         return None
@@ -194,11 +195,17 @@ def selftest():
     assert m["explicit_end_marker"] and "body" not in m
     alt = f'<title>{TITLES[1]}</title><a href="/book/9135/99.html">611、612节 魏半仙</a>'
     assert len(catalogue(alt, INTERNAL)["internal_candidates"]) == 1
-    outside = f'<title>{TITLES[1]}</title><a href="/read/9135/99.html">611节、612节 魏半仙</a>'
-    m = catalogue(outside, INTERNAL)
-    assert not m["internal_candidates"]
+    observed = f'<title>{TITLES[1]}</title><a href="/read/9135/4880024.html">611、612节 魏半仙</a>'
+    m = catalogue(observed, INTERNAL)
+    assert len(m["internal_candidates"]) == 1
+    assert m["internal_candidates"][0]["url"] == "https://21ba.com/read/9135/4880024.html"
     assert m["internal_diagnostics"][0]["number_match"]
-    assert m["internal_diagnostics"][0]["path"] == "/read/9135/99.html"
+    assert m["internal_diagnostics"][0]["strict_url_match"]
+    assert safe_link(INTERNAL, "/read/9136/4880024.html") is None
+    assert safe_link(INTERNAL, "https://example.com/read/9135/4880024.html") is None
+    assert safe_link(INTERNAL, "/read/9135/4880024.html?extra=1") is None
+    assert safe_link(INTERNAL, "/read/9135/../9136/4880024.html") is None
+    assert safe_link(INTERNAL, "/read/9135/4880024.html#x") is None
     print("OFFLINE_SELFTEST_PASS")
 
 def audit(out):
