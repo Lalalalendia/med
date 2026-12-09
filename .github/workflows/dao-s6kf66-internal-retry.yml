@@ -1,4 +1,4 @@
-name: DAO internal 611-612 reader-container verification
+name: DAO internal 611-612 linked-page verification
 on:
   push:
     branches:
@@ -20,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
       - run: python tools/novel-ingest/dao_s6kf66_export.py --selftest
-      - name: Verify original same-book 21ba reader containers
+      - name: Verify original 21ba reader and same-chapter continuation links
         run: python tools/novel-ingest/dao_s6kf66_export.py --rights-confirmed --group internal --out out/internal
       - name: Record summary
         if: always()
