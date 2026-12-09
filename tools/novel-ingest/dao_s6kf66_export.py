@@ -74,8 +74,19 @@ def external(html, row):
 def internal(html, row):
     selectors = ("#chaptercontent", "#chapterContent", ".chapter-content",
                  ".read-content", "#content", ".article-content", ".txt-content",
+                 "#readcontent", "#readContent", "#read-content", ".readcontent",
+                 ".readContent", "#txt", ".txt", "#chapter_content", ".chapter_content",
                  ".content", "article", "main")
-    soup, body, han, selector = extract_body(html, selectors, prefer_specific=True)
+    # Diagnose the real DOM rather than assuming the first matching node is prose.
+    probe = BeautifulSoup(html, "html.parser")
+    candidates = []
+    for sel in selectors:
+        node = probe.select_one(sel)
+        if node is not None:
+            candidates.append({"selector": sel, "han": len(re.findall(r"[\u3400-\u9fff]", node.get_text(" ", strip=True)))})
+    print("INTERNAL_DOM_CANDIDATES", json.dumps(candidates, ensure_ascii=False), flush=True)
+    # Restrict extraction to named reader containers or article/main; no generic body fallback.
+    soup, body, han, selector = extract_body(html, selectors)
     heading = soup.title.get_text(" ", strip=True) if soup.title else ""
     heads = " ".join(x.get_text(" ", strip=True) for x in soup.select("h1,h2")[:8])
     if not base.title_ok(heading + " " + heads):
@@ -83,7 +94,9 @@ def internal(html, row):
     if "魏半仙" not in heading + " " + heads or not PAIR.search(heading + " " + heads):
         raise ValueError("internal title or paired section number mismatch")
     if han < 1500:
-        raise ValueError("internal combined block suspiciously short")
+        raise ValueError(f"internal combined block suspiciously short ({han} Han, selector {selector})")
+    if han > 30000:
+        raise ValueError("internal reader candidate unexpectedly large")
     if any(base.norm(a.get_text(" ", strip=True)) in SPLIT for a in soup.select("a[href]")):
         raise ValueError("possible split internal page")
     return body, {"number": "611-612", "title": row["title"], "url": row["url"],
