@@ -71,37 +71,92 @@ def external(html, row):
                   "selector": selector, "quality": quality,
                   "explicit_end_markers": len(END.findall(body))}
 
-def internal(html, row):
+def internal_page_number(url):
+    u = base.urlsplit(url)
+    if (u.scheme, u.netloc) != ("https", "21ba.com") or u.username or u.password or u.fragment:
+        return None
+    m = re.fullmatch(r"/read/9135/4880024(?:_(\d+))?\.html", u.path)
+    if not m:
+        return None
+    q = base.parse_qsl(u.query, keep_blank_values=True)
+    if q:
+        if m.group(1) or len(q) != 1 or q[0][0] not in ("page", "p") or not q[0][1].isdigit():
+            return None
+        n = int(q[0][1])
+    else:
+        n = int(m.group(1) or 1)
+    return n if 1 <= n <= 16 else None
+
+def load_internal_page(session, rp, url):
+    if (internal_page_number(url) or 0) <= 1 or not rp.can_fetch(base.UA, url):
+        raise ValueError("unapproved internal continuation URL")
+    base.time.sleep(2)
+    r = session.get(url, timeout=(8, 35), allow_redirects=False)
+    if r.status_code != 200:
+        raise ValueError(f"internal continuation HTTP {r.status_code}")
+    if r.url != url or "html" not in r.headers.get("Content-Type", "").lower() or len(r.content) > 5_000_000:
+        raise ValueError("unexpected internal continuation response")
+    r.encoding = r.apparent_encoding or "utf-8"
+    return r.text
+
+def internal(html, row, fetch_next=None):
     selectors = ("#chaptercontent", "#chapterContent", ".chapter-content",
                  ".read-content", "#content", ".article-content", ".txt-content",
                  "#readcontent", "#readContent", "#read-content", ".readcontent",
                  ".readContent", "#txt", ".txt", "#chapter_content", ".chapter_content",
                  ".content", "article", "main")
-    # Diagnose the real DOM rather than assuming the first matching node is prose.
-    probe = BeautifulSoup(html, "html.parser")
-    candidates = []
-    for sel in selectors:
-        node = probe.select_one(sel)
-        if node is not None:
-            candidates.append({"selector": sel, "han": len(re.findall(r"[\u3400-\u9fff]", node.get_text(" ", strip=True)))})
-    print("INTERNAL_DOM_CANDIDATES", json.dumps(candidates, ensure_ascii=False), flush=True)
-    # Restrict extraction to named reader containers or article/main; no generic body fallback.
-    soup, body, han, selector = extract_body(html, selectors)
-    heading = soup.title.get_text(" ", strip=True) if soup.title else ""
-    heads = " ".join(x.get_text(" ", strip=True) for x in soup.select("h1,h2")[:8])
-    if not base.title_ok(heading + " " + heads):
-        raise ValueError("internal book identity not verified")
-    if "魏半仙" not in heading + " " + heads or not PAIR.search(heading + " " + heads):
-        raise ValueError("internal title or paired section number mismatch")
-    if han < 1500:
-        raise ValueError(f"internal combined block suspiciously short ({han} Han, selector {selector})")
-    if han > 30000:
-        raise ValueError("internal reader candidate unexpectedly large")
-    if any(base.norm(a.get_text(" ", strip=True)) in SPLIT for a in soup.select("a[href]")):
-        raise ValueError("possible split internal page")
+    url = row["url"]
+    bodies, pages, total = [], [], 0
+    for page in range(1, 17):
+        probe = BeautifulSoup(html, "html.parser")
+        heading = probe.title.get_text(" ", strip=True) if probe.title else ""
+        heads = " ".join(x.get_text(" ", strip=True) for x in probe.select("h1,h2")[:8])
+        identity = heading + " " + heads
+        if not base.title_ok(identity) or "魏半仙" not in identity or not PAIR.search(identity):
+            raise ValueError("internal title/book/section number mismatch")
+        if any(c in heading.lower() for c in base.CHALLENGES):
+            raise ValueError("access challenge")
+        candidates = []
+        for sel in selectors:
+            node = probe.select_one(sel)
+            if node is not None:
+                candidates.append({"selector": sel, "han": len(re.findall(r"[\u3400-\u9fff]", node.get_text(" ", strip=True)))})
+        print("INTERNAL_DOM_CANDIDATES", page, json.dumps(candidates, ensure_ascii=False), flush=True)
+        _, body, han, selector = extract_body(html, selectors, prefer_specific=True)
+        sha = digest(body.encode("utf-8"))
+        if any(p["body_sha256"] == sha for p in pages):
+            raise ValueError("repeated page body")
+        bodies.append(body)
+        pages.append({"page": page, "url": url, "han_chars": han, "body_sha256": sha,
+                      "selector": selector})
+        total += han
+        if total > 30000:
+            raise ValueError("internal reader candidate unexpectedly large")
+        links = {}
+        next_labels = []
+        for a in probe.select("a[href]"):
+            label = base.norm(a.get_text(" ", strip=True))
+            target = base.urljoin(url, a["href"])
+            n = internal_page_number(target)
+            if n == page + 1:
+                links[target] = label[:80]
+            if label in SPLIT or label in ("下一页", "下一頁", "下页", "下頁"):
+                next_labels.append({"label": label, "same_chapter_page": n, "same_origin": base.urlsplit(target).netloc == "21ba.com"})
+        print("INTERNAL_PAGINATION", page, json.dumps({"next": links, "next_labels": next_labels}, ensure_ascii=False), flush=True)
+        if not links:
+            if next_labels:
+                raise ValueError("possible continuation outside verified same-chapter URL rules")
+            break
+        if len(links) != 1 or fetch_next is None or page == 16:
+            raise ValueError("ambiguous or unavailable internal continuation")
+        url = next(iter(links))
+        html = fetch_next(url)
+    if total < 1500:
+        raise ValueError(f"internal combined block suspiciously short ({total} Han)")
+    body = "\n\n".join(bodies)
     return body, {"number": "611-612", "title": row["title"], "url": row["url"],
-                  "sections": [611, 612], "han_chars": han,
-                  "body_sha256": digest(body.encode("utf-8")), "selector": selector,
+                  "sections": [611, 612], "han_chars": total,
+                  "body_sha256": digest(body.encode("utf-8")), "pages": pages,
                   "quality": "REVIEW_INTERNAL_BOUNDARIES",
                   "explicit_end_markers": len(END.findall(body))}
 
@@ -187,7 +242,8 @@ def collect(group, out):
                 if len(rows) != 1 or rows[0]["url"] != INTERNAL_URL:
                     raise ValueError("internal catalogue identity changed")
                 row = rows[0]
-                body, meta = internal(base.load(s, rp, source, row["url"]), row)
+                body, meta = internal(base.load(s, rp, source, row["url"]), row,
+                                      lambda u: load_internal_page(s, rp, u))
                 store(out, report, body, meta)
             else:
                 if c["missing"] or c["ambiguous"] or c["gap_title_mismatch"]:
@@ -228,6 +284,17 @@ def selftest():
     pair = {"title": "611、612节 魏半仙", "url": INTERNAL_URL}
     _, m = internal(f"<title>{base.TITLES[1]} 611、612节 魏半仙</title><article>{body}</article>", pair)
     assert m["sections"] == [611, 612] and m["quality"] == "REVIEW_INTERNAL_BOUNDARIES"
+    assert internal_page_number(INTERNAL_URL.replace(".html", "_2.html")) == 2
+    assert internal_page_number(INTERNAL_URL + "?page=2") == 2
+    assert internal_page_number(INTERNAL_URL.replace("9135", "9136") + "?page=2") is None
+    assert internal_page_number("https://example.com/read/9135/4880024_2.html") is None
+    page_title = f"<title>{base.TITLES[1]} 611、612节 魏半仙</title>"
+    next_url = INTERNAL_URL.replace(".html", "_2.html")
+    page1 = page_title + "<article>" + ("測試甲。" * 300) + "</article>" + f'<a href="{next_url}">下一页</a>'
+    page2 = page_title + "<article>" + ("測試乙。" * 300) + "（本章完）</article>"
+    joined, paired = internal(page1, pair, lambda u: page2 if u == next_url else "")
+    assert len(paired["pages"]) == 2 and "測試甲" in joined and "測試乙" in joined
+
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "internal"
         (out / "chapters").mkdir(parents=True)
