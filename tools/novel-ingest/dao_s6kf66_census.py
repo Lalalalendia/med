@@ -125,14 +125,21 @@ def policy(session, base):
         raise ValueError("robots disallows catalogue")
     return rp
 
-def load(session, rp, base, url):
+def load(session, rp, base, url, min_delay=2):
     if url != base and safe_link(base, url) != url:
         raise ValueError("unsafe or unexpected URL")
     if not rp.can_fetch(UA, url):
         raise ValueError("robots disallows URL")
-    time.sleep(2)
+    # Respect the greater of our own pacing and any published robot limits.
+    rate = rp.request_rate(UA)
+    delay = max(min_delay, rp.crawl_delay(UA) or 0,
+                rate.seconds / rate.requests if rate and rate.requests > 0 else 0)
+    time.sleep(delay)
     r = session.get(url, timeout=(8, 35), allow_redirects=False)
     if r.status_code != 200:
+        retry_after = r.headers.get("Retry-After", "")
+        if r.status_code in (429, 503) and retry_after:
+            raise ValueError(f"HTTP {r.status_code}; Retry-After={retry_after[:80]}")
         raise ValueError(f"HTTP {r.status_code}")
     if r.url != url or "html" not in r.headers.get("Content-Type", "").lower():
         raise ValueError("unexpected URL or content type")
