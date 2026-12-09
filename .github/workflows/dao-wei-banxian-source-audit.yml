@@ -1,0 +1,190 @@
+name: DAO missing Wei Banxian all-source audit
+on:
+  push:
+    branches:
+      - audit/dao-s6kf66-recovery-20261209
+    paths:
+      - '.github/workflows/dao-wei-banxian-source-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Check public catalogues and target chapter identity
+        shell: bash
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import hashlib, json, re, time
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urljoin, urlsplit
+          from urllib.robotparser import RobotFileParser
+          from pathlib import Path
+          import requests
+          from bs4 import BeautifulSoup
+          UA = "MedNovelAvailabilityAudit/1.0 (+https://github.com/Lalalalendia/med)"
+          SOURCES = [
+              ("21ba", "https://21ba.com/book/9135/"),
+              ("CZBooks", "https://czbooks.net/n/s6kf66"),
+              ("TTKS", "https://ttks.tw/novel/chapters/congyingerkaishiganchengdaojun/index.html"),
+              ("WTR-LAB", "https://wtr-lab.com/en/novel/25936/starts-from-a-baby-to-become-a-taoist"),
+              ("FanMTL", "https://www.fanmtl.com/novel/6988313.html"),
+              ("69shuba", "https://www.69shuba.com/book/88313/"),
+              ("Qidian", "https://book.qidian.com/info/1039053193/"),
+          ]
+          TARGET = re.compile(r"魏半仙|wei[\s-]*ban[\s-]*xian|(?:half[\s-]*immortal|demi[\s-]*immortal|semi[\s-]*immortal)\s+wei|wei\s+(?:the\s+)?(?:half[\s-]*immortal|demi[\s-]*immortal|semi[\s-]*immortal)", re.I)
+          CH = re.compile(r"(?:第\s*(\d{1,4})\s*[章節节]|(?:chapter|section)\s*#?\s*(\d{1,4})(?!\d))", re.I)
+          INTEREST = {586, 587, 588, 609, 610, 611, 612, 613, 614}
+          IDENTITY = ("从婴儿开始肝成道君", "從嬰兒開始肝成道君", "baby", "infant", "微风醒酒", "微風醒酒")
+          CHALLENGES = ("verify you are human", "access denied", "just a moment", "captcha", "請先登入", "登录后阅读", "付費閱讀", "付费阅读")
+          def clean(s):
+              return re.sub(r"\s+", " ", s).strip()
+          def origin(u):
+              p=urlsplit(u)
+              return (p.scheme,p.netloc)
+          def allowed_link(base, href):
+              u=urljoin(base,href)
+              p=urlsplit(u)
+              return u if origin(u)==origin(base) and p.scheme=="https" and not (p.username or p.password or p.fragment) else None
+          def inspect(name, base, direct=None):
+              result={"source":name,"catalogue":base,"requests":[],"target_links":[],"neighbor_links":[],"status":"UNVERIFIED"}
+              with requests.Session() as s:
+                  s.headers["User-Agent"]=UA
+                  s.headers["Accept"]="text/html,application/xhtml+xml,text/plain"
+                  try:
+                      robots=urljoin(base,"/robots.txt")
+                      r=s.get(robots,timeout=(8,18),allow_redirects=False)
+                      result["robots_http"]=r.status_code
+                      rp=RobotFileParser()
+                      if r.status_code==200 and "<html" not in r.text[:400].lower():
+                          rp.parse(r.text.splitlines())
+                      elif r.status_code in (404,410):
+                          rp.parse(["User-agent: *","Allow: /"])
+                      else:
+                          result["status"]="ROBOTS_UNAVAILABLE"
+                          return result
+                      rate=rp.request_rate(UA)
+                      delay=max(2,rp.crawl_delay(UA) or 0,rate.seconds/rate.requests if rate and rate.requests else 0)
+                      if delay>15:
+                          result["status"]="PUBLISHED_DELAY_TOO_LONG_FOR_AUDIT"
+                          return result
+                      def get(url):
+                          if origin(url)!=origin(base) or not rp.can_fetch(UA,url):
+                              result["requests"].append({"url":url,"status":"POLICY_STOP"})
+                              return None
+                          time.sleep(delay)
+                          try:
+                              resp=s.get(url,timeout=(8,22),allow_redirects=False)
+                              entry={"url":url,"http":resp.status_code,"bytes":len(resp.content)}
+                              result["requests"].append(entry)
+                              if resp.status_code!=200:
+                                  return None
+                              if len(resp.content)>5_000_000 or "html" not in resp.headers.get("Content-Type","").lower():
+                                  entry["status"]="UNEXPECTED_RESPONSE"
+                                  return None
+                              resp.encoding=resp.apparent_encoding or "utf-8"
+                              soup=BeautifulSoup(resp.text,"html.parser")
+                              title=clean(soup.title.get_text(" ",strip=True)) if soup.title else ""
+                              entry["title"]=title[:220]
+                              if any(x in title.lower() for x in CHALLENGES):
+                                  entry["status"]="ACCESS_CHALLENGE"
+                                  return None
+                              return soup
+                          except requests.RequestException as exc:
+                              result["requests"].append({"url":url,"error":str(exc)[:220]})
+                              return None
+                      soup=get(base)
+                      if soup is None:
+                          result["status"]="CATALOGUE_UNREADABLE"
+                          return result
+                      title=clean(soup.title.get_text(" ",strip=True)) if soup.title else ""
+                      page_text=clean(soup.get_text(" ",strip=True))
+                      result["book_identity_candidate"]=any(x.lower() in (title+" "+page_text[:3000]).lower() for x in IDENTITY)
+                      if not result["book_identity_candidate"]:
+                          result["status"]="BOOK_IDENTITY_UNCONFIRMED"
+                          return result
+                      numbers=set()
+                      for a in soup.select("a[href]"):
+                          label=clean(a.get_text(" ",strip=True))
+                          if not label or len(label)>180:
+                              continue
+                          u=allowed_link(base,a["href"])
+                          if not u:
+                              continue
+                          nums={int(m.group(1) or m.group(2)) for m in CH.finditer(label)}
+                          numbers.update(nums)
+                          if TARGET.search(label):
+                              item={"title":label,"url":u}
+                              if item not in result["target_links"]:
+                                  result["target_links"].append(item)
+                          if nums & INTEREST or re.search(r"輪迴不止|轮回不止|封神台|reincarnation.*(?:never|not).*stop|(?:altar|platform).*deif",label,re.I):
+                              item={"title":label,"url":u}
+                              if item not in result["neighbor_links"]:
+                                  result["neighbor_links"].append(item)
+                      result["numbered_links_distinct"]=len(numbers)
+                      result["max_number_seen"]=max(numbers,default=None)
+                      result["target_mentioned"]=bool(TARGET.search(page_text))
+                      result["status"]="CATALOGUE_READ_TARGET_NOT_CONFIRMED"
+                      candidates=[x["url"] for x in result["target_links"]]
+                      if direct and direct not in candidates:
+                          candidates.append(direct)
+                      candidates=list(dict.fromkeys(candidates))
+                      if not candidates:
+                          return result
+                      result["status"]="TARGET_LINK_FOUND"
+                      if len(candidates)>3:
+                          result["status"]="AMBIGUOUS_TARGET_LINKS"
+                          return result
+                      for u in candidates:
+                          chapter=get(u)
+                          if chapter is None:
+                              result["status"]="TARGET_PAGE_UNREADABLE"
+                              break
+                          headings=clean(" ".join(x.get_text(" ",strip=True) for x in chapter.select("title,h1,h2")))
+                          roots=[x for sel in ("#content","#chaptercontent","#chapter-content","#chapterContent",".chapter-content",".read-content",".readcontent",".read-content-text",".chapter-body","article") if (x:=chapter.select_one(sel))]
+                          if not roots:
+                              result["status"]="BODY_CONTAINER_UNCONFIRMED"
+                              break
+                          root=max(roots,key=lambda x:len(x.get_text(" ",strip=True)))
+                          for x in root.select("script,style,noscript,iframe,form,nav,footer,header,aside,button,.ad,.ads,.pagination,.chapter-nav"):
+                              x.decompose()
+                          body=clean(root.get_text(" ",strip=True))
+                          han=len(re.findall(r"[\u3400-\u9fff]",body))
+                          words=len(re.findall(r"[A-Za-z]+",body))
+                          identity=bool(TARGET.search(headings))
+                          continuation=[{"title":clean(a.get_text(" ",strip=True)),"url":allowed_link(u,a["href"])} for a in chapter.select("a[href]") if clean(a.get_text(" ",strip=True)) in ("下一頁","下一页","下頁","下页","Next page")]
+                          result["chapter"]={"url":u,"heading":headings[:200],"target_identity":identity,"han":han,"latin_words":words,"body_sha256":hashlib.sha256(body.encode()).hexdigest(),"continuation":continuation[:10],"explicit_end":bool(re.search(r"[（(]本章完[）)]",body))}
+                          result["status"]="READABLE_CANDIDATE_NOT_COMPLETENESS_PROOF" if identity and (han>=250 or words>=250) and not any(x in body[:800].lower() for x in CHALLENGES) else "TARGET_BODY_UNCONFIRMED"
+                          break
+                  except (ValueError,requests.RequestException) as exc:
+                      result["error"]=str(exc)[:220]
+                  return result
+          def probe(item):
+              name,base=item
+              return inspect(name,base,"https://21ba.com/read/9135/4880024.html" if name=="21ba" else None)
+          with ThreadPoolExecutor(max_workers=7) as pool:
+              rows=list(pool.map(probe,SOURCES))
+          # Mobile is a separate published catalogue, not a way to evade denial.
+          desktop=rows[0]
+          blocked=desktop.get("robots_http") in (401,403,429) or any(x.get("http") in (401,403,429) or x.get("status") in ("POLICY_STOP","ACCESS_CHALLENGE") for x in desktop["requests"])
+          if not blocked:
+              rows.append(inspect("21ba mobile","https://m.21ba.com/book/9135/"))
+          else:
+              rows.append({"source":"21ba mobile","status":"SKIPPED_AFTER_ACCESS_RESTRICTION"})
+          report={"target":"611–612 魏半仙","mode":"metadata only; no access restriction bypass; no prose saved","sources":rows}
+          Path("out/manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+          for row in rows:
+              print("SOURCE_RESULT",json.dumps(row,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-wei-banxian-source-audit
+          path: out/manifest.json
+          retention-days: 7
