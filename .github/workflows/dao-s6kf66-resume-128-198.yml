@@ -1,0 +1,53 @@
+name: DAO authorized recovery 128-198
+# The previous capture stopped on HTTP 429 at 2026-12-09 12:13:09 UTC.
+# One sequential resume; no proxies, parallel shards, or automatic retries.
+on:
+  push:
+    branches:
+      - audit/dao-s6kf66-recovery-20261209
+    paths:
+      - '.github/workflows/dao-s6kf66-resume-128-198.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dao-s6kf66-authorized-recovery
+  cancel-in-progress: false
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python tools/novel-ingest/dao_s6kf66_census.py --selftest
+      - run: python tools/novel-ingest/dao_s6kf66_export.py --selftest
+      - name: Observe minimum source cooldown
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import time
+          deadline = datetime(2026, 12, 9, 12, 23, 10, tzinfo=timezone.utc)
+          seconds = max(0, (deadline - datetime.now(timezone.utc)).total_seconds())
+          print("Cooldown seconds remaining:", round(seconds), flush=True)
+          time.sleep(seconds)
+          PY
+      - name: Resume only chapters 128-198 and verify boundary 199
+        run: python tools/novel-ingest/dao_s6kf66_export.py --rights-confirmed --group initial-resume --out out/initial-resume
+      - name: Record summary
+        if: always()
+        run: |
+          if [ -f out/initial-resume/summary.md ]; then
+            cat out/initial-resume/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-s6kf66-initial-128-198-cn
+          path: out/dao-s6kf66-initial-resume-cn.zip
+          if-no-files-found: warn
+          retention-days: 1
