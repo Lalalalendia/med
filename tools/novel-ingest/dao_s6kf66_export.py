@@ -23,7 +23,7 @@ PILOT_SHA = {
 }
 INTERNAL_URL = "https://21ba.com/read/9135/4880024.html"
 GROUPS = {"gaps": sorted(base.GAPS), "initial": list(range(1, 199)),
-          "internal": ["611-612"]}
+          "initial-resume": list(range(128, 199)), "internal": ["611-612"]}
 READERS = ("#content", "#chaptercontent", ".chapter-content", ".read-content",
            ".content", "article", "main")
 TRASH = ("script,style,noscript,iframe,form,nav,footer,header,aside,button,"
@@ -256,7 +256,7 @@ def collect(group, out):
                     row = rows[n]
                     body, meta = external(base.load(s, rp, source, row["url"]), row)
                     store(out, report, body, meta)
-                if group == "initial":
+                if group in ("initial", "initial-resume"):
                     row = rows[199]
                     _, meta = external(base.load(s, rp, source, row["url"]), row)
                     report["boundary_199"] = meta
@@ -267,6 +267,7 @@ def collect(group, out):
     return write_receipt(out, report)
 
 def selftest():
+    assert GROUPS["initial-resume"] == list(range(128, 199))
     import tempfile
     from unittest.mock import patch
     body = "這是測試資料。" * 400 + "（本章完）"
