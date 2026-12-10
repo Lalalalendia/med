@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-09T15:27:24+00:00
+Run: 2026-12-10T17:15:14+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-09T15:27:24+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `123071` [With a Net Worth of $30 Billion, He Returned to 1988](https://wtr-lab.com/en/novel/123071/with-a-net-worth-of-30-billion-he-returned-to-1988) — catalog
-- **wtr-lab** `121992` [Immortality Begins with Corrupt Official](https://wtr-lab.com/en/novel/121992/immortality-begins-with-corrupt-official) — catalog
-- **wtr-lab** `123105` [Crossover: My Alias ​​comes from Element World](https://wtr-lab.com/en/novel/123105/crossover-my-alias-comes-from-element-world) — catalog
-- **wtr-lab** `123210` [Soul Land Continent: I Sacrifice My Lifespan to Level Up, Even Tang San and Yu Xiaogang Tremble Before Me](https://wtr-lab.com/en/novel/123210/soul-land-continent-i-sacrifice-my-lifespan-to-level-up-even-tang-san-and-yu-xiaogang-tremble-before-me) — catalog
-- **wtr-lab** `123070` [Under One Person Trading King](https://wtr-lab.com/en/novel/123070/under-one-person-trading-king) — catalog
-- **wtr-lab** `123203` [Soul Land: Reborn As Wangquan Wumu, My Golden Sword Descends and Ends the Divinities' War](https://wtr-lab.com/en/novel/123203/soul-land-reborn-as-wangquan-wumu-my-golden-sword-descends-and-ends-the-divinities-war) — catalog
-- **wtr-lab** `123110` [More Women Than Men: The Life of a National Treasure Prince](https://wtr-lab.com/en/novel/123110/more-women-than-men-the-life-of-a-national-treasure-prince) — catalog
-- **wtr-lab** `123150` [Battle Through the Heavens Simulation, Starting with Xiao Mei As Support](https://wtr-lab.com/en/novel/123150/battle-through-the-heavens-simulation-starting-with-xiao-mei-as-support) — catalog
-- **wtr-lab** `123060` [Gao Wu: I, the Immortal Lord, Unleash My Full Power Across the Heavens!](https://wtr-lab.com/en/novel/123060/gao-wu-i-the-immortal-lord-unleash-my-full-power-across-the-heavens) — catalog
-- **wtr-lab** `123159` [High Martial Arts: I Became a Saint by Defeating Monsters in My Dreams](https://wtr-lab.com/en/novel/123159/high-martial-arts-i-became-a-saint-by-defeating-monsters-in-my-dreams) — catalog
-- **mtl-novel** `highway-survival-rebirth-and-awakening-space-sequence` [Highway Survival: Rebirth and Awakening Space Sequence](https://mtl-novel.com/novel/highway-survival-rebirth-and-awakening-space-sequence/) — catalog
-- **mtl-novel** `peninsula-entertainment-started-from-reply-1988` [Peninsula Entertainment started from Reply 1988](https://mtl-novel.com/novel/peninsula-entertainment-started-from-reply-1988/) — catalog
-- **mtl-novel** `reborn-to-open-a-supermarket-in-the-apocalypse` [Reborn to Open a Supermarket in the Apocalypse](https://mtl-novel.com/novel/reborn-to-open-a-supermarket-in-the-apocalypse/) — catalog
-- **mtl-novel** `a-pot-of-wine-in-dongguan-jimei-come-with-me` [A Pot of Wine in Dongguan, Jimei, Come with Me!](https://mtl-novel.com/novel/a-pot-of-wine-in-dongguan-jimei-come-with-me/) — catalog
-- **mtl-novel** `auntie-ill-collect-some-interest-on-your-daughters-debt-first` [Auntie, I’ll Collect Some Interest on Your Daughter’s Debt First](https://mtl-novel.com/novel/auntie-ill-collect-some-interest-on-your-daughters-debt-first/) — catalog
-- **mtl-novel** `strength-is-the-reason-why-i-am-king` [Strength is the Reason Why I am King!](https://mtl-novel.com/novel/strength-is-the-reason-why-i-am-king/) — catalog
-- **mtl-novel** `reborn-as-a-little-stray-cat-you-can-be-invincible-when-hunting` [Reborn As a Little Stray Cat, You Can Be Invincible When Hunting!](https://mtl-novel.com/novel/reborn-as-a-little-stray-cat-you-can-be-invincible-when-hunting/) — catalog
-- **mtl-novel** `crossover-anime-from-problem-child-to-root-magician` [Crossover Anime: From Problem Child to Root Magician](https://mtl-novel.com/novel/crossover-anime-from-problem-child-to-root-magician/) — catalog
-- **mtl-novel** `i-raised-millions-of-generals-with-the-immortal-coffin` [I Raised Millions of Generals with the Immortal Coffin](https://mtl-novel.com/novel/i-raised-millions-of-generals-with-the-immortal-coffin/) — catalog
-- **mtl-novel** `one-piece-i-became-doflamingo-and-ill-kill-nika` [One Piece : I Became Doflamingo and I’ll Kill Nika](https://mtl-novel.com/novel/one-piece-i-became-doflamingo-and-ill-kill-nika/) — catalog
+- **wtr-lab** `123497` [We Let You Go to School, Not Let You Blow Up the School with a Nuclear Bomb!](https://wtr-lab.com/en/novel/123497/we-let-you-go-to-school-not-let-you-blow-up-the-school-with-a-nuclear-bomb) — catalog
+- **wtr-lab** `123476` [The Unhinged Prince's Obsession: Provoke Me and You'll Never Escape](https://wtr-lab.com/en/novel/123476/the-unhinged-princes-obsession-provoke-me-and-youll-never-escape) — catalog
+- **wtr-lab** `123416` [My Yandere Female Teacher is Living in My House, and I Really Can't Stand It Anymore](https://wtr-lab.com/en/novel/123416/my-yandere-female-teacher-is-living-in-my-house-and-i-really-cant-stand-it-anymore) — catalog
+- **wtr-lab** `122997` [Era: Before Returning to the City, I Quietly Made My Fortune in the Countryside](https://wtr-lab.com/en/novel/122997/era-before-returning-to-the-city-i-quietly-made-my-fortune-in-the-countryside) — catalog
+- **wtr-lab** `122724` [The Max-level Expert Doesn't Want to Be the Group's Pet](https://wtr-lab.com/en/novel/122724/the-max-level-expert-doesnt-want-to-be-the-groups-pet) — catalog
+- **wtr-lab** `123533` [The Apocalypse is Here, What's Wrong with Me Opening a Resort?](https://wtr-lab.com/en/novel/123533/the-apocalypse-is-here-whats-wrong-with-me-opening-a-resort) — catalog
+- **wtr-lab** `123532` [A Fifty-year-old Female Doctor, Knowledgeable in Both Ancient and Modern Times, Saved a Border City](https://wtr-lab.com/en/novel/123532/a-fifty-year-old-female-doctor-knowledgeable-in-both-ancient-and-modern-times-saved-a-border-city) — catalog
+- **wtr-lab** `123531` [Highway Survival: After Rebirth, I Became a God with a Broken Horse-drawn Cart](https://wtr-lab.com/en/novel/123531/highway-survival-after-rebirth-i-became-a-god-with-a-broken-horse-drawn-cart) — catalog
+- **wtr-lab** `123527` [Survival at Sea: I Won by Cutting Out the Villain's Lines](https://wtr-lab.com/en/novel/123527/survival-at-sea-i-won-by-cutting-out-the-villains-lines) — catalog
+- **wtr-lab** `123526` [Farming in Extreme Cold, I Build a Greenhouse and Eat Hot Pot](https://wtr-lab.com/en/novel/123526/farming-in-extreme-cold-i-build-a-greenhouse-and-eat-hot-pot) — catalog
+- **mtl-novel** `the-wei-familys-bastard-becomes-the-prime-minister-the-entire-clan-kneels-and-begs-me-to-recognize-their-ancestors` [The Wei Family’s Bastard Becomes the Prime Minister, the Entire Clan Kneels and Begs Me to Recognize Their Ancestors](https://mtl-novel.com/novel/the-wei-familys-bastard-becomes-the-prime-minister-the-entire-clan-kneels-and-begs-me-to-recognize-their-ancestors/) — catalog
+- **mtl-novel** `building-an-immortal-clan-from-humble-family-genealogy` [Building an Immortal Clan from Humble Family Genealogy](https://mtl-novel.com/novel/building-an-immortal-clan-from-humble-family-genealogy/) — catalog
+- **mtl-novel** `transcendence-for-all-my-talent-automatically-upgrades-daily` [Transcendence for All: My Talent Automatically Upgrades Daily](https://mtl-novel.com/novel/transcendence-for-all-my-talent-automatically-upgrades-daily/) — catalog
+- **mtl-novel** `all-star-card-master-my-useless-cards-can-be-evolved-into-legendary-cards` [All-star Card Master: My Useless Cards Can Be Evolved Into Legendary Cards](https://mtl-novel.com/novel/all-star-card-master-my-useless-cards-can-be-evolved-into-legendary-cards/) — catalog
+- **mtl-novel** `high-martial-arts-a-goblin-themed-starting-strategy` [High Martial Arts: A Goblin-themed Starting Strategy?!](https://mtl-novel.com/novel/high-martial-arts-a-goblin-themed-starting-strategy/) — catalog
+- **mtl-novel** `fantasy-sign-in-to-become-a-god-settle-scores-with-the-god-emperors` [Fantasy: Sign in to Become a God, Settle Scores with the God-emperors](https://mtl-novel.com/novel/fantasy-sign-in-to-become-a-god-settle-scores-with-the-god-emperors/) — catalog
+- **mtl-novel** `grind-proficiency-starting-with-basic-blade-techniques` [Grind Proficiency Starting with Basic Blade Techniques](https://mtl-novel.com/novel/grind-proficiency-starting-with-basic-blade-techniques/) — catalog
+- **mtl-novel** `bleach-aizens-kido-sensei` [Bleach: Aizen’s Kido Sensei](https://mtl-novel.com/novel/bleach-aizens-kido-sensei/) — catalog
+- **mtl-novel** `naruto-we-team-10-only-play-the-real-naruto-game` [Naruto: We, Team 10, Only Play the Real Naruto Game](https://mtl-novel.com/novel/naruto-we-team-10-only-play-the-real-naruto-game/) — catalog
+- **mtl-novel** `starry-sky-synthesis-manual` [Starry Sky Synthesis Manual](https://mtl-novel.com/novel/starry-sky-synthesis-manual/) — catalog
