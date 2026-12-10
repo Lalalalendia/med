@@ -1,4 +1,4 @@
-name: Marvel Wuxia one-pass authorized snapshot
+name: Marvel Wuxia resume source snapshot 770-1582
 on:
   push:
     branches: [probe/marvel-wuxia-131016]
@@ -20,11 +20,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 cryptography
-      - run: python tools/novel-ingest/marvel_wuxia_snapshot.py --rights-confirmed --key novels/ixdzs/131016/snapshot-public.pem --out out/marvel-snapshot
+      - run: python tools/novel-ingest/marvel_wuxia_snapshot.py --rights-confirmed --start 770 --end 1582 --key novels/ixdzs/131016/snapshot-public.pem --out out/marvel-snapshot
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: marvel-wuxia-encrypted-snapshot
+          name: marvel-wuxia-encrypted-snapshot-0770-1582
           path: out/marvel-snapshot/
           if-no-files-found: warn
           retention-days: 7

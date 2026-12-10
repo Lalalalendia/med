@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from bs4 import BeautifulSoup
@@ -38,6 +39,23 @@ def extract(html):
         if body.strip():
             return title, body, selector
     return title, "", None
+
+
+def retry_transient(fetch, url):
+    """Retry only temporary network failures; never retry access denials."""
+    for attempt in range(3):
+        try:
+            return fetch(url)
+        except RuntimeError as error:
+            if str(error) not in (
+                "Request failed: ConnectionError",
+                "Request failed: ConnectTimeout",
+                "Request failed: ReadTimeout",
+                "Request failed: Timeout",
+            ) or attempt == 2:
+                raise
+            print("RETRY_NETWORK", attempt + 1, url, flush=True)
+            time.sleep(15 * (attempt + 1))
 
 
 def collect(fetch, out, start=FIRST, end=LAST):
@@ -111,16 +129,22 @@ if __name__ == "__main__":
     p.add_argument("--rights-confirmed", action="store_true")
     p.add_argument("--key", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--start", type=int, default=FIRST)
+    p.add_argument("--end", type=int, default=LAST)
     a = p.parse_args()
     if not a.rights_confirmed:
         p.error("permission required")
+    if not FIRST <= a.start <= a.end <= LAST:
+        p.error("invalid physical page range")
     a.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         raw = Path(folder) / "snapshot.zip"
-        report = collect(PoliteClient(2).get, raw)
+        client = PoliteClient(2)
+        report = collect(lambda url: retry_transient(client.get, url), raw, a.start, a.end)
         dest = a.out / "ixdzs-131016-encrypted.zip"
         encrypt(raw, dest, a.key)
     summary = {k: v for k, v in report.items() if k != "pages"}
     summary.update(encrypted_sha256=sha(dest.read_bytes()), bytes=dest.stat().st_size)
     (a.out / "status.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("SNAPSHOT", json.dumps(summary), flush=True)
+    raise SystemExit(0 if report["status"] == "complete_snapshot" else 2)
