@@ -9,12 +9,25 @@ links are p2.html and p1582.html. Physical pages must not be equated to printed
 chapter numbers. The audit records catalog gaps, repeated ordinals, unclassified
 pages, body fingerprints and possible pagination without persisting prose.
 
-The operator confirmed permission to collect this title on 2026-12-10.
-This PR runs a metadata-only pilot and, if the IXDZS pilot succeeds, a full
-physical-page census. The source must allow robots access and the client stops
-on access challenges. Any gaps, duplicate ordinals or unclassified pages
-require review before a full-text export. No book text is committed or
-uploaded in this public-repository workflow. A later export should use a
-rights-gated private destination with confirmed artifact-sharing rights.
+## Verified pilot and reserve diagnostic
 
-Status: audit implementation, not a verified corpus.
+- Primary pilot: run 48558463644, 13 readable samples, first and last story
+  headings confirmed, full physical-page census still pending at this update.
+- Reserve diagnostic: run 48561461748, 15 readable samples, no extraction
+  errors. Catalog 1578 entries: 1551 numbered records, 27 author notices,
+  4 missing printed ordinals (138, 693, 730, 1384), and two distinct entries
+  numbered 256. Do not equate this with a verified missing story chapter.
+
+## Export
+
+The operator confirmed permission to collect this title on 2026-12-10.
+The local exporter requires the completed source census, a hash-bound review
+of missing/repeated printed numbers and explicitly identified author notices,
+and a separate rights-confirmed CLI flag. Every story page must match its
+census fingerprint. Distinct physical pages with identical printed numbers
+are retained separately; source notices are represented by metadata only.
+No chapter text is committed or uploaded by the public-repository workflows.
+The export workflow exercises synthetic fixtures only. A real collection
+should run with an authorized private destination.
+
+Status: source pilot verified; full census and source reconciliation pending.
