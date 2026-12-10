@@ -1,0 +1,74 @@
+name: Marvel Wuxia IXDZS 131016 source audit
+on:
+  push:
+    branches: [probe/marvel-wuxia-131016]
+    paths:
+      - 'tools/novel-ingest/marvel_wuxia_probe.py'
+      - '.github/workflows/marvel-wuxia-131016.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marvel-wuxia-131016
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python tools/novel-ingest/marvel_wuxia_probe.py --selftest
+      - run: python tools/novel-ingest/marvel_wuxia_probe.py --source both --out out/marvel-wuxia-pilot
+      - if: always()
+        run: |
+          if [ -f out/marvel-wuxia-pilot/summary.md ]; then
+            cat out/marvel-wuxia-pilot/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marvel-wuxia-pilot-metadata
+          path: out/marvel-wuxia-pilot/
+          if-no-files-found: warn
+          retention-days: 14
+  full-ixdzs:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - uses: actions/download-artifact@v4
+        with:
+          name: marvel-wuxia-pilot-metadata
+          path: out/pilot
+      - name: Require successful primary-source pilot
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reports = json.loads(Path("out/pilot/manifest.json").read_text())
+          primary = next(r for r in reports if r["source"] == "ixdzs")
+          if primary["status"] != "pass":
+              raise SystemExit("Primary source not verified; full crawl stopped")
+          PY
+      - run: python tools/novel-ingest/marvel_wuxia_probe.py --source ixdzs --full --out out/marvel-wuxia-full
+      - if: always()
+        run: |
+          if [ -f out/marvel-wuxia-full/summary.md ]; then
+            cat out/marvel-wuxia-full/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marvel-wuxia-full-metadata
+          path: out/marvel-wuxia-full/
+          if-no-files-found: warn
+          retention-days: 14
