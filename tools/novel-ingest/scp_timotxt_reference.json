@@ -1,0 +1,1000 @@
+{
+  "source_docx_sha256": "b9971a83e24c971666f6dff24645ad69e4450d82e0080f3da0492a74fa993301",
+  "source": "user-provided TimoTXT DOCX",
+  "book_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/index.html",
+  "normalization": "NFKC; alphanumeric lowercase; remove leading repeated chapter title and standalone physical heading; known TimoTXT footer removed; known Hangul substitutions tentatively mapped for whole-text hash. Six anchors per chapter use original non-Hangul 16-character windows. Counts exclude punctuation and whitespace.",
+  "rows": [
+    {
+      "chapter": 19,
+      "length": 2229,
+      "sha256": "c6d51f6a7abd030dbd6e895ce4ab584c2e6612c8cfcb2cebef07d61e251b38f8",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "5a6b072ff1b2ee03"
+        },
+        {
+          "position": 482,
+          "hash64": "4e671e5e2b4763f9"
+        },
+        {
+          "position": 984,
+          "hash64": "adb289bac3e2a933"
+        },
+        {
+          "position": 1475,
+          "hash64": "7865a2e500b4853b"
+        },
+        {
+          "position": 1962,
+          "hash64": "b77c0d062bae5349"
+        },
+        {
+          "position": 2204,
+          "hash64": "4c85bd86a53b37db"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "length": 1868,
+      "sha256": "75ed3bf104cca28662046e163e709c85b909e2b5eee25753f414f936cb0ac910",
+      "anchors": [
+        {
+          "position": 12,
+          "hash64": "52a3ad819f316d20"
+        },
+        {
+          "position": 409,
+          "hash64": "aec7ef5f950aa624"
+        },
+        {
+          "position": 823,
+          "hash64": "6490a2808d0806d2"
+        },
+        {
+          "position": 1235,
+          "hash64": "30c387bb05ce9ea7"
+        },
+        {
+          "position": 1646,
+          "hash64": "a0375e499707a100"
+        },
+        {
+          "position": 1836,
+          "hash64": "31a10d509d074bb6"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "length": 2551,
+      "sha256": "11bba51c1fb2373bf6e942361bc1c2bee6f748b290ce3288f9a46820810205ab",
+      "anchors": [
+        {
+          "position": 10,
+          "hash64": "020178ca11957263"
+        },
+        {
+          "position": 543,
+          "hash64": "e6623725e04f206b"
+        },
+        {
+          "position": 1127,
+          "hash64": "8e6306a888f697ef"
+        },
+        {
+          "position": 1711,
+          "hash64": "dfa8790491c7072a"
+        },
+        {
+          "position": 2253,
+          "hash64": "0817b3af3e44ec73"
+        },
+        {
+          "position": 2532,
+          "hash64": "be13ea8fa25ec37a"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "length": 1645,
+      "sha256": "03038c7985099c4e855dd9e28285378892304084c76c2a7b14b7fb54b7f92c37",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "3f471263a2b0685e"
+        },
+        {
+          "position": 360,
+          "hash64": "aba4f17b3cc53a8f"
+        },
+        {
+          "position": 724,
+          "hash64": "037853620e2bf1d5"
+        },
+        {
+          "position": 1086,
+          "hash64": "928bc094f5b49688"
+        },
+        {
+          "position": 1448,
+          "hash64": "531174ad92de1871"
+        },
+        {
+          "position": 1629,
+          "hash64": "a18c4e6f8fb20341"
+        }
+      ]
+    },
+    {
+      "chapter": 191,
+      "length": 1966,
+      "sha256": "5c5f746a4cca2cae9656acd7dd90c48fdb3662bd69bc65aaf745fe19c8fcf5f8",
+      "anchors": [
+        {
+          "position": 15,
+          "hash64": "88f20a99c0a2e115"
+        },
+        {
+          "position": 433,
+          "hash64": "100fbb3444b71bdc"
+        },
+        {
+          "position": 862,
+          "hash64": "8adea82d2056dbe4"
+        },
+        {
+          "position": 1305,
+          "hash64": "6271c38401dbb91e"
+        },
+        {
+          "position": 1733,
+          "hash64": "f6dfd66ebdf77d19"
+        },
+        {
+          "position": 1950,
+          "hash64": "f06306c831ab3543"
+        }
+      ]
+    },
+    {
+      "chapter": 192,
+      "length": 1295,
+      "sha256": "f0e53d17599c3fb2dcacd2705b93dbb046f5022996a6f5f49c954323e96d3529",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "ecfd6f22aa26c012"
+        },
+        {
+          "position": 279,
+          "hash64": "932fd67d29d5e348"
+        },
+        {
+          "position": 568,
+          "hash64": "5d376e21fcc6d3d8"
+        },
+        {
+          "position": 853,
+          "hash64": "0dbb1f49db6641dc"
+        },
+        {
+          "position": 1137,
+          "hash64": "614b3ad8778fc66a"
+        },
+        {
+          "position": 1279,
+          "hash64": "cb7135bd479e9267"
+        }
+      ]
+    },
+    {
+      "chapter": 193,
+      "length": 1887,
+      "sha256": "081eccf9cd5d679549e991e25d22577d352ed86bbacbbb621ef1e8a6abd5df5e",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "c36b702e07961bca"
+        },
+        {
+          "position": 419,
+          "hash64": "c8894b6cc0895990"
+        },
+        {
+          "position": 832,
+          "hash64": "916077c0e7370958"
+        },
+        {
+          "position": 1247,
+          "hash64": "b2f702e2aea00fff"
+        },
+        {
+          "position": 1667,
+          "hash64": "f3e79ceae9f56a37"
+        },
+        {
+          "position": 1871,
+          "hash64": "1cc7258fd3a42d5c"
+        }
+      ]
+    },
+    {
+      "chapter": 194,
+      "length": 2819,
+      "sha256": "0123ed7ee6ad638bbd4eaef390a66c0fdcc49d046f99a5bd6c8a0995713e62b8",
+      "anchors": [
+        {
+          "position": 11,
+          "hash64": "a085d0af326c0eb2"
+        },
+        {
+          "position": 623,
+          "hash64": "43207f0bbb12ba37"
+        },
+        {
+          "position": 1244,
+          "hash64": "cb804b915e64bc77"
+        },
+        {
+          "position": 1879,
+          "hash64": "8ec41bceed2f822d"
+        },
+        {
+          "position": 2491,
+          "hash64": "dd5d68b9d74fe4d0"
+        },
+        {
+          "position": 2803,
+          "hash64": "62966e45767a2ef5"
+        }
+      ]
+    },
+    {
+      "chapter": 195,
+      "length": 2885,
+      "sha256": "d45e83a5eabf0f1b30c7b991f65c1379bfa4ee929b2446c7d7e0ddce7089faf2",
+      "anchors": [
+        {
+          "position": 20,
+          "hash64": "6f74b39df72c5b05"
+        },
+        {
+          "position": 638,
+          "hash64": "122284e73ff30c34"
+        },
+        {
+          "position": 1271,
+          "hash64": "469bb22d9be48519"
+        },
+        {
+          "position": 1913,
+          "hash64": "a3283033ce879b17"
+        },
+        {
+          "position": 2550,
+          "hash64": "abc69abdff13ebfc"
+        },
+        {
+          "position": 2827,
+          "hash64": "c2d8ec2995e8bae5"
+        }
+      ]
+    },
+    {
+      "chapter": 196,
+      "length": 2669,
+      "sha256": "c421f73d065f7eb2f26ad1124cc332cdccf1c147465a694e572c025d8b409314",
+      "anchors": [
+        {
+          "position": 31,
+          "hash64": "1ba32993854e7417"
+        },
+        {
+          "position": 597,
+          "hash64": "64681c0496a0cc22"
+        },
+        {
+          "position": 1179,
+          "hash64": "a5bbbde6a21caaf3"
+        },
+        {
+          "position": 1859,
+          "hash64": "a4817475b4b6d57f"
+        },
+        {
+          "position": 2374,
+          "hash64": "2657ef7b70adab5f"
+        },
+        {
+          "position": 2630,
+          "hash64": "213904cd4a0cba71"
+        }
+      ]
+    },
+    {
+      "chapter": 197,
+      "length": 2709,
+      "sha256": "c0690aa6a82304e731a1a19165c018bc43b46efbf7212d6f6d9b57db213a7ef7",
+      "anchors": [
+        {
+          "position": 43,
+          "hash64": "0fb216a30beb2002"
+        },
+        {
+          "position": 610,
+          "hash64": "20065f435ec920d0"
+        },
+        {
+          "position": 1203,
+          "hash64": "bb983737773e06b2"
+        },
+        {
+          "position": 1736,
+          "hash64": "d529879d17e26e94"
+        },
+        {
+          "position": 2438,
+          "hash64": "8f56d259ee52e175"
+        },
+        {
+          "position": 2662,
+          "hash64": "d40d6a5bf0044dac"
+        }
+      ]
+    },
+    {
+      "chapter": 198,
+      "length": 2584,
+      "sha256": "2d0655a0db8fd7e7617bea30f582425e7e2b0e7db27a3d85ec991dbd3241903a",
+      "anchors": [
+        {
+          "position": 11,
+          "hash64": "9422ec61d5e7e2c1"
+        },
+        {
+          "position": 571,
+          "hash64": "0e4334a58a88b902"
+        },
+        {
+          "position": 1144,
+          "hash64": "021fc31bd6761418"
+        },
+        {
+          "position": 1712,
+          "hash64": "a907b5bc081139ad"
+        },
+        {
+          "position": 2278,
+          "hash64": "0c64c914f359e946"
+        },
+        {
+          "position": 2565,
+          "hash64": "f3da61aaa37fc2f0"
+        }
+      ]
+    },
+    {
+      "chapter": 199,
+      "length": 3098,
+      "sha256": "898ffcfc9ce887aa9bf011ae8362f0ca789b3934127aa2020fdfe8314679f7d3",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "e71b82001195e998"
+        },
+        {
+          "position": 662,
+          "hash64": "46b1109d21a726b7"
+        },
+        {
+          "position": 1356,
+          "hash64": "73e23a64219c3fba"
+        },
+        {
+          "position": 2054,
+          "hash64": "d25e90e04bf3cb9e"
+        },
+        {
+          "position": 2740,
+          "hash64": "5dbdda36386dbe0a"
+        },
+        {
+          "position": 3056,
+          "hash64": "6160e489b259c7d3"
+        }
+      ]
+    },
+    {
+      "chapter": 200,
+      "length": 2534,
+      "sha256": "f00b5f76725cc655a756b53e3036c141855d43342689a5c7a286eb41361b340c",
+      "anchors": [
+        {
+          "position": 23,
+          "hash64": "9050384b15260936"
+        },
+        {
+          "position": 560,
+          "hash64": "d77e044775e2624f"
+        },
+        {
+          "position": 1119,
+          "hash64": "be2ed455f375548a"
+        },
+        {
+          "position": 1679,
+          "hash64": "0c15b3653d342003"
+        },
+        {
+          "position": 2238,
+          "hash64": "2c14d069151406a6"
+        },
+        {
+          "position": 2518,
+          "hash64": "5f505fe1f48bab7e"
+        }
+      ]
+    },
+    {
+      "chapter": 201,
+      "length": 2809,
+      "sha256": "0c9f3e7512f876369d595ca90af53b0a982115b35739c052a093f36a36c65801",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "460d65f59517282a"
+        },
+        {
+          "position": 616,
+          "hash64": "abbdc57f94921533"
+        },
+        {
+          "position": 1248,
+          "hash64": "c38d6e79de5b8b6a"
+        },
+        {
+          "position": 1862,
+          "hash64": "8263e287eb657fe1"
+        },
+        {
+          "position": 2483,
+          "hash64": "5750518fa617f743"
+        },
+        {
+          "position": 2793,
+          "hash64": "e562afca7d30c6b5"
+        }
+      ]
+    },
+    {
+      "chapter": 202,
+      "length": 2684,
+      "sha256": "b4de0d82a1c6fb3791f059d7f048faf9e5c7e2f5717a8ba01ac40cdb06bf1fb1",
+      "anchors": [
+        {
+          "position": 21,
+          "hash64": "e451ab372a025df5"
+        },
+        {
+          "position": 573,
+          "hash64": "2982bce4d1673872"
+        },
+        {
+          "position": 1186,
+          "hash64": "c41329947175e538"
+        },
+        {
+          "position": 1779,
+          "hash64": "1e2295b2646074f9"
+        },
+        {
+          "position": 2372,
+          "hash64": "1702ce8c8e87df2f"
+        },
+        {
+          "position": 2644,
+          "hash64": "52d7ec03a7a5d82b"
+        }
+      ]
+    },
+    {
+      "chapter": 203,
+      "length": 2497,
+      "sha256": "303d4deca618af808b78f24447c43632b2129553b389506569bc544d42fe3c0f",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "e4984105fb272e23"
+        },
+        {
+          "position": 551,
+          "hash64": "dcb817c5d1e1561c"
+        },
+        {
+          "position": 1103,
+          "hash64": "e69ddb318dde6c63"
+        },
+        {
+          "position": 1654,
+          "hash64": "66308a191e83a269"
+        },
+        {
+          "position": 2198,
+          "hash64": "8bf1afe084150b7d"
+        },
+        {
+          "position": 2474,
+          "hash64": "4bc4baf6a160ad0e"
+        }
+      ]
+    },
+    {
+      "chapter": 204,
+      "length": 2559,
+      "sha256": "8c4536876fcf27976c6ec63ebe8f14e1883e74a0e1cea3c28f27118b601ec717",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "8717b2e0032ae890"
+        },
+        {
+          "position": 563,
+          "hash64": "87cb6bb685cc51d8"
+        },
+        {
+          "position": 1125,
+          "hash64": "d504dd2a373fdfbc"
+        },
+        {
+          "position": 1719,
+          "hash64": "daad905e0a5276fa"
+        },
+        {
+          "position": 2266,
+          "hash64": "0832370633c157bd"
+        },
+        {
+          "position": 2543,
+          "hash64": "7f60e01c7847d076"
+        }
+      ]
+    },
+    {
+      "chapter": 205,
+      "length": 2514,
+      "sha256": "eff9976c411b49359c081066fca73969f94b68f2c2c5884270744b1e5a20a649",
+      "anchors": [
+        {
+          "position": 16,
+          "hash64": "b79b81fdeaa38a3d"
+        },
+        {
+          "position": 555,
+          "hash64": "ac6212c38f40dd5b"
+        },
+        {
+          "position": 1112,
+          "hash64": "78beca832640978a"
+        },
+        {
+          "position": 1660,
+          "hash64": "d8ebe948d7913d6f"
+        },
+        {
+          "position": 2220,
+          "hash64": "42d126b1005edf21"
+        },
+        {
+          "position": 2484,
+          "hash64": "ba7be9648f2d1894"
+        }
+      ]
+    },
+    {
+      "chapter": 206,
+      "length": 3005,
+      "sha256": "5a91a9021b428e2722c6f89ecb66dc3951380963648060604014d4bf7ac61507",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "0aeb7649bb9f4cd1"
+        },
+        {
+          "position": 675,
+          "hash64": "3d1171e283af27da"
+        },
+        {
+          "position": 1328,
+          "hash64": "983f4da71e09bb45"
+        },
+        {
+          "position": 1995,
+          "hash64": "eaf421a595bcc9aa"
+        },
+        {
+          "position": 2657,
+          "hash64": "2f049e7629f8736c"
+        },
+        {
+          "position": 2989,
+          "hash64": "699eca93210ded3f"
+        }
+      ]
+    },
+    {
+      "chapter": 207,
+      "length": 2032,
+      "sha256": "dcd5ef80d206394233c1911e8778bde5c8ba8447cdd57598be93a037557ccc48",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "efeda7fb6f400e1a"
+        },
+        {
+          "position": 460,
+          "hash64": "b5d5d7c8617d718e"
+        },
+        {
+          "position": 896,
+          "hash64": "0dfe00f6ddf38dc6"
+        },
+        {
+          "position": 1331,
+          "hash64": "ce8bfb59886a4a2d"
+        },
+        {
+          "position": 1792,
+          "hash64": "c09505435197086a"
+        },
+        {
+          "position": 2000,
+          "hash64": "9ba2f1b19f5231cc"
+        }
+      ]
+    },
+    {
+      "chapter": 245,
+      "length": 1753,
+      "sha256": "47157b57ebdae5e87a1ec4436a9e51922499784c96badf5bb38070b959626f01",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "7486a0803108c70e"
+        },
+        {
+          "position": 386,
+          "hash64": "072477637a4b8bbf"
+        },
+        {
+          "position": 772,
+          "hash64": "ea41d51fa0dad02a"
+        },
+        {
+          "position": 1161,
+          "hash64": "0f66fba13a9aeb4d"
+        },
+        {
+          "position": 1544,
+          "hash64": "7d1bd3e77c40abdd"
+        },
+        {
+          "position": 1737,
+          "hash64": "429f6a17653001c7"
+        }
+      ]
+    },
+    {
+      "chapter": 246,
+      "length": 3194,
+      "sha256": "a701a119b451dd529a989ee446a489edbd51a5781d02869359bf6ca65d572c26",
+      "anchors": [
+        {
+          "position": 41,
+          "hash64": "f93cc8164c8cda36"
+        },
+        {
+          "position": 706,
+          "hash64": "cbda252bb0f406e1"
+        },
+        {
+          "position": 1407,
+          "hash64": "6c05c6f57abf1df1"
+        },
+        {
+          "position": 2114,
+          "hash64": "720dfd3ca810413e"
+        },
+        {
+          "position": 2825,
+          "hash64": "95c57e308adb8d60"
+        },
+        {
+          "position": 3159,
+          "hash64": "b84ab3b0365f0733"
+        }
+      ]
+    },
+    {
+      "chapter": 255,
+      "length": 1809,
+      "sha256": "3be3f4c379f49621f9d48c3e93718b622d5e09def904a447ef2d18ccf90a0257",
+      "anchors": [
+        {
+          "position": 28,
+          "hash64": "98f4ec2b0301a5fd"
+        },
+        {
+          "position": 390,
+          "hash64": "c69cf67335ad852c"
+        },
+        {
+          "position": 797,
+          "hash64": "0af6b2a3e934b56a"
+        },
+        {
+          "position": 1195,
+          "hash64": "5bad56fe1f1eab11"
+        },
+        {
+          "position": 1594,
+          "hash64": "65041f0bcf1b8cbd"
+        },
+        {
+          "position": 1765,
+          "hash64": "937c823e1b4d8ca0"
+        }
+      ]
+    },
+    {
+      "chapter": 256,
+      "length": 2763,
+      "sha256": "85c62785819fa2640fa4a09beea3f6a9a318c6eb92c2530a5758e38eabc90f85",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "bec44f43be5af835"
+        },
+        {
+          "position": 606,
+          "hash64": "4c402dc88a971cd4"
+        },
+        {
+          "position": 1221,
+          "hash64": "0ed2c84c244e10b2"
+        },
+        {
+          "position": 1831,
+          "hash64": "51cdc693313d6854"
+        },
+        {
+          "position": 2463,
+          "hash64": "de514f1558ae5264"
+        },
+        {
+          "position": 2747,
+          "hash64": "52cc678c2223b3b5"
+        }
+      ]
+    },
+    {
+      "chapter": 261,
+      "length": 1726,
+      "sha256": "c23884fb61880c3cc86b2b12ad78930c26907dbd6ed55e926d183d119c576915",
+      "anchors": [
+        {
+          "position": 6,
+          "hash64": "2a4fdcfbc7a41cc0"
+        },
+        {
+          "position": 373,
+          "hash64": "64e3428ea337efe0"
+        },
+        {
+          "position": 758,
+          "hash64": "5a053cc01c6b545d"
+        },
+        {
+          "position": 1140,
+          "hash64": "262c9fa6a967b695"
+        },
+        {
+          "position": 1520,
+          "hash64": "4a56ed9fac09cbdc"
+        },
+        {
+          "position": 1624,
+          "hash64": "97fecdf6dfd9b6f0"
+        }
+      ]
+    },
+    {
+      "chapter": 262,
+      "length": 1748,
+      "sha256": "7b603028950d57bde8af5ac5c12357406907038cb1b000d7262bb3ccb7203e24",
+      "anchors": [
+        {
+          "position": 54,
+          "hash64": "ba42a1c77f50e973"
+        },
+        {
+          "position": 385,
+          "hash64": "b63024cd51c21231"
+        },
+        {
+          "position": 770,
+          "hash64": "a50f589ef36b1a5b"
+        },
+        {
+          "position": 1165,
+          "hash64": "34cad24e075b4a0a"
+        },
+        {
+          "position": 1540,
+          "hash64": "e516fb38e5f98592"
+        },
+        {
+          "position": 1732,
+          "hash64": "66d7856e6b862a28"
+        }
+      ]
+    },
+    {
+      "chapter": 263,
+      "length": 2801,
+      "sha256": "7632335d8ce4eff37f1f97fa96077a95919cad9a04267ac7a954bc9cfa64e72a",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "a03e02c1be9a578f"
+        },
+        {
+          "position": 619,
+          "hash64": "f86e82933618db75"
+        },
+        {
+          "position": 1243,
+          "hash64": "32c36bf4ecd1e949"
+        },
+        {
+          "position": 1860,
+          "hash64": "083a449790db042a"
+        },
+        {
+          "position": 2460,
+          "hash64": "f8ff8aa7dde4acc5"
+        },
+        {
+          "position": 2785,
+          "hash64": "6a68f24cf5943194"
+        }
+      ]
+    },
+    {
+      "chapter": 268,
+      "length": 1644,
+      "sha256": "f5758bad903e44982d9bfd24ecf4b77cefbbbbce6b86a2ba7ab6cc7c52ee8264",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "ec50e5773ef9ed4b"
+        },
+        {
+          "position": 369,
+          "hash64": "d1800e0a7dd23b53"
+        },
+        {
+          "position": 724,
+          "hash64": "006f0c46c62f2991"
+        },
+        {
+          "position": 1085,
+          "hash64": "fa3732877a7c07b3"
+        },
+        {
+          "position": 1447,
+          "hash64": "7d4a6a8db6f11c60"
+        },
+        {
+          "position": 1601,
+          "hash64": "d983fa97a7888d03"
+        }
+      ]
+    },
+    {
+      "chapter": 269,
+      "length": 3014,
+      "sha256": "ee893d2d247e53d7cc8848370d4ede6d83880cd91304530a4486c653f44fe4e9",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "784c1050e3e9493d"
+        },
+        {
+          "position": 666,
+          "hash64": "c59496b863a02d00"
+        },
+        {
+          "position": 1321,
+          "hash64": "3bd00de10b7b0aea"
+        },
+        {
+          "position": 1999,
+          "hash64": "e1040d9cd405df2d"
+        },
+        {
+          "position": 2676,
+          "hash64": "e1d938a7cb527e73"
+        },
+        {
+          "position": 2998,
+          "hash64": "46aab7d809e7dda5"
+        }
+      ]
+    },
+    {
+      "chapter": 288,
+      "length": 1805,
+      "sha256": "4e9d489e9a8276d3c60cc31d82a07010730fe068935abba8a8684e2f5e5239ef",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "0cf31550d2f1186a"
+        },
+        {
+          "position": 391,
+          "hash64": "e636870bbda3b700"
+        },
+        {
+          "position": 795,
+          "hash64": "ef145eaa1b9598d5"
+        },
+        {
+          "position": 1193,
+          "hash64": "c96d19ad45c88f17"
+        },
+        {
+          "position": 1583,
+          "hash64": "6b952b62a02fac83"
+        },
+        {
+          "position": 1789,
+          "hash64": "fd1b8109e87d5c2c"
+        }
+      ]
+    },
+    {
+      "chapter": 289,
+      "length": 2427,
+      "sha256": "657b1a05c864568eac01374655149742821624c4daab184c4a01311801f0ea30",
+      "anchors": [
+        {
+          "position": 0,
+          "hash64": "c97d5f0bb765634c"
+        },
+        {
+          "position": 536,
+          "hash64": "20f02ecfc7fe4896"
+        },
+        {
+          "position": 1072,
+          "hash64": "01a9d1ecbf27ed2c"
+        },
+        {
+          "position": 1603,
+          "hash64": "ada3a9be8f8e4e98"
+        },
+        {
+          "position": 2143,
+          "hash64": "ea2d2c2d1cc44d3e"
+        },
+        {
+          "position": 2411,
+          "hash64": "c3ff25944bdd9e83"
+        }
+      ]
+    }
+  ]
+}
