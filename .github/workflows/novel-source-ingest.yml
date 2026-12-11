@@ -9,7 +9,7 @@ on:
       source:
         required: true
         type: choice
-        options: [royalroad, webnovel, uukanshu, 101kks, 101kanshu, 69shuba, twkan, timotxt]
+        options: [royalroad, webnovel, uukanshu, 101kks, 101kanshu, 69shuba, twkan, timotxt, ttks]
       book_url:
         required: true
         type: string

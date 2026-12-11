@@ -6,6 +6,7 @@ challenge solving, credentials, or cross-host redirects.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
@@ -36,6 +37,12 @@ MIRRORS = {
     "69shuba": MirrorProfile("69shuba.com", "/book/{id}/", TXT_PATH,
                            ("li[data-num] a", "div.qustime ul li a", ".tabsnav .qustime ul li a"),
                            (".txtnav", "#txtcontent"), max_pages=2),
+    "ttks": MirrorProfile("ttks.tw", "/novel/chapters/{id}/index.html",
+                          r"/novel/chapters/(?P<book>[A-Za-z0-9_-]+)/(?P<chapter>\d+)\.html/?",
+                          ("a[href*='/novel/chapters/']",),
+                          ("div.content:nth-of-type(4)", "#content", "#chaptercontent",
+                           "#chapter-content", ".chapter-content", ".read-content",
+                           ".readcontent", ".article-content", ".articlebody", ".content")),
     "timotxt": MirrorProfile("timotxt.com", "/{id}/dir",
                             r"/(?P<book>\d+)/(?P<chapter>\d+)\.html/?",
                             (".all.flex a[href]", ".all a[href]", ".chaplist a[href]",
@@ -66,6 +73,9 @@ def catalog_url(source: str, book_url: str, book_id: str) -> str:
 
 
 def book_id(source: str, path: str) -> str | None:
+    if source == "ttks":
+        match = re.fullmatch(r"/novel/chapters/([A-Za-z0-9_-]+)(?:/index\.html)?/?", path)
+        return match.group(1) if match else None
     pattern = (r"/(\d+)(?:/dir)?/?" if source == "timotxt"
                else r"/book/(\d+)(?:\.html?|/index\.html|/)?")
     match = re.fullmatch(pattern, path)
@@ -86,6 +96,8 @@ def without_query(url: str) -> str:
 
 def extract_mirror_body(source: str, html: str) -> str | None:
     soup = BeautifulSoup(html, "html.parser")
+    if source == "ttks":
+        return extract_ttks_paragraphs(soup)
     for selector in MIRRORS[source].content_selectors:
         node = soup.select_one(selector)
         if node is None:
@@ -186,3 +198,80 @@ def analyze_catalog_ranges(entries: list[dict], gaps: list[int]) -> dict:
         "gaps_with_merge_claim": sorted(set(gaps) & explained),
         "unexplained_gaps": sorted(set(gaps) - explained),
     }
+
+
+def ttks_catalog_links(html: str, catalog_url: str, book: str) -> tuple[list, str]:
+    """Port FUUL's full-catalogue heading and last-occurrence DOM rules.
+
+    Filter same-book and same-origin links before ordering. Retain unnumbered
+    records for diagnostics; the existing MED numbered RAW pipeline remains
+    keyed by author number, not by physical record position.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    origin = urlsplit(catalog_url).netloc
+
+    def valid(anchor):
+        url = urlsplit(urljoin(catalog_url, str(anchor.get("href") or "")))
+        if (url.scheme != "https" or url.netloc != origin
+                or not chapter_id("ttks", url.path, book)
+                or not anchor.get_text(" ", strip=True)):
+            return None
+        return url.path.rstrip("/")
+
+    heading = next((node for node in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])
+                    if any(m in node.get_text(" ", strip=True)
+                           for m in ("全部章節", "全部章节"))), None)
+    if heading is not None:
+        found = {}
+        for link in heading.find_all_next("a", href=True):
+            key = valid(link)
+            if key:
+                found.setdefault(key, link)
+        if found:
+            return list(found.values()), "full_catalogue_heading"
+    found = {}
+    for link in soup.find_all("a", href=True):
+        key = valid(link)
+        if key:
+            # Remove and reinsert to retain the last DOM position.
+            found.pop(key, None)
+            found[key] = link
+    return list(found.values()), "last_occurrence_fallback"
+
+
+def strip_ttks_ad(line: str) -> str:
+    """Remove a site promotion suffix but keep any preceding genuine prose."""
+    normalized = unicodedata.normalize("NFKC", line)
+    compact = re.sub(r"\s+", "", normalized).lower()
+    site = ("天天看小說" in normalized or "天天看小说" in normalized
+            or "ttks.tw" in compact or "ttk.tw" in compact)
+    promo = any(x in normalized for x in
+                ("域名", "本站", "收藏", "記住", "记住", "超順暢", "超顺畅",
+                 "超實用", "超实用", "體驗棒", "体验棒", "超讚", "超赞", "本書首發", "本书首发"))
+    if not site or not promo:
+        return line
+    markers = ("〖寫到這裡", "〖写到这里", "〖記住本站域名", "〖记住本站域名",
+               "本書首發", "本书首发", "天天看小說", "天天看小说")
+    positions = [line.find(m) for m in markers if m in line]
+    if not positions:
+        return line
+    return line[:min(positions)].rstrip(" \t，,、；;：:")
+
+
+def extract_ttks_paragraphs(soup: BeautifulSoup) -> str | None:
+    # Paragraph-specific, bounded reader containers; no whole-page fallback.
+    for child in list(soup.select(REMOVE_CSS)):
+        if child.parent is not None:
+            child.decompose()
+    candidates = []
+    for rank, selector in enumerate(MIRRORS["ttks"].content_selectors):
+        for node in soup.select(selector):
+            lines = [strip_ttks_ad(" ".join(p.stripped_strings).strip())
+                     for p in node.select("p")]
+            lines = [line for line in lines if line and line not in NAV_LABELS]
+            body = "\n".join(lines)
+            if len(re.findall(r"[\u3400-\u9fff]", body)) >= 100:
+                candidates.append((len(lines), len(body), -rank, body))
+    if not candidates:
+        return None
+    return max(candidates)[-1]
