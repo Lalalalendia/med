@@ -1,0 +1,79 @@
+name: FUUL public mirror catalog diagnostics
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fuul-mirror-catalog-probe.yml'
+      - 'tools/novel-ingest/source_ingest.py'
+      - 'tools/novel-ingest/fuul_mirrors.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - source: twkan
+            book_url: https://twkan.com/book/100404.html
+          - source: timotxt
+            book_url: https://www.timotxt.com/2404580687/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Public catalog only (no chapter download)
+        env:
+          SOURCE: ${{ matrix.source }}
+          BOOK_URL: ${{ matrix.book_url }}
+        run: |
+          set -euo pipefail
+          rc=0
+          python tools/novel-ingest/source_ingest.py --source "$SOURCE" --book-url "$BOOK_URL" --book-key scp-marvel --start 1 --end 1 --catalog-only --delay 3 --out-dir out/catalog || rc=$?
+          RC="$rc" python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path("out/catalog")
+          receipt = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          assert receipt["status"] in {"CATALOG_ONLY", "BLOCKED", "CATALOG_ERROR"}, receipt
+          assert not receipt["chapters"] and not receipt["ok_count"]
+          assert not list((root / "raw").iterdir())
+          assert int(os.environ["RC"]) == (0 if receipt["status"] == "CATALOG_ONLY" else 1)
+          catalog = receipt["catalog"]
+          info = {
+              "source": receipt["source"],
+              "status": receipt["status"],
+              "catalog_count": receipt["catalog_count"],
+              "highest_number": max((row["ordinal"] for row in catalog), default=0),
+              "catalog_gaps": receipt["catalog_gaps"],
+              "chapter_20_to_22": [row for row in catalog if 20 <= row["ordinal"] <= 22],
+              "catalog_error": receipt["catalog_error"],
+              "catalog_error_message": receipt["catalog_error_message"],
+              "chapter_bodies_downloaded": 0,
+          }
+          output = json.dumps(info, ensure_ascii=False, indent=2)
+          (root / "diagnostic.json").write_text(output + "\n", encoding="utf-8")
+          print(output)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write(f"## {info['source']}: {info['status']}\n\n")
+              summary.write("Diagnostic completed; success of this job means a receipt was recorded, not that the source is available.\n\n")
+              summary.write(f"Entries: {info['catalog_count']}; maximum ordinal: {info['highest_number']}; gaps: {info['catalog_gaps']}\n\n")
+              summary.write(f"Error: {info['catalog_error_message']}\n")
+          PY
+      - name: Archive catalog metadata and diagnostics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scp-marvel-catalog-${{ matrix.source }}
+          path: |
+            out/catalog/manifest.json
+            out/catalog/diagnostic.json
+            out/catalog/summary.md
+          if-no-files-found: error
+          retention-days: 7
