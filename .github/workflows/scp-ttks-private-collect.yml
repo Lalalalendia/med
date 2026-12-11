@@ -1,0 +1,81 @@
+name: SCP TTKS private original collection
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/novel-batches/scp-ttks-private-collect.json'
+permissions:
+  contents: read
+concurrency:
+  group: med-scp-ttks-private-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Validate existing collector and public archive key
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools/novel-ingest -p test_fuul_mirrors.py
+          python tools/novel-ingest/scp_ttks_collect.py --self-test
+          export GNUPGHOME="$RUNNER_TEMP/ttks-gpg"
+          mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --import tools/novel-ingest/scp_ttks_archive_public.asc
+          fingerprint="$(gpg --batch --with-colons --list-keys | awk -F: '$1=="fpr" {print $10; exit}')"
+          test "$fingerprint" = 'CBA22F3402FE1768F582E36EB66C326704D91758'
+          test -z "$(gpg --batch --with-colons --list-secret-keys)"
+          echo "Public encryption recipient verified"
+      - name: Collect and retain the actual permitted chapter text
+        id: collect
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          umask 077
+          python -u tools/novel-ingest/scp_ttks_collect.py --config .github/novel-batches/scp-ttks-private-collect.json --out "$RUNNER_TEMP/ttks-original"
+      - name: Encrypt completed or partial collection
+        if: always() && steps.collect.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          umask 077
+          export GNUPGHOME="$RUNNER_TEMP/ttks-gpg"
+          test -s "$RUNNER_TEMP/ttks-original/manifest.json"
+          python - "$RUNNER_TEMP" <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          base = Path(sys.argv[1])
+          root = base / "ttks-original"
+          with zipfile.ZipFile(base / "ttks-original.zip", "w", zipfile.ZIP_DEFLATED) as z:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file() and not path.name.endswith(".tmp"):
+                      z.write(path, path.relative_to(root))
+          PY
+          mkdir -m 700 "$RUNNER_TEMP/ttks-encrypted"
+          gpg --batch --yes --trust-model always --cipher-algo AES256 \
+            --recipient 'CBA22F3402FE1768F582E36EB66C326704D91758' \
+            --output "$RUNNER_TEMP/ttks-encrypted/ttks-original.zip.gpg" \
+            --encrypt "$RUNNER_TEMP/ttks-original.zip"
+          test -s "$RUNNER_TEMP/ttks-encrypted/ttks-original.zip.gpg"
+      - name: Upload encrypted text archive only
+        if: always() && steps.collect.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scp-ttks-private-original
+          path: ${{ runner.temp }}/ttks-encrypted/ttks-original.zip.gpg
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Remove temporary plaintext
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/ttks-original" "$RUNNER_TEMP/ttks-original.zip" "$RUNNER_TEMP/ttks-gpg"
+      - name: Require complete corpus for successful job
+        if: steps.collect.outcome != 'success'
+        run: exit 1

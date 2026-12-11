@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "book_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/index.html",
+  "expected_author_last": 297,
+  "expected_physical_sections": 296,
+  "merged_author_ordinals": [
+    21
+  ],
+  "delay_seconds": 15,
+  "deadline_seconds": 6000,
+  "archive_recipient_fingerprint": "CBA22F3402FE1768F582E36EB66C326704D91758",
+  "status": "requested"
+}
