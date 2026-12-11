@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-10T17:15:14+00:00
+Run: 2026-12-11T18:39:32+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-10T17:15:14+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `123497` [We Let You Go to School, Not Let You Blow Up the School with a Nuclear Bomb!](https://wtr-lab.com/en/novel/123497/we-let-you-go-to-school-not-let-you-blow-up-the-school-with-a-nuclear-bomb) — catalog
-- **wtr-lab** `123476` [The Unhinged Prince's Obsession: Provoke Me and You'll Never Escape](https://wtr-lab.com/en/novel/123476/the-unhinged-princes-obsession-provoke-me-and-youll-never-escape) — catalog
-- **wtr-lab** `123416` [My Yandere Female Teacher is Living in My House, and I Really Can't Stand It Anymore](https://wtr-lab.com/en/novel/123416/my-yandere-female-teacher-is-living-in-my-house-and-i-really-cant-stand-it-anymore) — catalog
-- **wtr-lab** `122997` [Era: Before Returning to the City, I Quietly Made My Fortune in the Countryside](https://wtr-lab.com/en/novel/122997/era-before-returning-to-the-city-i-quietly-made-my-fortune-in-the-countryside) — catalog
-- **wtr-lab** `122724` [The Max-level Expert Doesn't Want to Be the Group's Pet](https://wtr-lab.com/en/novel/122724/the-max-level-expert-doesnt-want-to-be-the-groups-pet) — catalog
-- **wtr-lab** `123533` [The Apocalypse is Here, What's Wrong with Me Opening a Resort?](https://wtr-lab.com/en/novel/123533/the-apocalypse-is-here-whats-wrong-with-me-opening-a-resort) — catalog
-- **wtr-lab** `123532` [A Fifty-year-old Female Doctor, Knowledgeable in Both Ancient and Modern Times, Saved a Border City](https://wtr-lab.com/en/novel/123532/a-fifty-year-old-female-doctor-knowledgeable-in-both-ancient-and-modern-times-saved-a-border-city) — catalog
-- **wtr-lab** `123531` [Highway Survival: After Rebirth, I Became a God with a Broken Horse-drawn Cart](https://wtr-lab.com/en/novel/123531/highway-survival-after-rebirth-i-became-a-god-with-a-broken-horse-drawn-cart) — catalog
-- **wtr-lab** `123527` [Survival at Sea: I Won by Cutting Out the Villain's Lines](https://wtr-lab.com/en/novel/123527/survival-at-sea-i-won-by-cutting-out-the-villains-lines) — catalog
-- **wtr-lab** `123526` [Farming in Extreme Cold, I Build a Greenhouse and Eat Hot Pot](https://wtr-lab.com/en/novel/123526/farming-in-extreme-cold-i-build-a-greenhouse-and-eat-hot-pot) — catalog
-- **mtl-novel** `the-wei-familys-bastard-becomes-the-prime-minister-the-entire-clan-kneels-and-begs-me-to-recognize-their-ancestors` [The Wei Family’s Bastard Becomes the Prime Minister, the Entire Clan Kneels and Begs Me to Recognize Their Ancestors](https://mtl-novel.com/novel/the-wei-familys-bastard-becomes-the-prime-minister-the-entire-clan-kneels-and-begs-me-to-recognize-their-ancestors/) — catalog
-- **mtl-novel** `building-an-immortal-clan-from-humble-family-genealogy` [Building an Immortal Clan from Humble Family Genealogy](https://mtl-novel.com/novel/building-an-immortal-clan-from-humble-family-genealogy/) — catalog
-- **mtl-novel** `transcendence-for-all-my-talent-automatically-upgrades-daily` [Transcendence for All: My Talent Automatically Upgrades Daily](https://mtl-novel.com/novel/transcendence-for-all-my-talent-automatically-upgrades-daily/) — catalog
-- **mtl-novel** `all-star-card-master-my-useless-cards-can-be-evolved-into-legendary-cards` [All-star Card Master: My Useless Cards Can Be Evolved Into Legendary Cards](https://mtl-novel.com/novel/all-star-card-master-my-useless-cards-can-be-evolved-into-legendary-cards/) — catalog
-- **mtl-novel** `high-martial-arts-a-goblin-themed-starting-strategy` [High Martial Arts: A Goblin-themed Starting Strategy?!](https://mtl-novel.com/novel/high-martial-arts-a-goblin-themed-starting-strategy/) — catalog
-- **mtl-novel** `fantasy-sign-in-to-become-a-god-settle-scores-with-the-god-emperors` [Fantasy: Sign in to Become a God, Settle Scores with the God-emperors](https://mtl-novel.com/novel/fantasy-sign-in-to-become-a-god-settle-scores-with-the-god-emperors/) — catalog
-- **mtl-novel** `grind-proficiency-starting-with-basic-blade-techniques` [Grind Proficiency Starting with Basic Blade Techniques](https://mtl-novel.com/novel/grind-proficiency-starting-with-basic-blade-techniques/) — catalog
-- **mtl-novel** `bleach-aizens-kido-sensei` [Bleach: Aizen’s Kido Sensei](https://mtl-novel.com/novel/bleach-aizens-kido-sensei/) — catalog
-- **mtl-novel** `naruto-we-team-10-only-play-the-real-naruto-game` [Naruto: We, Team 10, Only Play the Real Naruto Game](https://mtl-novel.com/novel/naruto-we-team-10-only-play-the-real-naruto-game/) — catalog
-- **mtl-novel** `starry-sky-synthesis-manual` [Starry Sky Synthesis Manual](https://mtl-novel.com/novel/starry-sky-synthesis-manual/) — catalog
+- **wtr-lab** `124052` [After Mistaking Her Husband for Her Own on Her Wedding Night, She Furiously Accused a Powerful Minister of Stealing Her Love](https://wtr-lab.com/en/novel/124052/after-mistaking-her-husband-for-her-own-on-her-wedding-night-she-furiously-accused-a-powerful-minister-of-stealing-her-love) — catalog
+- **wtr-lab** `124036` [Changing Class to BOSS: Making the Gambling School Beauty Cry from the Start](https://wtr-lab.com/en/novel/124036/changing-class-to-boss-making-the-gambling-school-beauty-cry-from-the-start) — catalog
+- **wtr-lab** `124058` [You Used Your Tomboy Roommate’s Photo for Online Dating?](https://wtr-lab.com/en/novel/124058/you-used-your-tomboy-roommates-photo-for-online-dating) — catalog
+- **wtr-lab** `124023` [The Final Annihilation Arena: First Battle - Ichigo Kurosaki Vs. Hawkeye](https://wtr-lab.com/en/novel/124023/the-final-annihilation-arena-first-battle-ichigo-kurosaki-vs-hawkeye) — catalog
+- **wtr-lab** `122344` [The Little Zombie's Wonderful Life in the 1960s](https://wtr-lab.com/en/novel/122344/the-little-zombies-wonderful-life-in-the-1960-s) — catalog
+- **wtr-lab** `124223` [Splendid Qing Palace: The Fourth Prince’s Beloved](https://wtr-lab.com/en/novel/124223/splendid-qing-palace-the-fourth-princes-beloved) — catalog
+- **wtr-lab** `123540` [Please Keep Quiet, There are Zombies](https://wtr-lab.com/en/novel/123540/please-keep-quiet-there-are-zombies) — catalog
+- **wtr-lab** `123475` [Transmigrated As the Villain, Redeemed the Heroine But Raised a Yandere](https://wtr-lab.com/en/novel/123475/transmigrated-as-the-villain-redeemed-the-heroine-but-raised-a-yandere) — catalog
+- **wtr-lab** `123716` [Huayu: This Star Doesn’t Follow the Rules](https://wtr-lab.com/en/novel/123716/huayu-this-star-doesnt-follow-the-rules) — catalog
+- **wtr-lab** `123952` [Renaissance in America 1985](https://wtr-lab.com/en/novel/123952/renaissance-in-america-1985) — catalog
+- **mtl-novel** `sequence-highway-i-can-understand-weird-talk` [Sequence Highway: I Can Understand Weird Talk!](https://mtl-novel.com/novel/sequence-highway-i-can-understand-weird-talk/) — catalog
+- **mtl-novel** `i-slept-with-my-sisters-best-friend-who-turned-out-to-be-a-top-tier-succubus-school-beauty` [I Slept with My Sister’s Best Friend, Who Turned Out to Be a Top-tier Succubus School Beauty](https://mtl-novel.com/novel/i-slept-with-my-sisters-best-friend-who-turned-out-to-be-a-top-tier-succubus-school-beauty/) — catalog
+- **mtl-novel** `bad-woman-let-go-of-my-husband` [Bad Woman, Let Go of My Husband!](https://mtl-novel.com/novel/bad-woman-let-go-of-my-husband/) — catalog
+- **mtl-novel** `game-development-begins-with-meeting-a-troubled-genius-girl` [Game Development Begins with Meeting a Troubled Genius Girl](https://mtl-novel.com/novel/game-development-begins-with-meeting-a-troubled-genius-girl/) — catalog
+- **mtl-novel** `genshin-impact-please-stop-tormenting-the-female-executor` [Genshin Impact: Please, Stop Tormenting the Female Executor!](https://mtl-novel.com/novel/genshin-impact-please-stop-tormenting-the-female-executor/) — catalog
+- **mtl-novel** `i-am-the-only-law-i-have-reshaped-the-world-view-of-the-whole-people` [I am the Only Law, I Have Reshaped the World View of the Whole People!](https://mtl-novel.com/novel/i-am-the-only-law-i-have-reshaped-the-world-view-of-the-whole-people/) — catalog
+- **mtl-novel** `f-rank-archers-are-weak-but-i-can-slay-a-god-with-a-single-arrow` [F-rank Archers are Weak? But I Can Slay a God with a Single Arrow](https://mtl-novel.com/novel/f-rank-archers-are-weak-but-i-can-slay-a-god-with-a-single-arrow/) — catalog
+- **mtl-novel** `villainous-young-master-reaping-the-chosen-ones-at-the-start` [Villainous Young Master: Reaping the Chosen Ones at the Start](https://mtl-novel.com/novel/villainous-young-master-reaping-the-chosen-ones-at-the-start/) — catalog
+- **mtl-novel** `primordial-era-i-am-the-indescribable-devouring-immortal-and-demon-tree` [Primordial Era: I am the Indescribable Devouring Immortal and Demon Tree!](https://mtl-novel.com/novel/primordial-era-i-am-the-indescribable-devouring-immortal-and-demon-tree/) — catalog
+- **mtl-novel** `young-son-of-the-divine-dynasty-awakening-the-soft-rice-system-at-the-beginning` [Young Son of the Divine Dynasty: Awakening the Soft Rice System at the Beginning](https://mtl-novel.com/novel/young-son-of-the-divine-dynasty-awakening-the-soft-rice-system-at-the-beginning/) — catalog
