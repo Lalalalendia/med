@@ -6,91 +6,37 @@ on:
       - 'tools/novel-ingest/scp_ttks_signature_audit.py'
       - 'tools/novel-ingest/scp_timotxt_reference.json'
       - 'tools/novel-ingest/scp_ttks_first_pass.json'
-      - '.github/novel-batches/scp-ttks-audit-resume.json'
+      - 'tools/novel-ingest/scp_ttks_complete_audit.json'
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: scp-ttks-signature-audit
-  cancel-in-progress: false
 jobs:
-  regression:
+  verify-completed-report:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      request_changed: ${{ steps.request.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Identify explicit batch request
-        id: request
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          changed="$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- .github/novel-batches/scp-ttks-audit-resume.json)"
-          if [ -n "$changed" ]; then
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install requests beautifulsoup4
-      - name: Validate baseline and recorded comparison
-        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --previous tools/novel-ingest/scp_ttks_first_pass.json --self-test
-  compare:
-    # Ordinary PRs run offline only. A newly opened same-repository PR changing
-    # the explicit request file authorizes one bounded live resume.
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' &&
-       github.event.action == 'opened' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       needs.regression.outputs.request_changed == 'true')
-    needs: regression
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install requests beautifulsoup4
-      - name: Validate explicit bounded resume request
+      - name: Validate final comparison receipts
+        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --previous tools/novel-ingest/scp_ttks_complete_audit.json --self-test
+      - name: Verify completed checkpoint does not contact the source
         run: |
           python - <<'PY'
-          import datetime as dt
-          import json
+          import json, sys, tempfile
           from pathlib import Path
-          request = json.loads(Path(".github/novel-batches/scp-ttks-audit-resume.json").read_text(encoding="utf-8"))
-          baseline = json.loads(Path("tools/novel-ingest/scp_timotxt_reference.json").read_text(encoding="utf-8"))
-          assert request["checkpoint"] == "tools/novel-ingest/scp_ttks_first_pass.json"
-          previous = json.loads(Path(request["checkpoint"]).read_text(encoding="utf-8"))
-          for key in ("book_url", "source_docx_sha256"):
-              assert request[key] == baseline[key] == previous[key], key
-          done = {row["chapter"] for row in previous["rows"] if "anchor_matches" in row}
-          pending = [row["chapter"] for row in baseline["rows"] if row["chapter"] not in done]
-          assert request["requested_ordinals"] == pending
-          assert 0 < len(pending) <= 13
-          assert request["mode"] == "metadata_only_resume"
-          assert request["minimum_delay_seconds"] >= 15
-          last = dt.datetime.fromisoformat(request["last_rate_limit_utc"].replace("Z", "+00:00"))
-          assert request["minimum_cooldown_seconds"] >= 600
-          assert (dt.datetime.now(dt.timezone.utc) - last).total_seconds() >= request["minimum_cooldown_seconds"]
-          print("Requested chapters:", pending, "Reused:", len(done))
+          from unittest.mock import patch
+          sys.path.insert(0, "tools/novel-ingest")
+          import scp_ttks_signature_audit as audit
+          cfg = json.loads(Path("tools/novel-ingest/scp_timotxt_reference.json").read_text(encoding="utf-8"))
+          previous = json.loads(Path("tools/novel-ingest/scp_ttks_complete_audit.json").read_text(encoding="utf-8"))
+          with tempfile.TemporaryDirectory() as td, patch.object(audit.requests, "Session", side_effect=AssertionError("network session created")):
+              path = Path(td) / "report.json"
+              assert audit.run(cfg, path, previous) == 0
+              report = json.loads(path.read_text(encoding="utf-8"))
+              assert report["status"] == "complete"
+              assert report["reused_receipts"] == 32
+              assert report["summary"] == previous["summary"]
           PY
-      - name: Resume missing comparison receipts
-        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --previous tools/novel-ingest/scp_ttks_first_pass.json --delay 15 --output out/scp-ttks-audit/report.json
-      - name: Upload only numerical comparison report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: scp-ttks-signature-report
-          path: out/scp-ttks-audit/report.json
-          if-no-files-found: warn
-          retention-days: 7

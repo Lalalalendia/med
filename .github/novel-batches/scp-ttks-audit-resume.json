@@ -2,24 +2,9 @@
   "schema_version": 1,
   "book_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/index.html",
   "source_docx_sha256": "b9971a83e24c971666f6dff24645ad69e4450d82e0080f3da0492a74fa993301",
-  "checkpoint": "tools/novel-ingest/scp_ttks_first_pass.json",
-  "requested_ordinals": [
-    206,
-    207,
-    245,
-    246,
-    255,
-    256,
-    261,
-    262,
-    263,
-    268,
-    269,
-    288,
-    289
-  ],
-  "minimum_delay_seconds": 15,
-  "last_rate_limit_utc": "2026-12-11T12:19:55Z",
-  "minimum_cooldown_seconds": 600,
-  "mode": "metadata_only_resume"
+  "checkpoint": "tools/novel-ingest/scp_ttks_complete_audit.json",
+  "requested_ordinals": [],
+  "mode": "completed_metadata_audit",
+  "status": "complete",
+  "workflow_run": "https://github.com/Lalalalendia/med/actions/runs/48783304559"
 }

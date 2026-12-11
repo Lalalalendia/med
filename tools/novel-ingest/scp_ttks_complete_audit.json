@@ -1,0 +1,1549 @@
+{
+  "book_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/index.html",
+  "source_docx_sha256": "b9971a83e24c971666f6dff24645ad69e4450d82e0080f3da0492a74fa993301",
+  "normalization": "NFKC; alphanumeric lowercase; remove leading repeated chapter title and standalone physical heading; known TimoTXT footer removed; known Hangul substitutions tentatively mapped for whole-text hash. Six anchors per chapter use original non-Hangul 16-character windows. Counts exclude punctuation and whitespace.",
+  "workflow_runs": [
+    "https://github.com/Lalalalendia/med/actions/runs/48781123428",
+    "https://github.com/Lalalalendia/med/actions/runs/48783304559"
+  ],
+  "status": "complete",
+  "reused_receipts": 19,
+  "rows": [
+    {
+      "chapter": 19,
+      "source_id": "19",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/19.html",
+      "status": "different_or_normalization",
+      "reference_length": 2229,
+      "mirror_length": 2228,
+      "length_delta": -1,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 482,
+          "mirror_position": 482,
+          "offset": 0
+        },
+        {
+          "reference_position": 984,
+          "mirror_position": 983,
+          "offset": -1
+        },
+        {
+          "reference_position": 1475,
+          "mirror_position": 1474,
+          "offset": -1
+        },
+        {
+          "reference_position": 1962,
+          "mirror_position": 1961,
+          "offset": -1
+        },
+        {
+          "reference_position": 2204,
+          "mirror_position": 2203,
+          "offset": -1
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "0cdd9e9df1c2498adf9d4d6a42fd0f067e4624ced868914bd62ae509c41dce7f"
+    },
+    {
+      "chapter": 20,
+      "source_id": "20",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/20.html",
+      "status": "different_or_normalization",
+      "reference_length": 1868,
+      "mirror_length": 3785,
+      "length_delta": 1917,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 12,
+          "mirror_position": 12,
+          "offset": 0
+        },
+        {
+          "reference_position": 409,
+          "mirror_position": 409,
+          "offset": 0
+        },
+        {
+          "reference_position": 823,
+          "mirror_position": 823,
+          "offset": 0
+        },
+        {
+          "reference_position": 1235,
+          "mirror_position": 1235,
+          "offset": 0
+        },
+        {
+          "reference_position": 1646,
+          "mirror_position": 1646,
+          "offset": 0
+        },
+        {
+          "reference_position": 1836,
+          "mirror_position": null,
+          "offset": null
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "64c45a533d4cfc0689d141d9806d4cc165add2f3d6929d9a6c5b3a82eab381ca"
+    },
+    {
+      "chapter": 22,
+      "source_id": "21",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/21.html",
+      "status": "different_or_normalization",
+      "reference_length": 2551,
+      "mirror_length": 2568,
+      "length_delta": 17,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 4,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 10,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 543,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 1127,
+          "mirror_position": 1144,
+          "offset": 17
+        },
+        {
+          "reference_position": 1711,
+          "mirror_position": 1728,
+          "offset": 17
+        },
+        {
+          "reference_position": 2253,
+          "mirror_position": 2270,
+          "offset": 17
+        },
+        {
+          "reference_position": 2532,
+          "mirror_position": 2549,
+          "offset": 17
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "80a65663ba39f96ace40128eae95a07aec60900e2f78a7c9f2af9b01a19d586f"
+    },
+    {
+      "chapter": 23,
+      "source_id": "22",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/22.html",
+      "status": "different_or_normalization",
+      "reference_length": 1645,
+      "mirror_length": 1682,
+      "length_delta": 37,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 360,
+          "mirror_position": 397,
+          "offset": 37
+        },
+        {
+          "reference_position": 724,
+          "mirror_position": 761,
+          "offset": 37
+        },
+        {
+          "reference_position": 1086,
+          "mirror_position": 1123,
+          "offset": 37
+        },
+        {
+          "reference_position": 1448,
+          "mirror_position": 1485,
+          "offset": 37
+        },
+        {
+          "reference_position": 1629,
+          "mirror_position": 1666,
+          "offset": 37
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "ecb4a1cfba3c19fb2cb81dfb3b327ed966237d8bd65182133745c51798ff476a"
+    },
+    {
+      "chapter": 191,
+      "source_id": "190",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/190.html",
+      "status": "different_or_normalization",
+      "reference_length": 1966,
+      "mirror_length": 1942,
+      "length_delta": -24,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 15,
+          "mirror_position": 15,
+          "offset": 0
+        },
+        {
+          "reference_position": 433,
+          "mirror_position": 439,
+          "offset": 6
+        },
+        {
+          "reference_position": 862,
+          "mirror_position": 868,
+          "offset": 6
+        },
+        {
+          "reference_position": 1305,
+          "mirror_position": 1311,
+          "offset": 6
+        },
+        {
+          "reference_position": 1733,
+          "mirror_position": 1738,
+          "offset": 5
+        },
+        {
+          "reference_position": 1950,
+          "mirror_position": 1926,
+          "offset": -24
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "fbc09a0e471411047006ab31c36c36b097eec74bbcb0af11f727f0d1428e7bf1"
+    },
+    {
+      "chapter": 192,
+      "source_id": "191",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/191.html",
+      "status": "different_or_normalization",
+      "reference_length": 1295,
+      "mirror_length": 1332,
+      "length_delta": 37,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 279,
+          "mirror_position": 316,
+          "offset": 37
+        },
+        {
+          "reference_position": 568,
+          "mirror_position": 605,
+          "offset": 37
+        },
+        {
+          "reference_position": 853,
+          "mirror_position": 890,
+          "offset": 37
+        },
+        {
+          "reference_position": 1137,
+          "mirror_position": 1174,
+          "offset": 37
+        },
+        {
+          "reference_position": 1279,
+          "mirror_position": 1316,
+          "offset": 37
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "9f9117218ea97c44ad0adf2b0a92043634348d7307dad56bd67ef0915c677486"
+    },
+    {
+      "chapter": 193,
+      "source_id": "192",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/192.html",
+      "status": "different_or_normalization",
+      "reference_length": 1887,
+      "mirror_length": 1853,
+      "length_delta": -34,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 4,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 419,
+          "mirror_position": 385,
+          "offset": -34
+        },
+        {
+          "reference_position": 832,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 1247,
+          "mirror_position": 1213,
+          "offset": -34
+        },
+        {
+          "reference_position": 1667,
+          "mirror_position": 1633,
+          "offset": -34
+        },
+        {
+          "reference_position": 1871,
+          "mirror_position": 1837,
+          "offset": -34
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "4913fc70895a89bec6d56bd59c79067c7a9c45519abf336674aa8576dc9f47fc"
+    },
+    {
+      "chapter": 194,
+      "source_id": "193",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/193.html",
+      "status": "different_or_normalization",
+      "reference_length": 2819,
+      "mirror_length": 2831,
+      "length_delta": 12,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 11,
+          "mirror_position": 11,
+          "offset": 0
+        },
+        {
+          "reference_position": 623,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 1244,
+          "mirror_position": 1256,
+          "offset": 12
+        },
+        {
+          "reference_position": 1879,
+          "mirror_position": 1891,
+          "offset": 12
+        },
+        {
+          "reference_position": 2491,
+          "mirror_position": 2503,
+          "offset": 12
+        },
+        {
+          "reference_position": 2803,
+          "mirror_position": 2815,
+          "offset": 12
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "4c13df9a9b1f28b7e8e71f546a8eeb6a02467f47b2e0b034e5ae6f2bcef4dca3"
+    },
+    {
+      "chapter": 195,
+      "source_id": "194",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/194.html",
+      "status": "different_or_normalization",
+      "reference_length": 2885,
+      "mirror_length": 2885,
+      "length_delta": 0,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 20,
+          "mirror_position": 20,
+          "offset": 0
+        },
+        {
+          "reference_position": 638,
+          "mirror_position": 638,
+          "offset": 0
+        },
+        {
+          "reference_position": 1271,
+          "mirror_position": 1271,
+          "offset": 0
+        },
+        {
+          "reference_position": 1913,
+          "mirror_position": 1913,
+          "offset": 0
+        },
+        {
+          "reference_position": 2550,
+          "mirror_position": 2550,
+          "offset": 0
+        },
+        {
+          "reference_position": 2827,
+          "mirror_position": 2827,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "563d0281cdc53a4cf00fcc8c27328338906bafbff4be9f34e391e24d4cbb6a27"
+    },
+    {
+      "chapter": 196,
+      "source_id": "195",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/195.html",
+      "status": "different_or_normalization",
+      "reference_length": 2669,
+      "mirror_length": 2669,
+      "length_delta": 0,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 31,
+          "mirror_position": 31,
+          "offset": 0
+        },
+        {
+          "reference_position": 597,
+          "mirror_position": 597,
+          "offset": 0
+        },
+        {
+          "reference_position": 1179,
+          "mirror_position": 1179,
+          "offset": 0
+        },
+        {
+          "reference_position": 1859,
+          "mirror_position": 1859,
+          "offset": 0
+        },
+        {
+          "reference_position": 2374,
+          "mirror_position": 2374,
+          "offset": 0
+        },
+        {
+          "reference_position": 2630,
+          "mirror_position": 2630,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "a2b40c33bd77e4afc105d9a328d5eae8d25440f644df80377111da241fe58890"
+    },
+    {
+      "chapter": 197,
+      "source_id": "196",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/196.html",
+      "status": "different_or_normalization",
+      "reference_length": 2709,
+      "mirror_length": 2726,
+      "length_delta": 17,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 43,
+          "mirror_position": 43,
+          "offset": 0
+        },
+        {
+          "reference_position": 610,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 1203,
+          "mirror_position": 1220,
+          "offset": 17
+        },
+        {
+          "reference_position": 1736,
+          "mirror_position": 1753,
+          "offset": 17
+        },
+        {
+          "reference_position": 2438,
+          "mirror_position": 2455,
+          "offset": 17
+        },
+        {
+          "reference_position": 2662,
+          "mirror_position": 2679,
+          "offset": 17
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "84689e1a35061d903d49df22853b8504bdeffb5d7adf65bd247bb4c5f2f612bd"
+    },
+    {
+      "chapter": 198,
+      "source_id": "197",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/197.html",
+      "status": "different_or_normalization",
+      "reference_length": 2584,
+      "mirror_length": 2584,
+      "length_delta": 0,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 11,
+          "mirror_position": 11,
+          "offset": 0
+        },
+        {
+          "reference_position": 571,
+          "mirror_position": 571,
+          "offset": 0
+        },
+        {
+          "reference_position": 1144,
+          "mirror_position": 1144,
+          "offset": 0
+        },
+        {
+          "reference_position": 1712,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 2278,
+          "mirror_position": 2278,
+          "offset": 0
+        },
+        {
+          "reference_position": 2565,
+          "mirror_position": 2565,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "4333f014102322fd96f158e530391551f06b864d1fe07fdf5ef0f04bc25e73d7"
+    },
+    {
+      "chapter": 199,
+      "source_id": "198",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/198.html",
+      "status": "different_or_normalization",
+      "reference_length": 3098,
+      "mirror_length": 3111,
+      "length_delta": 13,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 662,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 1356,
+          "mirror_position": 1369,
+          "offset": 13
+        },
+        {
+          "reference_position": 2054,
+          "mirror_position": 2067,
+          "offset": 13
+        },
+        {
+          "reference_position": 2740,
+          "mirror_position": 2753,
+          "offset": 13
+        },
+        {
+          "reference_position": 3056,
+          "mirror_position": 3069,
+          "offset": 13
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "186a68299eeb4f747fb87c910b2dda86d94e0152ea9e65c4caa1c619d5221e03"
+    },
+    {
+      "chapter": 200,
+      "source_id": "199",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/199.html",
+      "status": "different_or_normalization",
+      "reference_length": 2534,
+      "mirror_length": 2540,
+      "length_delta": 6,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 23,
+          "mirror_position": 23,
+          "offset": 0
+        },
+        {
+          "reference_position": 560,
+          "mirror_position": 566,
+          "offset": 6
+        },
+        {
+          "reference_position": 1119,
+          "mirror_position": 1125,
+          "offset": 6
+        },
+        {
+          "reference_position": 1679,
+          "mirror_position": 1685,
+          "offset": 6
+        },
+        {
+          "reference_position": 2238,
+          "mirror_position": 2244,
+          "offset": 6
+        },
+        {
+          "reference_position": 2518,
+          "mirror_position": 2524,
+          "offset": 6
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "941ded8dc0080ffb7d12e62952070c52c1accd56884ab6007e443e260c69042b"
+    },
+    {
+      "chapter": 201,
+      "source_id": "200",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/200.html",
+      "status": "different_or_normalization",
+      "reference_length": 2809,
+      "mirror_length": 2823,
+      "length_delta": 14,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 616,
+          "mirror_position": 660,
+          "offset": 44
+        },
+        {
+          "reference_position": 1248,
+          "mirror_position": 1292,
+          "offset": 44
+        },
+        {
+          "reference_position": 1862,
+          "mirror_position": 1876,
+          "offset": 14
+        },
+        {
+          "reference_position": 2483,
+          "mirror_position": 2497,
+          "offset": 14
+        },
+        {
+          "reference_position": 2793,
+          "mirror_position": 2807,
+          "offset": 14
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "6e5e220f2134485740ee8579b08b5f7128cf69206b6e7b5880e162ee49fd947b"
+    },
+    {
+      "chapter": 202,
+      "source_id": "201",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/201.html",
+      "status": "different_or_normalization",
+      "reference_length": 2684,
+      "mirror_length": 2703,
+      "length_delta": 19,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 21,
+          "mirror_position": 21,
+          "offset": 0
+        },
+        {
+          "reference_position": 573,
+          "mirror_position": 592,
+          "offset": 19
+        },
+        {
+          "reference_position": 1186,
+          "mirror_position": 1205,
+          "offset": 19
+        },
+        {
+          "reference_position": 1779,
+          "mirror_position": 1798,
+          "offset": 19
+        },
+        {
+          "reference_position": 2372,
+          "mirror_position": 2391,
+          "offset": 19
+        },
+        {
+          "reference_position": 2644,
+          "mirror_position": 2663,
+          "offset": 19
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "be819996ef743c8266e9d2404b01aea65851a20ed5303926048b89e782315d88"
+    },
+    {
+      "chapter": 203,
+      "source_id": "202",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/202.html",
+      "status": "different_or_normalization",
+      "reference_length": 2497,
+      "mirror_length": 2507,
+      "length_delta": 10,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 4,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 551,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 1103,
+          "mirror_position": 1113,
+          "offset": 10
+        },
+        {
+          "reference_position": 1654,
+          "mirror_position": 1664,
+          "offset": 10
+        },
+        {
+          "reference_position": 2198,
+          "mirror_position": 2208,
+          "offset": 10
+        },
+        {
+          "reference_position": 2474,
+          "mirror_position": null,
+          "offset": null
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "6dfebd45b60e9cdaa752e66d32ba00c4ca050e8e9eb7d8903b506b9b823d423b"
+    },
+    {
+      "chapter": 204,
+      "source_id": "203",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/203.html",
+      "status": "different_or_normalization",
+      "reference_length": 2559,
+      "mirror_length": 2596,
+      "length_delta": 37,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 563,
+          "mirror_position": 600,
+          "offset": 37
+        },
+        {
+          "reference_position": 1125,
+          "mirror_position": 1162,
+          "offset": 37
+        },
+        {
+          "reference_position": 1719,
+          "mirror_position": 1756,
+          "offset": 37
+        },
+        {
+          "reference_position": 2266,
+          "mirror_position": 2303,
+          "offset": 37
+        },
+        {
+          "reference_position": 2543,
+          "mirror_position": null,
+          "offset": null
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "ff4ea62870b217979671f319dd7c8ae6baef3b1be341a9263e87d33b62cf96a7"
+    },
+    {
+      "chapter": 205,
+      "source_id": "204",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/204.html",
+      "status": "different_or_normalization",
+      "reference_length": 2514,
+      "mirror_length": 2530,
+      "length_delta": 16,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 16,
+          "mirror_position": 16,
+          "offset": 0
+        },
+        {
+          "reference_position": 555,
+          "mirror_position": 571,
+          "offset": 16
+        },
+        {
+          "reference_position": 1112,
+          "mirror_position": 1128,
+          "offset": 16
+        },
+        {
+          "reference_position": 1660,
+          "mirror_position": 1676,
+          "offset": 16
+        },
+        {
+          "reference_position": 2220,
+          "mirror_position": 2236,
+          "offset": 16
+        },
+        {
+          "reference_position": 2484,
+          "mirror_position": 2500,
+          "offset": 16
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "0a0cf63e4318336f3b02f917c5bfd9d703888d3922829577731cbd608c00fe2b"
+    },
+    {
+      "chapter": 206,
+      "source_id": "205",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/205.html",
+      "status": "different_or_normalization",
+      "reference_length": 3005,
+      "mirror_length": 3015,
+      "length_delta": 10,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 675,
+          "mirror_position": 685,
+          "offset": 10
+        },
+        {
+          "reference_position": 1328,
+          "mirror_position": 1338,
+          "offset": 10
+        },
+        {
+          "reference_position": 1995,
+          "mirror_position": 2005,
+          "offset": 10
+        },
+        {
+          "reference_position": 2657,
+          "mirror_position": 2667,
+          "offset": 10
+        },
+        {
+          "reference_position": 2989,
+          "mirror_position": 2999,
+          "offset": 10
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "2643fb3988e116f1733b66a501df7215b1c65aab08818f8a1457c5407a6b4f67"
+    },
+    {
+      "chapter": 207,
+      "source_id": "206",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/206.html",
+      "status": "different_or_normalization",
+      "reference_length": 2032,
+      "mirror_length": 2031,
+      "length_delta": -1,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 460,
+          "mirror_position": 459,
+          "offset": -1
+        },
+        {
+          "reference_position": 896,
+          "mirror_position": 895,
+          "offset": -1
+        },
+        {
+          "reference_position": 1331,
+          "mirror_position": 1330,
+          "offset": -1
+        },
+        {
+          "reference_position": 1792,
+          "mirror_position": null,
+          "offset": null
+        },
+        {
+          "reference_position": 2000,
+          "mirror_position": 1999,
+          "offset": -1
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "6b74947ee19ee39ccfff6c8e50098225c1970584b3cd476c98d4eaa6fffa4592"
+    },
+    {
+      "chapter": 245,
+      "source_id": "244",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/244.html",
+      "status": "different_or_normalization",
+      "reference_length": 1753,
+      "mirror_length": 3395,
+      "length_delta": 1642,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 386,
+          "mirror_position": 429,
+          "offset": 43
+        },
+        {
+          "reference_position": 772,
+          "mirror_position": 815,
+          "offset": 43
+        },
+        {
+          "reference_position": 1161,
+          "mirror_position": 1204,
+          "offset": 43
+        },
+        {
+          "reference_position": 1544,
+          "mirror_position": 1587,
+          "offset": 43
+        },
+        {
+          "reference_position": 1737,
+          "mirror_position": 1780,
+          "offset": 43
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "0c3c01331f623b3279e52398bfc423cf2fe48b8ff2e6be0d0eb2ea6ec909d680"
+    },
+    {
+      "chapter": 246,
+      "source_id": "245",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/245.html",
+      "status": "different_or_normalization",
+      "reference_length": 3194,
+      "mirror_length": 3192,
+      "length_delta": -2,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 41,
+          "mirror_position": 41,
+          "offset": 0
+        },
+        {
+          "reference_position": 706,
+          "mirror_position": 723,
+          "offset": 17
+        },
+        {
+          "reference_position": 1407,
+          "mirror_position": 1424,
+          "offset": 17
+        },
+        {
+          "reference_position": 2114,
+          "mirror_position": 2131,
+          "offset": 17
+        },
+        {
+          "reference_position": 2825,
+          "mirror_position": 2842,
+          "offset": 17
+        },
+        {
+          "reference_position": 3159,
+          "mirror_position": 3157,
+          "offset": -2
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "2d6715e4a15e4f385d8a68690bbfed197457058275f9db6b62c42509d9d6b857"
+    },
+    {
+      "chapter": 255,
+      "source_id": "254",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/254.html",
+      "status": "different_or_normalization",
+      "reference_length": 1809,
+      "mirror_length": 3591,
+      "length_delta": 1782,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 28,
+          "mirror_position": 28,
+          "offset": 0
+        },
+        {
+          "reference_position": 390,
+          "mirror_position": 396,
+          "offset": 6
+        },
+        {
+          "reference_position": 797,
+          "mirror_position": 803,
+          "offset": 6
+        },
+        {
+          "reference_position": 1195,
+          "mirror_position": 1201,
+          "offset": 6
+        },
+        {
+          "reference_position": 1594,
+          "mirror_position": 1600,
+          "offset": 6
+        },
+        {
+          "reference_position": 1765,
+          "mirror_position": 1771,
+          "offset": 6
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "c7a2df32ef1fcdc53840691d6f3fc63fd1a6c52eece2f78f8da691abfa9ab629"
+    },
+    {
+      "chapter": 256,
+      "source_id": "255",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/255.html",
+      "status": "different_or_normalization",
+      "reference_length": 2763,
+      "mirror_length": 2806,
+      "length_delta": 43,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 606,
+          "mirror_position": 649,
+          "offset": 43
+        },
+        {
+          "reference_position": 1221,
+          "mirror_position": 1264,
+          "offset": 43
+        },
+        {
+          "reference_position": 1831,
+          "mirror_position": 1874,
+          "offset": 43
+        },
+        {
+          "reference_position": 2463,
+          "mirror_position": 2506,
+          "offset": 43
+        },
+        {
+          "reference_position": 2747,
+          "mirror_position": 2790,
+          "offset": 43
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "36b92310772a0c8eefbb42137552c738403f15e37cb6681bece70364fba07437"
+    },
+    {
+      "chapter": 261,
+      "source_id": "260",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/260.html",
+      "status": "different_or_normalization",
+      "reference_length": 1726,
+      "mirror_length": 3243,
+      "length_delta": 1517,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 6,
+          "mirror_position": 6,
+          "offset": 0
+        },
+        {
+          "reference_position": 373,
+          "mirror_position": 416,
+          "offset": 43
+        },
+        {
+          "reference_position": 758,
+          "mirror_position": 801,
+          "offset": 43
+        },
+        {
+          "reference_position": 1140,
+          "mirror_position": 1183,
+          "offset": 43
+        },
+        {
+          "reference_position": 1520,
+          "mirror_position": 1562,
+          "offset": 42
+        },
+        {
+          "reference_position": 1624,
+          "mirror_position": 1666,
+          "offset": 42
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "d157552ce5d63878f2d673c7f1ea569fdfc668335360f228ac6d311c2a5d7ff4"
+    },
+    {
+      "chapter": 262,
+      "source_id": "261",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/261.html",
+      "status": "different_or_normalization",
+      "reference_length": 1748,
+      "mirror_length": 3371,
+      "length_delta": 1623,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 54,
+          "mirror_position": 54,
+          "offset": 0
+        },
+        {
+          "reference_position": 385,
+          "mirror_position": 385,
+          "offset": 0
+        },
+        {
+          "reference_position": 770,
+          "mirror_position": 770,
+          "offset": 0
+        },
+        {
+          "reference_position": 1165,
+          "mirror_position": 1165,
+          "offset": 0
+        },
+        {
+          "reference_position": 1540,
+          "mirror_position": 1540,
+          "offset": 0
+        },
+        {
+          "reference_position": 1732,
+          "mirror_position": 1732,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "6c3c79f15b581b6c4846ae0157742a5c28f84a06eab8e8d6745e14daf691b765"
+    },
+    {
+      "chapter": 263,
+      "source_id": "262",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/262.html",
+      "status": "different_or_normalization",
+      "reference_length": 2801,
+      "mirror_length": 2807,
+      "length_delta": 6,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 5,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 619,
+          "mirror_position": 625,
+          "offset": 6
+        },
+        {
+          "reference_position": 1243,
+          "mirror_position": 1249,
+          "offset": 6
+        },
+        {
+          "reference_position": 1860,
+          "mirror_position": 1866,
+          "offset": 6
+        },
+        {
+          "reference_position": 2460,
+          "mirror_position": 2466,
+          "offset": 6
+        },
+        {
+          "reference_position": 2785,
+          "mirror_position": null,
+          "offset": null
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "afeeec40b27163dcafe1c195bd7511247354fa577721878e8f233934ff6148cf"
+    },
+    {
+      "chapter": 268,
+      "source_id": "267",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/267.html",
+      "status": "different_or_normalization",
+      "reference_length": 1644,
+      "mirror_length": 3144,
+      "length_delta": 1500,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 369,
+          "mirror_position": 369,
+          "offset": 0
+        },
+        {
+          "reference_position": 724,
+          "mirror_position": 724,
+          "offset": 0
+        },
+        {
+          "reference_position": 1085,
+          "mirror_position": 1085,
+          "offset": 0
+        },
+        {
+          "reference_position": 1447,
+          "mirror_position": 1447,
+          "offset": 0
+        },
+        {
+          "reference_position": 1601,
+          "mirror_position": 1601,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "e843d8ede853cd49bd7cae2773bba25f4c1969378f259611932b2e040cb25d4d"
+    },
+    {
+      "chapter": 269,
+      "source_id": "268",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/268.html",
+      "status": "different_or_normalization",
+      "reference_length": 3014,
+      "mirror_length": 3030,
+      "length_delta": 16,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 666,
+          "mirror_position": 682,
+          "offset": 16
+        },
+        {
+          "reference_position": 1321,
+          "mirror_position": 1337,
+          "offset": 16
+        },
+        {
+          "reference_position": 1999,
+          "mirror_position": 2015,
+          "offset": 16
+        },
+        {
+          "reference_position": 2676,
+          "mirror_position": 2692,
+          "offset": 16
+        },
+        {
+          "reference_position": 2998,
+          "mirror_position": 3014,
+          "offset": 16
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "60d932da64740f6eee0b572cc86b8417f5fd9b83a54e8578d904fa77f040592c"
+    },
+    {
+      "chapter": 288,
+      "source_id": "287",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/287.html",
+      "status": "different_or_normalization",
+      "reference_length": 1805,
+      "mirror_length": 3454,
+      "length_delta": 1649,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 391,
+          "mirror_position": 391,
+          "offset": 0
+        },
+        {
+          "reference_position": 795,
+          "mirror_position": 795,
+          "offset": 0
+        },
+        {
+          "reference_position": 1193,
+          "mirror_position": 1193,
+          "offset": 0
+        },
+        {
+          "reference_position": 1583,
+          "mirror_position": 1583,
+          "offset": 0
+        },
+        {
+          "reference_position": 1789,
+          "mirror_position": 1789,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "295aef1b42a6323ce85501fb663c04603bcf77800451ab98dbfabf588305b2e3"
+    },
+    {
+      "chapter": 289,
+      "source_id": "288",
+      "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/288.html",
+      "status": "different_or_normalization",
+      "reference_length": 2427,
+      "mirror_length": 2427,
+      "length_delta": 0,
+      "normalized_sha256_equal": false,
+      "anchor_matches": 6,
+      "anchor_total": 6,
+      "anchors": [
+        {
+          "reference_position": 0,
+          "mirror_position": 0,
+          "offset": 0
+        },
+        {
+          "reference_position": 536,
+          "mirror_position": 536,
+          "offset": 0
+        },
+        {
+          "reference_position": 1072,
+          "mirror_position": 1072,
+          "offset": 0
+        },
+        {
+          "reference_position": 1603,
+          "mirror_position": 1603,
+          "offset": 0
+        },
+        {
+          "reference_position": 2143,
+          "mirror_position": 2143,
+          "offset": 0
+        },
+        {
+          "reference_position": 2411,
+          "mirror_position": 2411,
+          "offset": 0
+        }
+      ],
+      "hangul_count": 0,
+      "mirror_normalized_sha256": "8a0a78086cec4b65e67a297e08b45b0bd3f45bfcb45f9e2fcf01a9efe6169613"
+    }
+  ],
+  "summary": {
+    "requested": 32,
+    "compared": 32,
+    "normalized_equal": 0,
+    "all_anchors_match": 20,
+    "length_equal": 4
+  },
+  "findings": {
+    "hangul_count": 0,
+    "anchor_matches": 177,
+    "anchor_total": 192,
+    "large_positive_length_deltas": [
+      {
+        "chapter": 20,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/20.html",
+        "reference_length": 1868,
+        "mirror_length": 3785,
+        "length_delta": 1917
+      },
+      {
+        "chapter": 245,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/244.html",
+        "reference_length": 1753,
+        "mirror_length": 3395,
+        "length_delta": 1642
+      },
+      {
+        "chapter": 255,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/254.html",
+        "reference_length": 1809,
+        "mirror_length": 3591,
+        "length_delta": 1782
+      },
+      {
+        "chapter": 261,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/260.html",
+        "reference_length": 1726,
+        "mirror_length": 3243,
+        "length_delta": 1517
+      },
+      {
+        "chapter": 262,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/261.html",
+        "reference_length": 1748,
+        "mirror_length": 3371,
+        "length_delta": 1623
+      },
+      {
+        "chapter": 268,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/267.html",
+        "reference_length": 1644,
+        "mirror_length": 3144,
+        "length_delta": 1500
+      },
+      {
+        "chapter": 288,
+        "source_url": "https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/287.html",
+        "reference_length": 1805,
+        "mirror_length": 3454,
+        "length_delta": 1649
+      }
+    ],
+    "limitation": "Length and anchor evidence only; not a direct semantic comparison of the additional passages. Whole-book completeness is not established."
+  }
+}

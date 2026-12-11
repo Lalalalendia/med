@@ -129,9 +129,6 @@ def summarize(cfg, rows):
 def run(cfg, output, previous=None, min_delay=10.0):
     output.parent.mkdir(parents=True, exist_ok=True)
     done = completed_rows(cfg, previous)
-    adapter = make_adapter("ttks", cfg["book_url"])
-    session = requests.Session()
-    session.headers["User-Agent"] = USER_AGENT
     report = {"book_url": cfg["book_url"], "source_docx_sha256": cfg["source_docx_sha256"],
               "normalization": cfg["normalization"], "rows": list(done.values()),
               "status": "in_progress", "reused_receipts": len(done)}
@@ -145,6 +142,15 @@ def run(cfg, output, previous=None, min_delay=10.0):
         print(json.dumps(row, ensure_ascii=False), flush=True)
         flush()
 
+    if len(done) == len(cfg["rows"]):
+        report["status"] = "complete"
+        report["summary"] = summarize(cfg, report["rows"])
+        flush()
+        print("SUMMARY", json.dumps(report["summary"]), flush=True)
+        return 0
+    adapter = make_adapter("ttks", cfg["book_url"])
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT
     flush()
     try:
         robot = robots_for_public_source(session, "ttks", adapter.catalog_url)
