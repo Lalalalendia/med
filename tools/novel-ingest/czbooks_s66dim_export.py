@@ -55,50 +55,75 @@ def czbooks_records(delay, selected=None):
             raise ValueError(f"{n}: extraction hash mismatch")
         yield n, row["title"], row["url"], body, han
 
-def mirror_550(delay):
-    adapter = mirror.make_adapter("twkan", TWKAN)
+TTKS = "https://ttks.tw/novel/chapters/gouzaizongmenyushouxiuxian/index.html"
+
+def fetch_550_from(source, book_url, delay):
+    adapter = mirror.make_adapter(source, book_url)
     session = requests.Session()
     session.headers["User-Agent"] = mirror.USER_AGENT
-    robot = mirror.robots_for_public_source(session, "twkan", adapter.catalog_url)
+    robot = mirror.robots_for_public_source(session, source, adapter.catalog_url)
     delay = max(delay, float(robot.crawl_delay(mirror.USER_AGENT) or 0),
                 float(robot.crawl_delay("*") or 0))
     time.sleep(delay)
-    html = mirror.download_html(session, adapter.catalog_url, "twkan")
+    html = mirror.download_html(session, adapter.catalog_url, source)
     soup = BeautifulSoup(html, "html.parser")
     heading = soup.title.get_text(" ", strip=True) if soup.title else ""
-    if not audit.identity(heading) or not any(a in soup.get_text(" ", strip=True) for a in audit.AUTHORS):
-        raise ValueError("TWKan book identity mismatch")
+    if not audit.identity(heading):
+        raise ValueError(f"{source}: book title mismatch")
+    # TTKS lists the original author as anonymous on its mirror.
+    if source == "twkan" and not any(
+            a in soup.get_text(" ", strip=True) for a in audit.AUTHORS):
+        raise ValueError("TWKan: author mismatch")
     matches = [c for c in adapter.parse_catalog(html) if c.ordinal == 550]
     if len(matches) != 1:
-        raise ValueError("chapter 550 missing or ambiguous in TWKan catalog")
+        raise ValueError(f"{source}: chapter 550 missing or ambiguous in catalog")
     row = matches[0]
     if not any(t in row.title for t in (TITLE_550, TITLE_550_SIMPLIFIED)):
-        raise ValueError("unexpected chapter 550 title")
+        raise ValueError(f"{source}: unexpected chapter 550 title: {row.title}")
     url = row.url
     parts = []
-    for _ in range(mirror.MIRRORS["twkan"].max_pages):
-        mirror.validate_url(url, "twkan")
+    end_marker = False
+    for _ in range(mirror.MIRRORS[source].max_pages):
+        mirror.validate_url(url, source)
         if not robot.can_fetch(mirror.USER_AGENT, url):
-            raise ValueError("robots disallows chapter page")
+            raise ValueError(f"{source}: robots disallows chapter page")
         time.sleep(delay)
-        html = mirror.download_html(session, url, "twkan")
+        html = mirror.download_html(session, url, source)
         if not parts:
             soup = BeautifulSoup(html, "html.parser")
-            headings = ([soup.title] if soup.title else []) + soup.select("h1, h2, .chapter-title")
+            headings = ([soup.title] if soup.title else []) + soup.select(
+                "h1, h2, .chapter-title")
             names = [h.get_text(" ", strip=True) for h in headings]
-            if not any(base.number(s) == 550 and any(t in s for t in (TITLE_550, TITLE_550_SIMPLIFIED)) for s in names):
-                raise ValueError("TWKan chapter identity not confirmed on reader page")
+            if not any(base.number(s) == 550 and any(
+                    t in s for t in (TITLE_550, TITLE_550_SIMPLIFIED))
+                    for s in names):
+                raise ValueError(f"{source}: reader chapter identity not confirmed")
         part = adapter.parse_body(html)
         if not part or part in parts:
-            raise ValueError("empty or duplicate physical page")
+            raise ValueError(f"{source}: empty or duplicate physical page")
         parts.append(part)
-        next_url = mirror.next_physical_page("twkan", row.url, url, html)
+        next_url = mirror.next_physical_page(source, row.url, url, html)
         if next_url is None:
             body = "\n\n".join(parts)
-            han = validate_body(body, 550)
+            if source == "ttks":
+                # TTKS often strips CZBooks' end-of-chapter marker.
+                han = len(re.findall(r"[\u3400-\u9fff]", body))
+                if han < 1500:
+                    raise ValueError(f"TTKS: suspiciously short chapter: {han} Han")
+            else:
+                han = validate_body(body, 550)
             return 550, "第550章 " + row.title, row.url, body, han
         url = next_url
-    raise ValueError("physical page limit exceeded")
+    raise ValueError(f"{source}: physical page limit exceeded")
+
+def mirror_550(delay):
+    errors = []
+    for source, url in (("ttks", TTKS), ("twkan", TWKAN)):
+        try:
+            return fetch_550_from(source, url, delay)
+        except (ValueError, requests.RequestException, mirror.IngestError) as exc:
+            errors.append(f"{source}: {str(exc)[:180]}")
+    raise ValueError("550 unavailable from mirrors: " + "; ".join(errors))
 
 def record(n, title, url, body, han):
     text = f"=== {title} ===\n\n{body.strip()}\n"
