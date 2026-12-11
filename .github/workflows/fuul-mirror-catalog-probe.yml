@@ -52,6 +52,7 @@ jobs:
               "catalog_count": receipt["catalog_count"],
               "highest_number": max((row["ordinal"] for row in catalog), default=0),
               "catalog_gaps": receipt["catalog_gaps"],
+              "catalog_numbering": receipt["catalog_numbering"],
               "chapter_20_to_22": [row for row in catalog if 20 <= row["ordinal"] <= 22],
               "catalog_error": receipt["catalog_error"],
               "catalog_error_message": receipt["catalog_error_message"],

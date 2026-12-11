@@ -21,6 +21,10 @@ python tools/novel-ingest/source_ingest.py --source twkan \
 ```
 For a public source where collection is permitted, omit catalog-only to collect
 an authorized range. The workflow supports 101kks, 101kanshu, 69shuba, twkan, timotxt.
-Missing author chapter numbers (including possible combined chapters) remain
-explicit gaps; only a validated unique gapless complete range creates combined.txt.
+Missing author chapter numbers remain explicit gaps. A parenthesized title
+range such as (20-21章) is classified separately under catalog_numbering.
+The claim is metadata only; missing chapter content remains unverified, the
+batch is PARTIAL if it includes the missing number, and no synthetic RAW entry
+or combined.txt is created for that gap. Separate physical source IDs are
+preserved independently from author chapter numbers.
 This change does not establish semantic story continuity or repair obfuscated text.
