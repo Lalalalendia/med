@@ -1,0 +1,36 @@
+name: CZBooks s66dim recovery census
+on:
+  pull_request:
+    paths:
+      - 'tools/novel-ingest/czbooks_s66dim_audit.py'
+      - '.github/workflows/czbooks-s66dim-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+      - run: python tools/novel-ingest/czbooks_s66dim_audit.py --selftest
+      - run: python tools/novel-ingest/czbooks_s66dim_audit.py --delay 3 --out out/s66dim
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f out/s66dim/summary.md ]; then
+            cat out/s66dim/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s66dim-recovery-census
+          path: out/s66dim/
+          if-no-files-found: warn
+          retention-days: 7
