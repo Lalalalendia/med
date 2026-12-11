@@ -137,3 +137,52 @@ def next_physical_page(source: str, first_url: str, current_url: str, html: str)
                 and url != current_url):
             return url
     raise ValueError("Unverified or repeated physical continuation URL")
+
+
+# Explicit parenthesized author label only; never infer a merged chapter from a
+# missing URL, adjacent IDs, body length, or a reference to another chapter.
+MERGED_TITLE_RANGE = re.compile(
+    r"[（(]\s*(?:第\s*)?([0-9]{1,6})\s*章?\s*[-–—至~～]\s*"
+    r"(?:第\s*)?([0-9]{1,6})\s*章\s*[）)]\s*$"
+)
+
+
+def analyze_catalog_ranges(entries: list[dict], gaps: list[int]) -> dict:
+    """Distinguish a title's range claim from independently observed chapters.
+
+    This is TOC evidence only. A matching title does not prove that the claimed
+    chapters' text is complete, and never creates another RAW entry.
+    """
+    present = {row["ordinal"] for row in entries}
+    claims = []
+    owners: dict[int, list[int]] = {}
+    for row in entries:
+        match = MERGED_TITLE_RANGE.search(row["title"])
+        if not match:
+            continue
+        start, end = map(int, match.groups())
+        if start != row["ordinal"] or not 1 <= end - start <= 20 or end > 100000:
+            continue
+        missing = [n for n in range(start + 1, end + 1) if n not in present]
+        conflicts = [n for n in range(start + 1, end + 1) if n in present]
+        claims.append({
+            "start": start, "end": end, "source_id": row["source_id"],
+            "source_url": row["url"], "title": row["title"],
+            "unverified_ordinals": missing, "conflicting_ordinals": conflicts,
+            "body_verified": False,
+        })
+        for number in missing:
+            owners.setdefault(number, []).append(start)
+    ambiguous = {n for n, starts in owners.items() if len(starts) != 1}
+    for claim in claims:
+        overlaps = sorted(set(claim["unverified_ordinals"]) & ambiguous)
+        claim["conflicting_ordinals"] = sorted(set(claim["conflicting_ordinals"]) | set(overlaps))
+    explained = {
+        n for claim in claims if not claim["conflicting_ordinals"]
+        for n in claim["unverified_ordinals"]
+    }
+    return {
+        "merged_title_claims": claims,
+        "gaps_with_merge_claim": sorted(set(gaps) & explained),
+        "unexplained_gaps": sorted(set(gaps) - explained),
+    }

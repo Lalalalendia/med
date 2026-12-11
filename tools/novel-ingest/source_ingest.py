@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 
 from fuul_mirrors import (MIRRORS, book_id as mirror_book_id, chapter_id as mirror_chapter_id,
                           catalog_url as mirror_catalog_url, extract_mirror_body,
-                          next_physical_page, without_query)
+                          next_physical_page, without_query, analyze_catalog_ranges)
 
 HOSTS = {
     "royalroad": frozenset({"www.royalroad.com", "royalroad.com"}),
@@ -512,8 +512,17 @@ def run_ingest(
     lookup = {item.ordinal: item for item in catalog}
     numbers = set(lookup)
     missing_in_catalog = [n for n in range(1, max(numbers) + 1) if n not in numbers] if numbers else []
+    catalog_ranges = analyze_catalog_ranges(
+        [asdict(item) for item in catalog], missing_in_catalog
+    ) if source in MIRRORS else None
     if catalog and not catalog_only and source in MIRRORS:
         rows = collect_mirror_range(adapter, session, robot, lookup, start, end, out_dir, delay, min_chars)
+        # No successful receipt or RAW file is created for a title-only claim.
+        claimed_gaps = set(catalog_ranges["gaps_with_merge_claim"])
+        for row in rows:
+            if row["status"] == "missing_from_catalog" and row["ordinal"] in claimed_gaps:
+                row.update(status="merged_title_unverified",
+                           error="Author title claims a combined chapter; content completeness unverified")
     elif catalog and not catalog_only:
         for ordinal in range(start, end + 1):
             chapter = lookup.get(ordinal)
@@ -578,6 +587,8 @@ def run_ingest(
         "status": status, "ok_count": len(successful),
         "failed_count": len(failures), "chapters": rows,
     }
+    if catalog_ranges is not None:
+        manifest["catalog_numbering"] = catalog_ranges
     # Handoff is a receipt, NOT a Notion sync or a translation completion claim.
     handoff = {
         "schema_version": 1, "book_key": book_key,
@@ -606,6 +617,11 @@ def run_ingest(
         f"- Status: **{status}**", f"- Verified RAW: {len(successful)}/{len(rows) if rows else end - start + 1}",
         "- Notion synchronization: **NOT PERFORMED**", "",
     ]
+    if catalog_ranges is not None:
+        lines.extend([
+            f"- Gaps claimed by merged titles (text unverified): {catalog_ranges['gaps_with_merge_claim']}",
+            f"- Unexplained catalog gaps: {catalog_ranges['unexplained_gaps']}",
+        ])
     if error:
         lines.append(f"- Catalog error: {catalog_error}: {error}")
     if failures:
