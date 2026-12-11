@@ -43,9 +43,9 @@ def prepare_czbooks(delay):
         raise ValueError(f"missing or ambiguous CZBooks numbers: {bad}")
     return client, items
 
-def czbooks_records(delay):
+def czbooks_records(delay, selected=None):
     client, items = prepare_czbooks(delay)
-    for n in CZ_NUMBERS:
+    for n in (sorted(selected) if selected is not None else CZ_NUMBERS):
         row = items[n][0]
         raw = client.get(row["url"])
         meta = audit.chapter(raw, n)
@@ -149,6 +149,9 @@ def archive(rows, expected, out, stem):
 def selftest():
     from tempfile import TemporaryDirectory
     assert len(CZ_NUMBERS) == 301 and 550 not in CZ_NUMBERS
+    assert len(set(CZ_NUMBERS) & set(range(538, 733))) == 4
+    assert len(set(CZ_NUMBERS) & set(range(733, 808))) == 75
+    assert len(set(CZ_NUMBERS) & set(range(958, 1030))) == 72
     good = "這是測試內容。" * 250 + "（本章完）"
     han = validate_body(good, 550)
     with TemporaryDirectory() as d:
@@ -172,12 +175,14 @@ def main():
     p.add_argument("--mode", choices=("probe-550", "export-czbooks", "export-550"))
     p.add_argument("--rights-confirmed", action="store_true")
     p.add_argument("--delay", type=float, default=3)
+    p.add_argument("--start", type=int, default=1)
+    p.add_argument("--end", type=int, default=1029)
     p.add_argument("--out", type=Path, default=Path("out/s66dim-export"))
     a = p.parse_args()
     if a.selftest:
         selftest()
         return 0
-    if not a.mode or not 3 <= a.delay <= 120:
+    if not a.mode or not 3 <= a.delay <= 120 or not 1 <= a.start <= a.end <= 1029:
         p.error("valid mode and delay of 3-120 seconds required")
     if a.mode.startswith("export-") and not a.rights_confirmed:
         p.error("permission to reproduce and share these chapters is required")
@@ -191,7 +196,11 @@ def main():
                 ensure_ascii=False, indent=2), encoding="utf-8")
             print("PROBE_550_PASS", han, url, flush=True)
         elif a.mode == "export-czbooks":
-            archive(czbooks_records(a.delay), set(CZ_NUMBERS), a.out, "s66dim-301-chapters-cn")
+            selected = set(CZ_NUMBERS) & set(range(a.start, a.end + 1))
+            if not selected:
+                raise ValueError("selected range contains no required chapters")
+            stem = f"s66dim-{min(selected):04d}-{max(selected):04d}-{len(selected)}-cn"
+            archive(czbooks_records(a.delay, selected), selected, a.out, stem)
         else:
             archive([mirror_550(a.delay)], {550}, a.out, "s66dim-0550-cn")
     except (ValueError, OSError, requests.RequestException, mirror.IngestError) as exc:
