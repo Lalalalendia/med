@@ -1,0 +1,139 @@
+"""Public mirror contracts adapted from FUUL main e7f900f1.
+
+Only deterministic URL/DOM rules are transferred here. No browser evasion,
+challenge solving, credentials, or cross-host redirects.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+from bs4 import BeautifulSoup
+
+
+@dataclass(frozen=True)
+class MirrorProfile:
+    host: str
+    catalog_path: str
+    chapter_path: str
+    catalog_selectors: tuple[str, ...]
+    content_selectors: tuple[str, ...]
+    max_pages: int = 1
+    min_delay: float = 0.8
+
+
+AJAX_PATH = "/ajax_novels/chapterlist/{id}.html"
+TXT_PATH = r"/txt/(?P<book>\d+)/(?P<chapter>\d+)(?:\.html?)?/?"
+MIRRORS = {
+    "101kks": MirrorProfile("101kks.com", AJAX_PATH, TXT_PATH,
+                           ("a[href*='/txt/']",), ("#txtcontent",)),
+    "101kanshu": MirrorProfile("101kanshu.com", AJAX_PATH, TXT_PATH,
+                              ("li a[href*='/txt/']", "a[href*='/txt/']"), ("#txtcontent",)),
+    "twkan": MirrorProfile("twkan.com", AJAX_PATH, TXT_PATH,
+                         ("ul li a[href*='/txt/']", "li a[href*='/txt/']"),
+                         ("#txtcontent0", "#txtcontent", ".txtnav")),
+    "69shuba": MirrorProfile("69shuba.com", "/book/{id}/", TXT_PATH,
+                           ("li[data-num] a", "div.qustime ul li a", ".tabsnav .qustime ul li a"),
+                           (".txtnav", "#txtcontent"), max_pages=2),
+    "timotxt": MirrorProfile("timotxt.com", "/{id}/dir",
+                            r"/(?P<book>\d+)/(?P<chapter>\d+)\.html/?",
+                            (".all.flex a[href]", ".all a[href]", ".chaplist a[href]",
+                             "a[href$='.html']"), (".chapter-content",), min_delay=1.65),
+}
+
+REMOVE_CSS = (
+    "script,style,noscript,template,iframe,nav,header,footer,form,button,"
+    ".ads,.ad,.advert,.advertisement,#ad,#ads,.banner,.adsbygoogle,"
+    ".hide720.txtinfo,.chase-book-btn,.chapter-nav,.author-note,.chapter-comments"
+)
+NAV_LABELS = frozenset({
+    "上一章", "下一章", "上一页", "下一页", "上一頁", "下一頁",
+    "目录", "目錄", "返回目录", "返回目錄", "加入书签", "加入書籤",
+    "收藏本章", "回到顶部", "回到頂部",
+})
+CONTINUATION_LABELS = frozenset({"下一页", "下一頁", "下页", "下頁", "next page"})
+PROMO = re.compile(
+    r"^(?:请|請).{0,18}(?:收藏|记住|記住|牢记|牢記).{0,24}"
+    r"(?:本站|本网站|本網站|网址|網址|域名|书签|書籤).{0,100}$"
+)
+CONTINUATION_NOTICE = re.compile(r"(?:本章未完|本章未完結|本章未完结).{0,80}(?:下一页|下一頁|继续阅读|繼續閱讀)")
+URL_ONLY = re.compile(r"^(?:https?://|www\.)\S+$", re.I)
+
+
+def catalog_url(source: str, book_url: str, book_id: str) -> str:
+    return urljoin(book_url, MIRRORS[source].catalog_path.format(id=book_id))
+
+
+def book_id(source: str, path: str) -> str | None:
+    pattern = (r"/(\d+)(?:/dir)?/?" if source == "timotxt"
+               else r"/book/(\d+)(?:\.html?|/index\.html|/)?")
+    match = re.fullmatch(pattern, path)
+    return match.group(1) if match else None
+
+
+def chapter_id(source: str, path: str, expected_book: str) -> str | None:
+    match = re.fullmatch(MIRRORS[source].chapter_path, path)
+    if not match or match.group("book") != expected_book:
+        return None
+    return match.group("chapter")
+
+
+def without_query(url: str) -> str:
+    p = urlsplit(url)
+    return urlunsplit((p.scheme, p.netloc, p.path, "", ""))
+
+
+def extract_mirror_body(source: str, html: str) -> str | None:
+    soup = BeautifulSoup(html, "html.parser")
+    for selector in MIRRORS[source].content_selectors:
+        node = soup.select_one(selector)
+        if node is None:
+            continue
+        for child in list(node.select(REMOVE_CSS + ",h1")):
+            if child.parent is not None:
+                child.decompose()
+        for br in node.find_all("br"):
+            br.replace_with("\n")
+        lines = []
+        for raw in node.get_text("\n", strip=True).splitlines():
+            line = raw.strip()
+            if line in NAV_LABELS or URL_ONLY.fullmatch(line) or PROMO.fullmatch(line):
+                continue
+            if CONTINUATION_NOTICE.fullmatch(line):
+                continue
+            lines.append(line)
+        return "\n".join(lines).strip()
+    return None
+
+
+def next_physical_page(source: str, first_url: str, current_url: str, html: str) -> str | None:
+    """Never use a next-chapter link as a continuation of a logical chapter.
+
+    An advertised but unverified continuation fails closed rather than silently
+    producing a truncated chapter. 69shuba supports exactly the same chapter ID
+    with a numeric physical-page suffix (for example 123_2.htm).
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    notices = bool(CONTINUATION_NOTICE.search(soup.get_text(" ", strip=True)))
+    links = []
+    for anchor in soup.select("a[href]"):
+        label = " ".join(anchor.stripped_strings).strip().lower()
+        if label in CONTINUATION_LABELS:
+            links.append(urljoin(current_url, str(anchor["href"])))
+    if not links:
+        if notices:
+            raise ValueError("Continuation advertised but next-page URL absent")
+        return None
+    first = urlsplit(first_url)
+    if MIRRORS[source].max_pages <= 1:
+        raise ValueError("Unexpected physical continuation for single-page profile")
+    stem = re.sub(r"\.html?$", "", first.path.rstrip("/"))
+    expected = re.compile(re.escape(stem) + r"_2(?:\.html?)?/?$")
+    for url in links:
+        p = urlsplit(url)
+        if (p.scheme == "https" and p.netloc == first.netloc
+                and expected.fullmatch(p.path) and not p.query and not p.fragment
+                and url != current_url):
+            return url
+    raise ValueError("Unverified or repeated physical continuation URL")
