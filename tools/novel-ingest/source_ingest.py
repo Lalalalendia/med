@@ -20,10 +20,15 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
+from fuul_mirrors import (MIRRORS, book_id as mirror_book_id, chapter_id as mirror_chapter_id,
+                          catalog_url as mirror_catalog_url, extract_mirror_body,
+                          next_physical_page, without_query)
+
 HOSTS = {
     "royalroad": frozenset({"www.royalroad.com", "royalroad.com"}),
     "webnovel": frozenset({"www.webnovel.com", "webnovel.com"}),
     "uukanshu": frozenset({"uukanshu.cc"}),
+    **{key: frozenset({profile.host, "www." + profile.host}) for key, profile in MIRRORS.items()},
 }
 USER_AGENT = "NovelSourceIngest/1.0 (public chapter pages; no authentication)"
 NUMBERED_TITLE = re.compile(r"^\s*(?:chapter\s*)?(\d{1,5})\s*(?:[-:.\u2013\u2014]\s*|\s+)(\S.*?)\s*$", re.I)
@@ -56,6 +61,11 @@ def validate_url(url: str, source: str) -> str:
 
 def source_book_id(url: str, source: str) -> str:
     p = urlsplit(validate_url(url, source))
+    if source in MIRRORS:
+        result = mirror_book_id(source, p.path)
+        if result is None:
+            raise ValueError(f"Not a {source} book URL: {url}")
+        return result
     if source == "royalroad":
         match = re.match(r"^/fiction/(\d+)(?:/|$)", p.path)
     elif source == "uukanshu":
@@ -69,6 +79,8 @@ def source_book_id(url: str, source: str) -> str:
 
 def chapter_identity(url: str, source: str, expected_book_id: str) -> str | None:
     p = urlsplit(validate_url(url, source))
+    if source in MIRRORS:
+        return mirror_chapter_id(source, p.path, expected_book_id)
     if source == "royalroad":
         m = re.match(r"^/fiction/(\d+)/(?:[^/]+/)?chapter/(\d+)(?:/|$)", p.path)
     elif source == "uukanshu":
@@ -223,10 +235,11 @@ def parse_chinese_chapter_number(value: str) -> int | None:
 
 def robots_for_public_source(session: requests.Session, source: str, url: str) -> RobotFileParser | None:
     """Fail closed if the new Chinese source disallows automated fetching."""
-    if source != "uukanshu":
+    if source != "uukanshu" and source not in MIRRORS:
         return None
+    robots_url = urljoin(validate_url(url, source), "/robots.txt")
     try:
-        response = session.get("https://uukanshu.cc/robots.txt", timeout=20, allow_redirects=False)
+        response = session.get(robots_url, timeout=20, allow_redirects=False)
     except requests.RequestException as exc:
         raise IngestError("blocked", f"robots.txt unavailable: {type(exc).__name__}") from exc
     robot = RobotFileParser()
@@ -285,9 +298,62 @@ class UUKanshuAdapter(PublicHtmlAdapter):
         return body
 
 
+class ChinaMirrorAdapter(PublicHtmlAdapter):
+    """FUUL-derived TOC and chapter profiles, with MED's strict URL boundary."""
+
+    @property
+    def catalog_url(self) -> str:
+        return mirror_catalog_url(self.source, self.book_url, self.book_id)
+
+    def parse_catalog(self, html: str) -> list[Chapter]:
+        soup = BeautifulSoup(html, "html.parser")
+        found: dict[int, Chapter] = {}
+        ids: dict[str, int] = {}
+        for selector in MIRRORS[self.source].catalog_selectors:
+            for link in soup.select(selector):
+                url = without_query(urljoin(self.catalog_url, str(link.get("href") or "")))
+                try:
+                    source_id = chapter_identity(url, self.source, self.book_id)
+                except ValueError:
+                    continue
+                label = " ".join(link.stripped_strings).strip()
+                match = CHINESE_CHAPTER_TITLE.match(label)
+                if not source_id or not match:
+                    continue
+                number = parse_chinese_chapter_number(match.group(1))
+                if number is None or not 1 <= number <= 100000:
+                    continue
+                title = match.group(2).strip() or f"第{number}章"
+                prior = found.get(number)
+                if ((prior and prior.source_id != source_id)
+                        or (source_id in ids and ids[source_id] != number)):
+                    raise IngestError("catalog_conflict", f"Conflicting chapter identity: {number}")
+                found[number] = Chapter(number, title, url, source_id)
+                ids[source_id] = number
+            if found:
+                break
+        if not found and any(marker in soup.get_text(" ", strip=True).lower()
+                             for marker in BLOCK_PATTERNS):
+            raise IngestError("blocked", "Catalog access restricted")
+        return [found[n] for n in sorted(found)]
+
+    def parse_body(self, html: str) -> str:
+        body = extract_mirror_body(self.source, html)
+        if body is None or not body.strip():
+            visible = BeautifulSoup(html, "html.parser").get_text(" ", strip=True).lower()
+            if any(marker in visible for marker in BLOCK_PATTERNS):
+                raise IngestError("blocked", "Chapter access restricted")
+            raise IngestError("missing_body", "No non-empty recognised chapter body")
+        if any(marker in body.lower() for marker in BLOCK_PATTERNS):
+            raise IngestError("blocked", "Chapter access restricted")
+        return normalize_body(body)
+
+
 def make_adapter(source: str, book_url: str) -> PublicHtmlAdapter:
     classes = {"royalroad": RoyalRoadAdapter, "webnovel": WebNovelAdapter,
                "uukanshu": UUKanshuAdapter}
+    if source in MIRRORS:
+        return ChinaMirrorAdapter(source, book_url)
     if source not in classes:
         raise ValueError(f"Unknown source: {source}")
     return classes[source](source, book_url)
@@ -302,15 +368,102 @@ def download_html(session: requests.Session, url: str, source: str) -> str:
     # Never follow a redirect to login, another domain, or an anti-bot gate.
     if 300 <= response.status_code < 400:
         raise IngestError("blocked", f"HTTP redirect {response.status_code} (not followed)")
+    if source in MIRRORS and response.status_code == 429:
+        raise IngestError("rate_limited", "HTTP 429; stop this run and respect Retry-After: "
+                          + str(response.headers.get("Retry-After", "unspecified")))
+    if source in MIRRORS and response.status_code in (500, 502, 503, 504):
+        raise IngestError("transient_http", f"HTTP {response.status_code}")
     if response.status_code in (401, 402, 403, 429, 451):
         raise IngestError("blocked", f"HTTP {response.status_code}")
     if response.status_code != 200:
         raise IngestError("http_error", f"HTTP {response.status_code}")
     if "html" not in response.headers.get("content-type", "").lower():
         raise IngestError("invalid_response", "Expected HTML response")
-    if source == "uukanshu" and hasattr(response, "apparent_encoding"):
+    if (source == "uukanshu" or source in MIRRORS) and hasattr(response, "apparent_encoding"):
         response.encoding = response.apparent_encoding or response.encoding or "utf-8"
     return response.text
+
+
+def fetch_mirror_chapter(adapter, session, robot, chapter, delay):
+    """Collect verified physical pages without crossing the chapter boundary."""
+    current_url = chapter.url
+    parts = []
+    for _ in range(MIRRORS[adapter.source].max_pages):
+        validate_url(current_url, adapter.source)
+        if not robot.can_fetch(USER_AGENT, current_url):
+            raise IngestError("blocked", "robots.txt disallows chapter page")
+        time.sleep(delay)
+        html = download_html(session, current_url, adapter.source)
+        body = adapter.parse_body(html)
+        if body in parts:
+            raise IngestError("duplicate_page", "Repeated physical page")
+        parts.append(body)
+        try:
+            next_url = next_physical_page(adapter.source, chapter.url, current_url, html)
+        except ValueError as exc:
+            raise IngestError("incomplete_pagination", str(exc)) from exc
+        if next_url is None:
+            return "\n\n".join(parts)
+        current_url = next_url
+    raise IngestError("incomplete_pagination", "Physical-page limit reached")
+
+
+def collect_mirror_range(adapter, session, robot, lookup, start, end, out_dir, delay, min_chars):
+    """FUUL pending-only passes, bounded for CI; keep explicit receipts for gaps.
+
+    Retry transient network/5xx failures only. Do not retry access denials or
+    switch transports to get past them. A 429 stops further domain requests.
+    """
+    rows = {}
+    pending = []
+    for number in range(start, end + 1):
+        chapter = lookup.get(number)
+        if chapter is None:
+            rows[number] = {"ordinal": number, "status": "missing_from_catalog"}
+        else:
+            rows[number] = {**asdict(chapter), "attempts": 0, "status": "pending"}
+            pending.append(number)
+    stopped = False
+    for pass_no in range(3):
+        if not pending or stopped:
+            break
+        remaining = []
+        dynamic = 0.0
+        for number in pending:
+            row = rows[number]
+            if stopped:
+                if row["status"] == "pending":
+                    row.update(status="deferred", error="Domain access restricted in this run")
+                continue
+            row["attempts"] += 1
+            try:
+                body = fetch_mirror_chapter(adapter, session, robot, lookup[number],
+                                            delay + pass_no * 1.0 + dynamic)
+                chars = len(re.sub(r"\s+", "", body))
+                if chars < min_chars:
+                    raise IngestError("too_short", f"Only {chars} non-whitespace chars")
+                if re.search(r"[\uac00-\ud7af]", body):
+                    raise IngestError("suspect_encoding", "Hangul detected in Chinese source; review required")
+                raw_file = f"raw/{number:04d}.txt"
+                raw = (body + "\n").encode("utf-8")
+                (out_dir / raw_file).write_bytes(raw)
+                row.pop("error", None)
+                row.update(status="ok", chars=chars, sha256=hashlib.sha256(raw).hexdigest(),
+                           raw_file=raw_file)
+                dynamic = max(0.0, dynamic - 1.0)
+            except IngestError as exc:
+                row.update(status=exc.status, error=str(exc))
+                if exc.status in ("network_error", "transient_http"):
+                    remaining.append(number)
+                    dynamic = min(12.0, dynamic + 1.0)
+                if exc.status in ("rate_limited", "blocked"):
+                    stopped = True
+            except OSError as exc:
+                row.update(status="write_error", error=str(exc))
+        pending = remaining
+        if pending and not stopped and pass_no < 2:
+            time.sleep(3)
+    return [rows[n] for n in range(start, end + 1)]
 
 
 def run_ingest(
@@ -319,7 +472,7 @@ def run_ingest(
     book_key: str = "untitled", rulate_url: str = "", notion_book_url: str = "",
     session: requests.Session | None = None,
 ) -> dict:
-    range_limit = 200 if source == "uukanshu" else 30
+    range_limit = 200 if source == "uukanshu" or source in MIRRORS else 30
     if start < 1 or end < start or end - start + 1 > range_limit:
         raise ValueError(f"Invalid range (1..{range_limit} chapters per run)")
     if delay < 0.5 or min_chars < 100:
@@ -341,8 +494,12 @@ def run_ingest(
 
     robot = None
     try:
-        robot = robots_for_public_source(session, source, adapter.book_url)
-        html = download_html(session, adapter.book_url, source)
+        catalog_target = adapter.catalog_url if isinstance(adapter, ChinaMirrorAdapter) else adapter.book_url
+        robot = robots_for_public_source(session, source, catalog_target)
+        if source in MIRRORS:
+            delay = max(delay, MIRRORS[source].min_delay, float(robot.crawl_delay(USER_AGENT) or 0))
+            time.sleep(delay)
+        html = download_html(session, catalog_target, source)
         catalog = adapter.parse_catalog(html)
         if not catalog:
             raise IngestError("catalog_missing", "No numbered same-book chapter links")
@@ -355,7 +512,9 @@ def run_ingest(
     lookup = {item.ordinal: item for item in catalog}
     numbers = set(lookup)
     missing_in_catalog = [n for n in range(1, max(numbers) + 1) if n not in numbers] if numbers else []
-    if catalog and not catalog_only:
+    if catalog and not catalog_only and source in MIRRORS:
+        rows = collect_mirror_range(adapter, session, robot, lookup, start, end, out_dir, delay, min_chars)
+    elif catalog and not catalog_only:
         for ordinal in range(start, end + 1):
             chapter = lookup.get(ordinal)
             if not chapter:
@@ -385,7 +544,7 @@ def run_ingest(
 
     # Preserve the established RoyalRoad/WebNovel batch semantics:
     # Chinese full-book export adds a stricter exact-duplicate gate only there.
-    if source == "uukanshu":
+    if source == "uukanshu" or source in MIRRORS:
         known_hashes: dict[str, int] = {}
         for row in rows:
             if row.get("status") != "ok":
@@ -400,7 +559,7 @@ def run_ingest(
     successful = [row for row in rows if row["status"] == "ok"]
     failures = [row for row in rows if row["status"] != "ok"]
     if catalog_error:
-        status = "BLOCKED" if catalog_error == "blocked" else "CATALOG_ERROR"
+        status = "BLOCKED" if catalog_error in ("blocked", "rate_limited") else "CATALOG_ERROR"
     elif catalog_only:
         status = "CATALOG_ONLY"
     elif failures:
@@ -424,7 +583,7 @@ def run_ingest(
         "schema_version": 1, "book_key": book_key,
         "notion_book_url": notion_book_url or None,
         "rulate_url": rulate_url or None,
-        "source_language": "zh" if source == "uukanshu" else "en",
+        "source_language": "zh" if source == "uukanshu" or source in MIRRORS else "en",
         "source": source, "source_book_url": adapter.book_url,
         "ingest_status": status, "notion_sync": "not_performed",
         "ready_for_review": status == "PASS",
@@ -455,7 +614,7 @@ def run_ingest(
         ]
     (out_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # A combined TXT is created only for a complete, unique, gapless corpus.
-    if (source == "uukanshu" and status == "PASS" and not missing_in_catalog
+    if ((source == "uukanshu" or source in MIRRORS) and status == "PASS" and not missing_in_catalog
             and start == 1 and end == len(catalog)):
         pieces = []
         for row in sorted(successful, key=lambda x: x["ordinal"]):

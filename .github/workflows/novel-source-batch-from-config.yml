@@ -7,6 +7,8 @@ on:
       - '.github/workflows/novel-source-batch-from-config.yml'
       - 'tools/novel-ingest/source_ingest.py'
       - 'tools/novel-ingest/test_source_ingest.py'
+      - 'tools/novel-ingest/fuul_mirrors.py'
+      - 'tools/novel-ingest/test_fuul_mirrors.py'
   workflow_dispatch:
 
 permissions:
@@ -24,7 +26,9 @@ jobs:
       - name: Install fetch dependencies
         run: python -m pip install --disable-pip-version-check requests beautifulsoup4
       - name: Regression tests
-        run: python -m unittest discover -s tools/novel-ingest -p test_source_ingest.py -v
+        run: |
+          python -m unittest discover -s tools/novel-ingest -p test_source_ingest.py -v
+          python -m unittest discover -s tools/novel-ingest -p test_fuul_mirrors.py -v
       - name: Fetch public numbered story chapter batch
         id: ingest
         run: |
