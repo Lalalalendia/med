@@ -5,6 +5,7 @@ on:
       - '.github/workflows/scp-ttks-signature-audit.yml'
       - 'tools/novel-ingest/scp_ttks_signature_audit.py'
       - 'tools/novel-ingest/scp_timotxt_reference.json'
+      - 'tools/novel-ingest/scp_ttks_first_pass.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,19 +13,32 @@ concurrency:
   group: scp-ttks-signature-audit
   cancel-in-progress: false
 jobs:
-  compare:
+  regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install requests beautifulsoup4
-      - name: Validate baseline and comparison
-        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --self-test
-      - name: Compare selected public chapter signatures
-        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --output out/scp-ttks-audit/report.json
+      - name: Validate baseline and recorded comparison
+        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --previous tools/novel-ingest/scp_ttks_first_pass.json --self-test
+  compare:
+    # Live access is manual only, after the source rate limit has cleared.
+    # PR validation does not make additional requests to the source.
+    if: github.event_name == 'workflow_dispatch'
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4
+      - name: Resume missing comparison receipts
+        run: python tools/novel-ingest/scp_ttks_signature_audit.py --reference tools/novel-ingest/scp_timotxt_reference.json --previous tools/novel-ingest/scp_ttks_first_pass.json --delay 10 --output out/scp-ttks-audit/report.json
       - name: Upload only numerical comparison report
         if: always()
         uses: actions/upload-artifact@v4

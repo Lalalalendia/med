@@ -84,15 +84,60 @@ def self_test(cfg):
         assert all(re.fullmatch(r"[a-f0-9]{16}", a["hash64"]) for a in r["anchors"])
 
 
-def run(cfg, output):
+def completed_rows(cfg, previous):
+    """Reuse only well-formed successful receipts for this exact reference."""
+    if previous is None:
+        return {}
+    for key in ("book_url", "source_docx_sha256", "normalization"):
+        if previous.get(key) != cfg[key]:
+            raise ValueError(f"Checkpoint identity mismatch: {key}")
+    refs = {r["chapter"]: r for r in cfg["rows"]}
+    done = {}
+    seen = set()
+    for row in previous["rows"]:
+        chapter = row["chapter"]
+        if chapter in seen or chapter not in refs:
+            raise ValueError(f"Invalid checkpoint chapter: {chapter}")
+        seen.add(chapter)
+        if "anchor_matches" not in row:
+            continue
+        ref = refs[chapter]
+        anchors = row.get("anchors", [])
+        if (row.get("reference_length") != ref["length"]
+                or row.get("anchor_total") != len(ref["anchors"])
+                or len(anchors) != len(ref["anchors"])
+                or [a["reference_position"] for a in anchors] !=
+                   [a["position"] for a in ref["anchors"]]
+                or row["anchor_matches"] != sum(a["mirror_position"] is not None for a in anchors)
+                or row.get("length_delta") != row.get("mirror_length", 0) - ref["length"]
+                or not re.fullmatch(r"[a-f0-9]{64}", row.get("mirror_normalized_sha256", ""))):
+            raise ValueError(f"Invalid completed receipt: {chapter}")
+        done[chapter] = row
+    return done
+
+
+def summarize(cfg, rows):
+    compared = [r for r in rows if "anchor_matches" in r]
+    return {
+        "requested": len(cfg["rows"]), "compared": len(compared),
+        "normalized_equal": sum(r["normalized_sha256_equal"] for r in compared),
+        "all_anchors_match": sum(r["anchor_matches"] == r["anchor_total"] for r in compared),
+        "length_equal": sum(r["length_delta"] == 0 for r in compared),
+    }
+
+
+def run(cfg, output, previous=None, min_delay=10.0):
     output.parent.mkdir(parents=True, exist_ok=True)
+    done = completed_rows(cfg, previous)
     adapter = make_adapter("ttks", cfg["book_url"])
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
     report = {"book_url": cfg["book_url"], "source_docx_sha256": cfg["source_docx_sha256"],
-              "normalization": cfg["normalization"], "rows": [], "status": "in_progress"}
+              "normalization": cfg["normalization"], "rows": list(done.values()),
+              "status": "in_progress", "reused_receipts": len(done)}
 
     def flush():
+        report["rows"].sort(key=lambda row: row["chapter"])
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     def record(row):
@@ -103,7 +148,7 @@ def run(cfg, output):
     flush()
     try:
         robot = robots_for_public_source(session, "ttks", adapter.catalog_url)
-        delay = max(3.0, float(robot.crawl_delay(USER_AGENT) or 0))
+        delay = max(min_delay, float(robot.crawl_delay(USER_AGENT) or 0))
         time.sleep(delay)
         catalog = adapter.parse_catalog(download_html(session, adapter.catalog_url, "ttks"))
         lookup = {row.ordinal: row for row in catalog}
@@ -119,6 +164,8 @@ def run(cfg, output):
     stopped = False
     for ref in cfg["rows"]:
         number = ref["chapter"]
+        if number in done:
+            continue
         row = {"chapter": number}
         if stopped:
             record(dict(row, status="not_requested_after_block"))
@@ -137,14 +184,8 @@ def run(cfg, output):
             record(dict(row, status=e.status, error=str(e)))
             if e.status in {"blocked", "rate_limited"}:
                 stopped = True
-    compared = [r for r in report["rows"] if "anchor_matches" in r]
-    report["status"] = "complete" if len(compared) == len(cfg["rows"]) else "partial"
-    report["summary"] = {
-        "requested": len(cfg["rows"]), "compared": len(compared),
-        "normalized_equal": sum(r["normalized_sha256_equal"] for r in compared),
-        "all_anchors_match": sum(r["anchor_matches"] == r["anchor_total"] for r in compared),
-        "length_equal": sum(r["length_delta"] == 0 for r in compared),
-    }
+    report["summary"] = summarize(cfg, report["rows"])
+    report["status"] = "complete" if report["summary"]["compared"] == len(cfg["rows"]) else "partial"
     flush()
     print("SUMMARY", json.dumps(report["summary"]), flush=True)
     return 0 if report["status"] == "complete" else 2
@@ -155,15 +196,25 @@ def main():
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--delay", type=float, default=10.0)
     args = parser.parse_args()
     cfg = json.loads(args.reference.read_text(encoding="utf-8"))
     self_test(cfg)
+    previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else None
+    done = completed_rows(cfg, previous)
+    if args.delay < 10:
+        parser.error("--delay must be at least 10 seconds")
     if args.self_test:
+        if previous is not None:
+            summary = summarize(cfg, list(done.values()))
+            assert summary == previous["summary"], "Checkpoint summary mismatch"
+            print("Validated checkpoint:", json.dumps(summary))
         print("Signature comparison self-test: PASS")
         return 0
     if not args.output:
         parser.error("--output required")
-    return run(cfg, args.output)
+    return run(cfg, args.output, previous=previous, min_delay=args.delay)
 
 
 if __name__ == "__main__":
