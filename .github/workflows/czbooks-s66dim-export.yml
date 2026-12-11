@@ -1,0 +1,159 @@
+name: CZBooks s66dim authorized recovery export
+on:
+  pull_request:
+    paths:
+      - 'tools/novel-ingest/czbooks_s66dim_export.py'
+      - '.github/workflows/czbooks-s66dim-export.yml'
+  workflow_dispatch:
+    inputs:
+      rights_confirmed:
+        description: 'I confirm I may copy and share the requested chapter sources'
+        type: boolean
+        default: false
+        required: true
+      target:
+        type: choice
+        default: all
+        required: true
+        options: [all, czbooks, chapter-550]
+permissions:
+  contents: read
+concurrency:
+  group: med-s66dim-recovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+      - run: python tools/novel-ingest/czbooks_s66dim_audit.py --selftest
+      - run: python tools/novel-ingest/czbooks_s66dim_export.py --selftest
+
+  # User confirmed permission for this book. PR event runs without dispatch API.
+  export-shards:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.rights_confirmed == true && inputs.target != 'chapter-550')
+    needs: tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: recovered-gaps, first: 538, last: 732 }
+          - { name: 733-807, first: 733, last: 807 }
+          - { name: 808-882, first: 808, last: 882 }
+          - { name: 883-957, first: 883, last: 957 }
+          - { name: 958-1029, first: 958, last: 1029 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+      - name: Collect source chapters and create unencrypted ZIP
+        run: |
+          python -u tools/novel-ingest/czbooks_s66dim_export.py \
+            --mode export-czbooks --rights-confirmed \
+            --start ${{ matrix.first }} --end ${{ matrix.last }} \
+            --delay 3 --out out/s66dim
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s66dim-shard-${{ matrix.name }}
+          path: |
+            out/s66dim/*.zip
+            out/s66dim/*-manifest.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  assemble-czbooks:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.rights_confirmed == true && inputs.target != 'chapter-550')
+    needs: export-shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s66dim-shard-*
+          path: staging
+          merge-multiple: true
+      - name: Verify five shards, 301 chapters and combine without encryption
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from pathlib import Path
+          import hashlib, json
+          sha = lambda x: hashlib.sha256(x).hexdigest()
+          expected = set(range(733,1030)) | {538,605,721,723}
+          src = sorted(Path('staging').glob('s66dim-????-????-*-cn.zip'))
+          assert len(src)==5, ('Expected five shards',src)
+          entries, metadata, bodies = {}, {}, set()
+          for f in src:
+              with ZipFile(f) as z:
+                  assert z.testzip() is None, f
+                  manifest = json.loads(z.read('manifest.json'))
+                  assert manifest['status']=='PASS'
+                  for rec in manifest['chapters']:
+                      n=rec['number']; raw=z.read(f'chapters/{n:04d}.txt')
+                      assert sha(raw)==rec['file_sha256'], n
+                      assert n not in entries, n
+                      assert rec['body_sha256'] not in bodies, n
+                      entries[n]=raw; metadata[n]=rec
+                      bodies.add(rec['body_sha256'])
+          assert set(entries)==expected,(len(entries),sorted(expected-set(entries)))
+          out=Path('out/s66dim'); out.mkdir(parents=True,exist_ok=True)
+          joined=b'\n\n'.join(entries[n] for n in sorted(entries))
+          receipt={'status':'PASS','count':len(entries),'expected':301,
+                   'combined_sha256':sha(joined),
+                   'chapters':[metadata[n] for n in sorted(metadata)]}
+          receiptbytes=json.dumps(receipt,ensure_ascii=False,indent=2).encode()
+          with ZipFile(out/'s66dim-301-chapters-cn.zip','w',ZIP_DEFLATED) as z:
+              for n in sorted(entries):
+                  z.writestr(f'chapters/{n:04d}.txt',entries[n])
+              z.writestr('combined.txt',joined)
+              z.writestr('manifest.json',receiptbytes)
+          with ZipFile(out/'s66dim-301-chapters-cn.zip') as z:
+              assert z.testzip() is None
+              assert sha(z.read('combined.txt'))==receipt['combined_sha256']
+          (out/'s66dim-301-chapters-cn-manifest.json').write_bytes(receiptbytes)
+          print('COMPLETE_PASS',len(entries),sha(joined))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s66dim-301-chapters-cn
+          path: out/s66dim/
+          if-no-files-found: error
+          retention-days: 7
+
+  export-550:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.rights_confirmed == true && inputs.target != 'czbooks')
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 protego
+      - name: Recover chapter 550 from TTKS or TWKan
+        run: python -u tools/novel-ingest/czbooks_s66dim_export.py --mode export-550 --rights-confirmed --delay 3 --out out/s66dim
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s66dim-0550-cn
+          path: out/s66dim/
+          if-no-files-found: warn
+          retention-days: 7
