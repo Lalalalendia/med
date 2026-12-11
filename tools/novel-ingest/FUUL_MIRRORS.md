@@ -28,3 +28,14 @@ batch is PARTIAL if it includes the missing number, and no synthetic RAW entry
 or combined.txt is created for that gap. Separate physical source IDs are
 preserved independently from author chapter numbers.
 This change does not establish semantic story continuity or repair obfuscated text.
+
+## TTKS
+
+TTKS support adapts FUUL [33fd390a](https://github.com/Lalalalendia/fuul/blob/33fd390a258b40e60c2c901369e33e7543817f91/src/full_cycle_app/sources/parsers/builtin_sites/site_ttks_tw.py).
+Slug identities are distinct from author ordinals; prefer the full-catalogue heading,
+otherwise retain the last DOM occurrence. Keep unnumbered entries in diagnostic
+metadata, not as numbered RAW chapters. Reader extraction requires Chinese prose
+in paragraph containers, removes known inline site promotions without losing prose,
+and does not concatenate the next logical chapter. No browser bypass is used.
+The current catalog diagnostic targets only TTKS; previous TimoTXT and TWKAN results
+remain in the historical workflow runs. Live TTKS access has not been established.

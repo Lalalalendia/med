@@ -22,7 +22,8 @@ from bs4 import BeautifulSoup
 
 from fuul_mirrors import (MIRRORS, book_id as mirror_book_id, chapter_id as mirror_chapter_id,
                           catalog_url as mirror_catalog_url, extract_mirror_body,
-                          next_physical_page, without_query, analyze_catalog_ranges)
+                          next_physical_page, without_query, analyze_catalog_ranges,
+                          ttks_catalog_links)
 
 HOSTS = {
     "royalroad": frozenset({"www.royalroad.com", "royalroad.com"}),
@@ -309,8 +310,15 @@ class ChinaMirrorAdapter(PublicHtmlAdapter):
         soup = BeautifulSoup(html, "html.parser")
         found: dict[int, Chapter] = {}
         ids: dict[str, int] = {}
-        for selector in MIRRORS[self.source].catalog_selectors:
-            for link in soup.select(selector):
+        if self.source == "ttks":
+            links, layout = ttks_catalog_links(html, self.catalog_url, self.book_id)
+            self.catalog_layout = {"method": layout, "physical_records": len(links),
+                                   "unnumbered_records": []}
+            groups = [links]
+        else:
+            groups = [soup.select(selector) for selector in MIRRORS[self.source].catalog_selectors]
+        for group in groups:
+            for link in group:
                 url = without_query(urljoin(self.catalog_url, str(link.get("href") or "")))
                 try:
                     source_id = chapter_identity(url, self.source, self.book_id)
@@ -319,6 +327,9 @@ class ChinaMirrorAdapter(PublicHtmlAdapter):
                 label = " ".join(link.stripped_strings).strip()
                 match = CHINESE_CHAPTER_TITLE.match(label)
                 if not source_id or not match:
+                    if source_id and self.source == "ttks":
+                        self.catalog_layout["unnumbered_records"].append(
+                            {"title": label, "url": url, "source_id": source_id})
                     continue
                 number = parse_chinese_chapter_number(match.group(1))
                 if number is None or not 1 <= number <= 100000:
@@ -589,6 +600,8 @@ def run_ingest(
     }
     if catalog_ranges is not None:
         manifest["catalog_numbering"] = catalog_ranges
+    if source == "ttks" and hasattr(adapter, "catalog_layout"):
+        manifest["catalog_layout"] = adapter.catalog_layout
     # Handoff is a receipt, NOT a Notion sync or a translation completion claim.
     handoff = {
         "schema_version": 1, "book_key": book_key,

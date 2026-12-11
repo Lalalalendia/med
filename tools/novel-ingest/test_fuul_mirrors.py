@@ -143,6 +143,45 @@ class FuulMirrorTests(unittest.TestCase):
             self.assertFalse((output / "combined.txt").exists())
             self.assertFalse(result["catalog_numbering"]["merged_title_claims"][0]["body_verified"])
 
+    def test_ttks_slug_catalog_order_and_unnumbered_records(self):
+        book = "sample-book"
+        root = "https://ttks.tw/novel/chapters/" + book + "/"
+        adapter = mod.make_adapter("ttks", root + "index.html")
+        html = (
+            '<h3>最新章節</h3><a href="4.html">第3章 最新</a>'
+            '<h3>全部章節</h3><a href="1.html">第1章 开头</a>'
+            '<a href="2.html">公告</a><a href="3.html">第2章 继续</a>'
+            '<a href="4.html?track=1">第3章 结尾</a>'
+            '<a href="/novel/chapters/other/5.html">第4章 别的书</a>'
+            '<a href="https://www.ttks.tw/novel/chapters/sample-book/5.html">第4章 别的主机</a>'
+        )
+        self.assertEqual(adapter.catalog_url, root + "index.html")
+        self.assertEqual([(x.ordinal, x.source_id) for x in adapter.parse_catalog(html)],
+                         [(1, "1"), (2, "3"), (3, "4")])
+        self.assertEqual(adapter.catalog_layout["physical_records"], 4)
+        self.assertEqual(adapter.catalog_layout["unnumbered_records"][0]["source_id"], "2")
+        self.assertEqual(adapter.catalog_layout["method"], "full_catalogue_heading")
+
+    def test_ttks_last_occurrence_fallback(self):
+        adapter = mod.make_adapter("ttks", "https://ttks.tw/novel/chapters/sample/index.html")
+        html = ('<a href="3.html">第3章 old</a><a href="1.html">第1章 first</a>'
+                '<a href="2.html">第2章 second</a><a href="3.html">第3章 final</a>')
+        self.assertEqual([x.title for x in adapter.parse_catalog(html)], ["first", "second", "final"])
+        self.assertEqual(adapter.catalog_layout["method"], "last_occurrence_fallback")
+
+    def test_ttks_paragraph_reader_and_inline_ad(self):
+        adapter = mod.make_adapter("ttks", "https://ttks.tw/novel/chapters/sample/index.html")
+        html = ('<div class="content"><p>' + BODY + ' 天天看小說體驗棒，𝓽𝓽𝓴.𝓽𝔀超讚</p>'
+                '<p>〖寫到這裡我希望讀者記一下我們域名 天天看小說〗</p>'
+                '<p>下一段正文。</p></div><a href="2.html">下一章</a>')
+        text = adapter.parse_body(html)
+        self.assertIn(BODY, text)
+        self.assertIn("下一段正文", text)
+        self.assertNotIn("天天看小說", text)
+        self.assertIsNone(mod.next_physical_page("ttks", adapter.catalog_url, adapter.catalog_url, html))
+        with self.assertRaises(mod.IngestError):
+            adapter.parse_body('<title>Just a moment</title><div class="content"><p>Verify you are human</p></div>')
+
     def test_robots_disallows_before_catalog(self):
         session = Session({ROOT + "/robots.txt": [Response("User-agent: *\nDisallow: /")]})
         with tempfile.TemporaryDirectory() as td:

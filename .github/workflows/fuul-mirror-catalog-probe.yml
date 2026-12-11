@@ -18,10 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - source: twkan
-            book_url: https://twkan.com/book/100404.html
-          - source: timotxt
-            book_url: https://www.timotxt.com/2404580687/
+          - source: ttks
+            book_url: https://ttks.tw/novel/chapters/kaijubaoguangshourongwuhekushendunju/index.html
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,6 +51,7 @@ jobs:
               "highest_number": max((row["ordinal"] for row in catalog), default=0),
               "catalog_gaps": receipt["catalog_gaps"],
               "catalog_numbering": receipt["catalog_numbering"],
+              "catalog_layout": receipt.get("catalog_layout"),
               "chapter_20_to_22": [row for row in catalog if 20 <= row["ordinal"] <= 22],
               "catalog_error": receipt["catalog_error"],
               "catalog_error_message": receipt["catalog_error_message"],
