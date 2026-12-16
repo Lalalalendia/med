@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-15T22:06:05+00:00
+Run: 2026-12-16T13:43:25+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-15T22:06:05+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `123596` [After Bumping Into Black and White Impermanence, I Became a Spirit Walker](https://wtr-lab.com/en/novel/123596/after-bumping-into-black-and-white-impermanence-i-became-a-spirit-walker) — catalog
-- **wtr-lab** `125450` [The Moon Chaser at Magic School](https://wtr-lab.com/en/novel/125450/the-moon-chaser-at-magic-school) — catalog
-- **wtr-lab** `125461` [Abo: After Being Abandoned, I Married My Ceo Boss](https://wtr-lab.com/en/novel/125461/abo-after-being-abandoned-i-married-my-ceo-boss) — catalog
-- **wtr-lab** `125423` [You Promised to Tame Beasts and Become a God, But You Just Blasted a Star with One Punch?](https://wtr-lab.com/en/novel/125423/you-promised-to-tame-beasts-and-become-a-god-but-you-just-blasted-a-star-with-one-punch) — catalog
-- **wtr-lab** `125422` [Pet Charm: Lord of All Beasts](https://wtr-lab.com/en/novel/125422/pet-charm-lord-of-all-beasts) — catalog
-- **wtr-lab** `125460` [Soul Land: Daily Settlement, Starting with Slime!](https://wtr-lab.com/en/novel/125460/soul-land-daily-settlement-starting-with-slime) — catalog
-- **wtr-lab** `125458` [I Really Don't Want to Be a Doctor Anymore](https://wtr-lab.com/en/novel/125458/i-really-dont-want-to-be-a-doctor-anymore) — catalog
-- **wtr-lab** `125378` [After Being Rejected, I Married Into a Wealthy Family to Ward Off Bad Luck](https://wtr-lab.com/en/novel/125378/after-being-rejected-i-married-into-a-wealthy-family-to-ward-off-bad-luck) — catalog
-- **wtr-lab** `124605` [Transmigration: Beginning by Purchasing the Vampire Girl](https://wtr-lab.com/en/novel/124605/transmigration-beginning-by-purchasing-the-vampire-girl) — catalog
-- **wtr-lab** `124940` [Don't Mess with the Sickly Eldest Brother, Behind Him are All Wolf Cubs](https://wtr-lab.com/en/novel/124940/dont-mess-with-the-sickly-eldest-brother-behind-him-are-all-wolf-cubs) — catalog
-- **mtl-novel** `i-run-a-casino-in-the-immortal-realm` [I Run a Casino in the Immortal Realm](https://mtl-novel.com/novel/i-run-a-casino-in-the-immortal-realm/) — catalog
-- **mtl-novel** `naruto-starts-with-the-tenseigan` [Naruto Starts with the Tenseigan](https://mtl-novel.com/novel/naruto-starts-with-the-tenseigan/) — catalog
-- **mtl-novel** `dragon-ball-i-am-yamcha-the-strongest-in-the-dimension` [Dragon Ball, I am Yamcha, the Strongest in the Dimension](https://mtl-novel.com/novel/dragon-ball-i-am-yamcha-the-strongest-in-the-dimension/) — catalog
-- **mtl-novel** `american-tv-series-delta-force-starting-with-a-seal` [American Tv Series: Delta Force, Starting with a Seal](https://mtl-novel.com/novel/american-tv-series-delta-force-starting-with-a-seal/) — catalog
-- **mtl-novel** `imperial-examination-a-family-of-butchers-for-nine-generations-produced-a-scholar` [Imperial Examination: A Family of Butchers for Nine Generations Produced a Scholar](https://mtl-novel.com/novel/imperial-examination-a-family-of-butchers-for-nine-generations-produced-a-scholar/) — catalog
-- **mtl-novel** `honkai-star-rail-the-luofus-number-one-twin-club-red-pole` [Honkai: Star Rail — the Luofu’s Number One Twin-club Red Pole](https://mtl-novel.com/novel/honkai-star-rail-the-luofus-number-one-twin-club-red-pole/) — catalog
-- **mtl-novel** `i-only-wanted-to-die-so-how-did-i-become-famous-and-successful` [I Only Wanted to Die, So How Did I Become Famous and Successful](https://mtl-novel.com/novel/i-only-wanted-to-die-so-how-did-i-become-famous-and-successful/) — catalog
-- **mtl-novel** `as-a-minecraft-player-have-i-ended-up-at-lobotomy-corporation` [As a Minecraft Player, Have I Ended Up at Lobotomy Corporation?](https://mtl-novel.com/novel/as-a-minecraft-player-have-i-ended-up-at-lobotomy-corporation/) — catalog
-- **mtl-novel** `the-legend-of-qin-the-tale-of-the-immortal` [The Legend of Qin: The Tale of the Immortal](https://mtl-novel.com/novel/the-legend-of-qin-the-tale-of-the-immortal/) — catalog
-- **mtl-novel** `crossover-farmer-but-stardew-valley-mod` [Crossover Farmer, But Stardew Valley Mod](https://mtl-novel.com/novel/crossover-farmer-but-stardew-valley-mod/) — catalog
+- **wtr-lab** `125631` [Transform Into a Sizzling Queen](https://wtr-lab.com/en/novel/125631/transform-into-a-sizzling-queen) — catalog
+- **wtr-lab** `125700` [Ming Dynasty: Gain One Supernatural Power Each Day](https://wtr-lab.com/en/novel/125700/ming-dynasty-gain-one-supernatural-power-each-day) — catalog
+- **wtr-lab** `125547` [Back to 1973, I Have a Sign-in System](https://wtr-lab.com/en/novel/125547/back-to-1973-i-have-a-sign-in-system) — catalog
+- **wtr-lab** `125541` [Global Showdown: My Dungeon is Invincible](https://wtr-lab.com/en/novel/125541/global-showdown-my-dungeon-is-invincible) — catalog
+- **wtr-lab** `125558` [The Depressed Girl I Found in an Alleyway Gradually Falls for Me](https://wtr-lab.com/en/novel/125558/the-depressed-girl-i-found-in-an-alleyway-gradually-falls-for-me) — catalog
+- **wtr-lab** `125635` [Job Placement Stone: I Build an Extraordinary Path from Basic Careers](https://wtr-lab.com/en/novel/125635/job-placement-stone-i-build-an-extraordinary-path-from-basic-careers) — catalog
+- **wtr-lab** `125605` [Stars: I Met a Hidden Bionic Girl](https://wtr-lab.com/en/novel/125605/stars-i-met-a-hidden-bionic-girl) — catalog
+- **wtr-lab** `125608` [Late at Night with the Precious Girl I Brought Home](https://wtr-lab.com/en/novel/125608/late-at-night-with-the-precious-girl-i-brought-home) — catalog
+- **wtr-lab** `125691` [Guild World: Starting from the Tower of Heaven, Playing Pirates](https://wtr-lab.com/en/novel/125691/guild-world-starting-from-the-tower-of-heaven-playing-pirates) — catalog
+- **wtr-lab** `125568` [Got Drunk, Then Taken Home by an Autistic Girl](https://wtr-lab.com/en/novel/125568/got-drunk-then-taken-home-by-an-autistic-girl) — catalog
+- **mtl-novel** `football-a-super-goalkeeper-starting-with-the-yashin-template` [Football: A Super Goalkeeper Starting with the Yashin Template](https://mtl-novel.com/novel/football-a-super-goalkeeper-starting-with-the-yashin-template/) — catalog
+- **mtl-novel** `a-fallen-prince-starting-by-beating-up-his-fathers-favorite-concubine` [A Fallen Prince: Starting by Beating Up His Father’s Favorite Concubine](https://mtl-novel.com/novel/a-fallen-prince-starting-by-beating-up-his-fathers-favorite-concubine/) — catalog
+- **mtl-novel** `cultivation-families-starting-from-conquering-a-dimension` [Cultivation Families: Starting from Conquering a Dimension](https://mtl-novel.com/novel/cultivation-families-starting-from-conquering-a-dimension/) — catalog
+- **mtl-novel** `i-started-a-civil-war-in-america` [I Started a Civil War in America](https://mtl-novel.com/novel/i-started-a-civil-war-in-america/) — catalog
+- **mtl-novel** `genshin-impacts-divine-intervention-in-front-of-others-makes-it-invincible` [Genshin Impact’s Divine Intervention in Front of Others Makes It Invincible](https://mtl-novel.com/novel/genshin-impacts-divine-intervention-in-front-of-others-makes-it-invincible/) — catalog
+- **mtl-novel** `primordial-era-having-just-attained-hunyuan-status-i-joined-the-demoness-chat-group` [Primordial Era: Having Just Attained Hunyuan Status, I Joined the Demoness Chat Group](https://mtl-novel.com/novel/primordial-era-having-just-attained-hunyuan-status-i-joined-the-demoness-chat-group/) — catalog
+- **mtl-novel** `young-friend-open-your-mind-your-heavenly-path-has-arrived` [Young Friend, Open Your Mind, Your Heavenly Path Has Arrived!](https://mtl-novel.com/novel/young-friend-open-your-mind-your-heavenly-path-has-arrived/) — catalog
+- **mtl-novel** `online-game-full-time-knight` [Online Game: Full-time Knight](https://mtl-novel.com/novel/online-game-full-time-knight/) — catalog
+- **mtl-novel** `warhammer-40k-rise-of-the-mourning-legion` [Warhammer 40K: Rise of the Mourning Legion](https://mtl-novel.com/novel/warhammer-40k-rise-of-the-mourning-legion/) — catalog
+- **mtl-novel** `are-all-the-people-in-the-martial-arts-world-ex-girlfriends` [Are All the People in the Martial Arts World Ex-girlfriends?](https://mtl-novel.com/novel/are-all-the-people-in-the-martial-arts-world-ex-girlfriends/) — catalog
