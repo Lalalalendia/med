@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 180
     env:
       SOURCE_URL: ${{ inputs.source_url }}
-      MODEL_SIZE: ${{ inputs.model_size || 'medium' }}
+      MODEL_SIZE: ${{ inputs.model_size || 'large-v3' }}
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -49,12 +49,18 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p transcription-output
+          EXPECTED_SHA256=''
           if [[ -z "$SOURCE_URL" && -f transcription/input-url.txt ]]; then
             SOURCE_URL="$(head -n 1 transcription/input-url.txt | tr -d '\r')"
+            EXPECTED_SHA256="$(sed -n '2p' transcription/input-url.txt | tr -d '\r')"
           fi
           if [[ -n "$SOURCE_URL" ]]; then
             [[ "$SOURCE_URL" == https://* ]] || { echo 'HTTPS URL required'; exit 1; }
             curl --fail --location --silent --show-error --retry 3 --proto '=https' --proto-redir '=https' --max-filesize 250000000 --output /tmp/whisper-input "$SOURCE_URL"
+            if [[ -n "$EXPECTED_SHA256" ]]; then
+              [[ "$EXPECTED_SHA256" =~ ^[[:xdigit:]]{64}$ ]] || { echo 'Invalid SHA-256'; exit 1; }
+              printf '%s  %s\n' "$EXPECTED_SHA256" /tmp/whisper-input | sha256sum -c -
+            fi
             echo 'MEDIA_PATH=/tmp/whisper-input' >> "$GITHUB_ENV"
           else
             mapfile -d '' files < <(find transcription/input -maxdepth 1 -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.m4a' -o -iname '*.ogg' -o -iname '*.mp4' -o -iname '*.webm' \) -print0 2>/dev/null || true)
