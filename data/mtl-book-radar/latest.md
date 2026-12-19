@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-18T08:44:03+00:00
+Run: 2026-12-19T08:31:27+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-18T08:44:03+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `125873` [A Powerful Cultivator Transmigrates to Soul Land Continent: Protecting Bibi Dong](https://wtr-lab.com/en/novel/125873/a-powerful-cultivator-transmigrates-to-soul-land-continent-protecting-bibi-dong) — catalog
-- **wtr-lab** `125301` [Soft Rice is Fragrant, the Vicious Female Supporting Role Doesn't Want to Work Hard](https://wtr-lab.com/en/novel/125301/soft-rice-is-fragrant-the-vicious-female-supporting-role-doesnt-want-to-work-hard) — catalog
-- **wtr-lab** `126324` [LOL: The six-time champion has jumped out of the book](https://wtr-lab.com/en/novel/126324/lol-the-six-time-champion-has-jumped-out-of-the-book) — catalog
-- **wtr-lab** `125626` [Quick Transmigration: Plot Doesn't Matter](https://wtr-lab.com/en/novel/125626/quick-transmigration-plot-doesnt-matter) — catalog
-- **wtr-lab** `126041` [Veiled Sky World: Born in the Ziwei Star Field](https://wtr-lab.com/en/novel/126041/veiled-sky-world-born-in-the-ziwei-star-field) — catalog
-- **wtr-lab** `126151` [Starting Out: Sold by My Sister to Her Yandere Best Friend](https://wtr-lab.com/en/novel/126151/starting-out-sold-by-my-sister-to-her-yandere-best-friend) — catalog
-- **wtr-lab** `126278` [UFC: On the Night of Her Victory, Yumiko Handed Over a Room to the Cage](https://wtr-lab.com/en/novel/126278/ufc-on-the-night-of-her-victory-yumiko-handed-over-a-room-to-the-cage) — catalog
-- **wtr-lab** `126347` [Simultaneous Transmigration, Why Isn't Anyone Human?](https://wtr-lab.com/en/novel/126347/simultaneous-transmigration-why-isnt-anyone-human) — catalog
-- **wtr-lab** `126357` [Comic Universe: The Alchemist Just Wants a Peaceful Life](https://wtr-lab.com/en/novel/126357/comic-universe-the-alchemist-just-wants-a-peaceful-life) — catalog
-- **wtr-lab** `126358` [Urban All-round System](https://wtr-lab.com/en/novel/126358/urban-all-round-system) — catalog
-- **mtl-novel** `peerless-divine-emperor` [Peerless Divine Emperor](https://mtl-novel.com/novel/peerless-divine-emperor/) — catalog
-- **mtl-novel** `the-war-prince-dotes-on-the-chancellors-daughter` [The War Prince Dotes on the Chancellor’s Daughter](https://mtl-novel.com/novel/the-war-prince-dotes-on-the-chancellors-daughter/) — catalog
-- **mtl-novel** `sword-sects-outer-branch` [Sword Sect’s Outer Branch](https://mtl-novel.com/novel/sword-sects-outer-branch/) — catalog
-- **mtl-novel** `lust-for-power` [Lust for Power](https://mtl-novel.com/novel/lust-for-power/) — catalog
-- **mtl-novel** `divine-elephant-suppressing-prison-force-from-high-martial-arts-to-diverse-elements` [Divine Elephant Suppressing Prison Force: From High Martial Arts to Diverse Elements](https://mtl-novel.com/novel/divine-elephant-suppressing-prison-force-from-high-martial-arts-to-diverse-elements/) — catalog
-- **mtl-novel** `the-undead-have-descended-upon-the-world-i-possess-a-sword-that-can-cleave-the-heavens-once-more` [The Undead Have Descended Upon the World? I Possess a Sword That Can Cleave the Heavens Once More!](https://mtl-novel.com/novel/the-undead-have-descended-upon-the-world-i-possess-a-sword-that-can-cleave-the-heavens-once-more/) — catalog
-- **mtl-novel** `survival-guide-for-the-late-ming-dynasty-starting-out-as-a-county-magistrate` [Survival Guide for the Late Ming Dynasty: Starting Out As a County Magistrate](https://mtl-novel.com/novel/survival-guide-for-the-late-ming-dynasty-starting-out-as-a-county-magistrate/) — catalog
-- **mtl-novel** `forty-nine-rules-of-the-end-times` [Forty-nine Rules of the End Times](https://mtl-novel.com/novel/forty-nine-rules-of-the-end-times/) — catalog
-- **mtl-novel** `star-era-island-survival-i-can-craft-magical-weapons` [Star Era: Island Survival – I Can Craft Magical Weapons](https://mtl-novel.com/novel/star-era-island-survival-i-can-craft-magical-weapons/) — catalog
-- **mtl-novel** `chainsaw-man-starting-by-contracting-with-the-execution-line-devil` [Chainsaw Man: Starting by Contracting with the Execution Line Devil](https://mtl-novel.com/novel/chainsaw-man-starting-by-contracting-with-the-execution-line-devil/) — catalog
+- **wtr-lab** `126065` [The Five Dynasties' Turmoil: My Granary Overflows with Rice](https://wtr-lab.com/en/novel/126065/the-five-dynasties-turmoil-my-granary-overflows-with-rice) — catalog
+- **wtr-lab** `126175` [Soul Land: Holding a Sniper Rifle, One Shot and One God](https://wtr-lab.com/en/novel/126175/soul-land-holding-a-sniper-rifle-one-shot-and-one-god) — catalog
+- **wtr-lab** `126655` [Back to the 80s Machinery Factory](https://wtr-lab.com/en/novel/126655/back-to-the-80-s-machinery-factory) — catalog
+- **wtr-lab** `126252` [Global Martial Arts: I Started by Signing in to Reach the Peak of Martial Saint](https://wtr-lab.com/en/novel/126252/global-martial-arts-i-started-by-signing-in-to-reach-the-peak-of-martial-saint) — catalog
+- **wtr-lab** `126020` [Mount & Blade: Starting from the End of the Ming Dynasty](https://wtr-lab.com/en/novel/126020/mount-blade-starting-from-the-end-of-the-ming-dynasty) — catalog
+- **wtr-lab** `126717` [Enter Viking As the Undead King World](https://wtr-lab.com/en/novel/126717/enter-viking-as-the-undead-king-world) — catalog
+- **wtr-lab** `126204` [Crazy 70s Generation, I Emptied My Family's Assets and Went to the Countryside, I Won Without Lifting a Finger](https://wtr-lab.com/en/novel/126204/crazy-70-s-generation-i-emptied-my-familys-assets-and-went-to-the-countryside-i-won-without-lifting-a-finger) — catalog
+- **wtr-lab** `125615` [The Host Who Activated the Procreation System Eventually Gave Up](https://wtr-lab.com/en/novel/125615/the-host-who-activated-the-procreation-system-eventually-gave-up) — catalog
+- **wtr-lab** `126047` [Hold the Line on "singer"? I Ran Riot in Its Overseas Season](https://wtr-lab.com/en/novel/126047/hold-the-line-on-singer-i-ran-riot-in-its-overseas-season) — catalog
+- **wtr-lab** `125791` [I Transmigrated to the Three Kingdoms, So Why Do I Have an Ocean Survival System?](https://wtr-lab.com/en/novel/125791/i-transmigrated-to-the-three-kingdoms-so-why-do-i-have-an-ocean-survival-system) — catalog
+- **mtl-novel** `douluo-peerless-how-did-i-become-an-evil-soul-master` [Douluo Peerless: How Did I Become an Evil Soul Master?](https://mtl-novel.com/novel/douluo-peerless-how-did-i-become-an-evil-soul-master/) — catalog
+- **mtl-novel** `urban-ancient-fairy-doctor` [Urban ancient fairy doctor](https://mtl-novel.com/novel/urban-ancient-fairy-doctor/) — catalog
+- **mtl-novel** `the-leaders-proof-the-autobots-and-the-mysterious-power-of-the-east-ongoing-anime` [The Leader’s Proof: The Autobots and the Mysterious Power of the East Ongoing Anime/](https://mtl-novel.com/novel/the-leaders-proof-the-autobots-and-the-mysterious-power-of-the-east-ongoing-anime/) — catalog
+- **mtl-novel** `entertainment-this-delivery-guy-has-quite-a-few-skills` [Entertainment: This Delivery Guy Has Quite a Few Skills](https://mtl-novel.com/novel/entertainment-this-delivery-guy-has-quite-a-few-skills/) — catalog
+- **mtl-novel** `rebirth-06-starting-from-the-computer-mall` [Rebirth 06: Starting from the Computer Mall](https://mtl-novel.com/novel/rebirth-06-starting-from-the-computer-mall/) — catalog
+- **mtl-novel** `oh-no-the-school-beauties-have-made-me-have-ulterior-motives` [Oh No, the School Beauties Have Made Me Have Ulterior Motives](https://mtl-novel.com/novel/oh-no-the-school-beauties-have-made-me-have-ulterior-motives/) — catalog
+- **mtl-novel** `just-became-the-crown-prince-what-the-hell-is-the-system-of-the-abandoned-princes-counterattack` [Just Became the Crown Prince, What the Hell is the System of the Abandoned Prince’s Counterattack?](https://mtl-novel.com/novel/just-became-the-crown-prince-what-the-hell-is-the-system-of-the-abandoned-princes-counterattack/) — catalog
+- **mtl-novel** `pirate-admiral-slaughter` [Pirate Admiral: Slaughter](https://mtl-novel.com/novel/pirate-admiral-slaughter/) — catalog
+- **mtl-novel** `shenhao-start-with-a-playful-school-flower-confession` [Shenhao: Start with a Playful School Flower Confession](https://mtl-novel.com/novel/shenhao-start-with-a-playful-school-flower-confession/) — catalog
+- **mtl-novel** `the-empress-new-clothes` [The Empress New Clothes](https://mtl-novel.com/novel/the-empress-new-clothes/) — catalog
