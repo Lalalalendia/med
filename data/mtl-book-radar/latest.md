@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-19T08:31:27+00:00
+Run: 2026-12-20T08:43:24+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-19T08:31:27+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `126065` [The Five Dynasties' Turmoil: My Granary Overflows with Rice](https://wtr-lab.com/en/novel/126065/the-five-dynasties-turmoil-my-granary-overflows-with-rice) — catalog
-- **wtr-lab** `126175` [Soul Land: Holding a Sniper Rifle, One Shot and One God](https://wtr-lab.com/en/novel/126175/soul-land-holding-a-sniper-rifle-one-shot-and-one-god) — catalog
-- **wtr-lab** `126655` [Back to the 80s Machinery Factory](https://wtr-lab.com/en/novel/126655/back-to-the-80-s-machinery-factory) — catalog
-- **wtr-lab** `126252` [Global Martial Arts: I Started by Signing in to Reach the Peak of Martial Saint](https://wtr-lab.com/en/novel/126252/global-martial-arts-i-started-by-signing-in-to-reach-the-peak-of-martial-saint) — catalog
-- **wtr-lab** `126020` [Mount & Blade: Starting from the End of the Ming Dynasty](https://wtr-lab.com/en/novel/126020/mount-blade-starting-from-the-end-of-the-ming-dynasty) — catalog
-- **wtr-lab** `126717` [Enter Viking As the Undead King World](https://wtr-lab.com/en/novel/126717/enter-viking-as-the-undead-king-world) — catalog
-- **wtr-lab** `126204` [Crazy 70s Generation, I Emptied My Family's Assets and Went to the Countryside, I Won Without Lifting a Finger](https://wtr-lab.com/en/novel/126204/crazy-70-s-generation-i-emptied-my-familys-assets-and-went-to-the-countryside-i-won-without-lifting-a-finger) — catalog
-- **wtr-lab** `125615` [The Host Who Activated the Procreation System Eventually Gave Up](https://wtr-lab.com/en/novel/125615/the-host-who-activated-the-procreation-system-eventually-gave-up) — catalog
-- **wtr-lab** `126047` [Hold the Line on "singer"? I Ran Riot in Its Overseas Season](https://wtr-lab.com/en/novel/126047/hold-the-line-on-singer-i-ran-riot-in-its-overseas-season) — catalog
-- **wtr-lab** `125791` [I Transmigrated to the Three Kingdoms, So Why Do I Have an Ocean Survival System?](https://wtr-lab.com/en/novel/125791/i-transmigrated-to-the-three-kingdoms-so-why-do-i-have-an-ocean-survival-system) — catalog
-- **mtl-novel** `douluo-peerless-how-did-i-become-an-evil-soul-master` [Douluo Peerless: How Did I Become an Evil Soul Master?](https://mtl-novel.com/novel/douluo-peerless-how-did-i-become-an-evil-soul-master/) — catalog
-- **mtl-novel** `urban-ancient-fairy-doctor` [Urban ancient fairy doctor](https://mtl-novel.com/novel/urban-ancient-fairy-doctor/) — catalog
-- **mtl-novel** `the-leaders-proof-the-autobots-and-the-mysterious-power-of-the-east-ongoing-anime` [The Leader’s Proof: The Autobots and the Mysterious Power of the East Ongoing Anime/](https://mtl-novel.com/novel/the-leaders-proof-the-autobots-and-the-mysterious-power-of-the-east-ongoing-anime/) — catalog
-- **mtl-novel** `entertainment-this-delivery-guy-has-quite-a-few-skills` [Entertainment: This Delivery Guy Has Quite a Few Skills](https://mtl-novel.com/novel/entertainment-this-delivery-guy-has-quite-a-few-skills/) — catalog
-- **mtl-novel** `rebirth-06-starting-from-the-computer-mall` [Rebirth 06: Starting from the Computer Mall](https://mtl-novel.com/novel/rebirth-06-starting-from-the-computer-mall/) — catalog
-- **mtl-novel** `oh-no-the-school-beauties-have-made-me-have-ulterior-motives` [Oh No, the School Beauties Have Made Me Have Ulterior Motives](https://mtl-novel.com/novel/oh-no-the-school-beauties-have-made-me-have-ulterior-motives/) — catalog
-- **mtl-novel** `just-became-the-crown-prince-what-the-hell-is-the-system-of-the-abandoned-princes-counterattack` [Just Became the Crown Prince, What the Hell is the System of the Abandoned Prince’s Counterattack?](https://mtl-novel.com/novel/just-became-the-crown-prince-what-the-hell-is-the-system-of-the-abandoned-princes-counterattack/) — catalog
-- **mtl-novel** `pirate-admiral-slaughter` [Pirate Admiral: Slaughter](https://mtl-novel.com/novel/pirate-admiral-slaughter/) — catalog
-- **mtl-novel** `shenhao-start-with-a-playful-school-flower-confession` [Shenhao: Start with a Playful School Flower Confession](https://mtl-novel.com/novel/shenhao-start-with-a-playful-school-flower-confession/) — catalog
-- **mtl-novel** `the-empress-new-clothes` [The Empress New Clothes](https://mtl-novel.com/novel/the-empress-new-clothes/) — catalog
+- **wtr-lab** `127138` [Cult Evaluation Guide](https://wtr-lab.com/en/novel/127138/cult-evaluation-guide) — catalog
+- **wtr-lab** `126777` [Sparrow in the Wind](https://wtr-lab.com/en/novel/126777/sparrow-in-the-wind) — catalog
+- **wtr-lab** `126774` [Oh No! The Princess Was Eloped with by a Concubine's Daughter!](https://wtr-lab.com/en/novel/126774/oh-no-the-princess-was-eloped-with-by-a-concubines-daughter) — catalog
+- **wtr-lab** `125985` [Heavenly Soldiers of the Primordial World](https://wtr-lab.com/en/novel/125985/heavenly-soldiers-of-the-primordial-world) — catalog
+- **wtr-lab** `126887` [My Brain Development is 100%](https://wtr-lab.com/en/novel/126887/my-brain-development-is-100) — catalog
+- **wtr-lab** `127132` [It Was Supposed to Be a Mythic Card Set, But What's with the War Tabletop World 40k?](https://wtr-lab.com/en/novel/127132/it-was-supposed-to-be-a-mythic-card-set-but-whats-with-the-war-tabletop-world-40-k) — catalog
+- **wtr-lab** `127140` [Double Penetration, Starting from Being a Trader](https://wtr-lab.com/en/novel/127140/double-penetration-starting-from-being-a-trader) — catalog
+- **wtr-lab** `127158` [American Comic Book: My Yandere Girlfriend Homelander?!](https://wtr-lab.com/en/novel/127158/american-comic-book-my-yandere-girlfriend-homelander) — catalog
+- **wtr-lab** `126862` [Invincible Prodigal Subsystem](https://wtr-lab.com/en/novel/126862/invincible-prodigal-subsystem) — catalog
+- **wtr-lab** `126865` [Online Game: Berserker Death](https://wtr-lab.com/en/novel/126865/online-game-berserker-death) — catalog
+- **mtl-novel** `the-world-civilization-million-lords` [The World Civilization Million Lords](https://mtl-novel.com/novel/the-world-civilization-million-lords/) — catalog
+- **mtl-novel** `global-monopoly-of-technology` [Global Monopoly of Technology](https://mtl-novel.com/novel/global-monopoly-of-technology/) — catalog
+- **mtl-novel** `son-in-law-god-emperor` [Son-in-law, God-Emperor](https://mtl-novel.com/novel/son-in-law-god-emperor/) — catalog
+- **mtl-novel** `pirates-im-on-rocks-ship-996` [Pirates I’m on Rocks’ Ship 996](https://mtl-novel.com/novel/pirates-im-on-rocks-ship-996/) — catalog
+- **mtl-novel** `refining-divine-pills-drawing-divine-talismans-the-beloved-junior-sister-is-a-genius` [Refining Divine Pills, Drawing Divine Talismans, the Beloved Junior Sister is a Genius](https://mtl-novel.com/novel/refining-divine-pills-drawing-divine-talismans-the-beloved-junior-sister-is-a-genius/) — catalog
+- **mtl-novel** `reincarnated-into-a-past-life-i-rely-on-my-space-to-warm-my-wife-and-pamper-my-child` [Reincarnated Into a Past Life: I Rely on My Space to Warm My Wife and Pamper My Child](https://mtl-novel.com/novel/reincarnated-into-a-past-life-i-rely-on-my-space-to-warm-my-wife-and-pamper-my-child/) — catalog
+- **mtl-novel** `the-pick-up-teammates-system-allows-me-to-travel-with-a-mother-and-daughter` [The “pick Up Teammates” System Allows Me to Travel with a Mother and Daughter](https://mtl-novel.com/novel/the-pick-up-teammates-system-allows-me-to-travel-with-a-mother-and-daughter/) — catalog
+- **mtl-novel** `become-a-big-boss-since-the-stone-age` [Become a Big Boss Since the Stone Age](https://mtl-novel.com/novel/become-a-big-boss-since-the-stone-age/) — catalog
+- **mtl-novel** `im-in-warhammer-as-cannon-fodder` [I’m in Warhammer As Cannon Fodder](https://mtl-novel.com/novel/im-in-warhammer-as-cannon-fodder/) — catalog
+- **mtl-novel** `a-well-behaved-woman-has-the-best-life-and-the-prince` [A Well-behaved Woman Has the Best Life, and the Prince](https://mtl-novel.com/novel/a-well-behaved-woman-has-the-best-life-and-the-prince/) — catalog
