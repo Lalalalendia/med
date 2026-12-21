@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-20T08:43:24+00:00
+Run: 2026-12-21T09:37:04+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -10,28 +10,23 @@ Run: 2026-12-20T08:43:24+00:00
 | tomatomtl | disabled | 0 | 0 | 0 |  |
 | fanmtl | disabled | 0 | 0 | 0 |  |
 | ranobes | disabled | 0 | 0 | 0 |  |
-| mtl-novel | ok | 10 | 10 | 0 |  |
+| mtl-novel | ok | 10 | 5 | 0 |  |
 | readnovelmtl | disabled | 0 | 0 | 0 |  |
 
 ## Newly observed URLs
 
-- **wtr-lab** `127138` [Cult Evaluation Guide](https://wtr-lab.com/en/novel/127138/cult-evaluation-guide) — catalog
-- **wtr-lab** `126777` [Sparrow in the Wind](https://wtr-lab.com/en/novel/126777/sparrow-in-the-wind) — catalog
-- **wtr-lab** `126774` [Oh No! The Princess Was Eloped with by a Concubine's Daughter!](https://wtr-lab.com/en/novel/126774/oh-no-the-princess-was-eloped-with-by-a-concubines-daughter) — catalog
-- **wtr-lab** `125985` [Heavenly Soldiers of the Primordial World](https://wtr-lab.com/en/novel/125985/heavenly-soldiers-of-the-primordial-world) — catalog
-- **wtr-lab** `126887` [My Brain Development is 100%](https://wtr-lab.com/en/novel/126887/my-brain-development-is-100) — catalog
-- **wtr-lab** `127132` [It Was Supposed to Be a Mythic Card Set, But What's with the War Tabletop World 40k?](https://wtr-lab.com/en/novel/127132/it-was-supposed-to-be-a-mythic-card-set-but-whats-with-the-war-tabletop-world-40-k) — catalog
-- **wtr-lab** `127140` [Double Penetration, Starting from Being a Trader](https://wtr-lab.com/en/novel/127140/double-penetration-starting-from-being-a-trader) — catalog
-- **wtr-lab** `127158` [American Comic Book: My Yandere Girlfriend Homelander?!](https://wtr-lab.com/en/novel/127158/american-comic-book-my-yandere-girlfriend-homelander) — catalog
-- **wtr-lab** `126862` [Invincible Prodigal Subsystem](https://wtr-lab.com/en/novel/126862/invincible-prodigal-subsystem) — catalog
-- **wtr-lab** `126865` [Online Game: Berserker Death](https://wtr-lab.com/en/novel/126865/online-game-berserker-death) — catalog
-- **mtl-novel** `the-world-civilization-million-lords` [The World Civilization Million Lords](https://mtl-novel.com/novel/the-world-civilization-million-lords/) — catalog
-- **mtl-novel** `global-monopoly-of-technology` [Global Monopoly of Technology](https://mtl-novel.com/novel/global-monopoly-of-technology/) — catalog
-- **mtl-novel** `son-in-law-god-emperor` [Son-in-law, God-Emperor](https://mtl-novel.com/novel/son-in-law-god-emperor/) — catalog
-- **mtl-novel** `pirates-im-on-rocks-ship-996` [Pirates I’m on Rocks’ Ship 996](https://mtl-novel.com/novel/pirates-im-on-rocks-ship-996/) — catalog
-- **mtl-novel** `refining-divine-pills-drawing-divine-talismans-the-beloved-junior-sister-is-a-genius` [Refining Divine Pills, Drawing Divine Talismans, the Beloved Junior Sister is a Genius](https://mtl-novel.com/novel/refining-divine-pills-drawing-divine-talismans-the-beloved-junior-sister-is-a-genius/) — catalog
-- **mtl-novel** `reincarnated-into-a-past-life-i-rely-on-my-space-to-warm-my-wife-and-pamper-my-child` [Reincarnated Into a Past Life: I Rely on My Space to Warm My Wife and Pamper My Child](https://mtl-novel.com/novel/reincarnated-into-a-past-life-i-rely-on-my-space-to-warm-my-wife-and-pamper-my-child/) — catalog
-- **mtl-novel** `the-pick-up-teammates-system-allows-me-to-travel-with-a-mother-and-daughter` [The “pick Up Teammates” System Allows Me to Travel with a Mother and Daughter](https://mtl-novel.com/novel/the-pick-up-teammates-system-allows-me-to-travel-with-a-mother-and-daughter/) — catalog
-- **mtl-novel** `become-a-big-boss-since-the-stone-age` [Become a Big Boss Since the Stone Age](https://mtl-novel.com/novel/become-a-big-boss-since-the-stone-age/) — catalog
-- **mtl-novel** `im-in-warhammer-as-cannon-fodder` [I’m in Warhammer As Cannon Fodder](https://mtl-novel.com/novel/im-in-warhammer-as-cannon-fodder/) — catalog
-- **mtl-novel** `a-well-behaved-woman-has-the-best-life-and-the-prince` [A Well-behaved Woman Has the Best Life, and the Prince](https://mtl-novel.com/novel/a-well-behaved-woman-has-the-best-life-and-the-prince/) — catalog
+- **wtr-lab** `127024` [Exposed by Archaeology, the Whole World Thinks I am an Immortal](https://wtr-lab.com/en/novel/127024/exposed-by-archaeology-the-whole-world-thinks-i-am-an-immortal) — catalog
+- **wtr-lab** `127249` [Ninja World: Yuta Otokoku, Intercepting Kushina at the Star](https://wtr-lab.com/en/novel/127249/ninja-world-yuta-otokoku-intercepting-kushina-at-the-star) — catalog
+- **wtr-lab** `126435` [What a Random Passerby! He Actually Managed to Bewitch the F4 of the Prestigious Academy](https://wtr-lab.com/en/novel/126435/what-a-random-passerby-he-actually-managed-to-bewitch-the-f-4-of-the-prestigious-academy) — catalog
+- **wtr-lab** `127201` [The Four Members of the Elite Academy Were Completely Fooled by My Online Romance](https://wtr-lab.com/en/novel/127201/the-four-members-of-the-elite-academy-were-completely-fooled-by-my-online-romance) — catalog
+- **wtr-lab** `127188` [Transformed Into the Strongest Witch, and Now All the Magical Girls Have Gone Crazy](https://wtr-lab.com/en/novel/127188/transformed-into-the-strongest-witch-and-now-all-the-magical-girls-have-gone-crazy) — catalog
+- **wtr-lab** `127247` [Ninja World: The Immortal Alucard](https://wtr-lab.com/en/novel/127247/ninja-world-the-immortal-alucard) — catalog
+- **wtr-lab** `127235` [Courtyard House: University Graduate Goes to Factory, Purifying Animals](https://wtr-lab.com/en/novel/127235/courtyard-house-university-graduate-goes-to-factory-purifying-animals) — catalog
+- **wtr-lab** `127248` [Pirates: Nami-chan Advises Me to Be More of a Flirt!](https://wtr-lab.com/en/novel/127248/pirates-nami-chan-advises-me-to-be-more-of-a-flirt) — catalog
+- **wtr-lab** `127542` [Starting with One Yuan, Instant Kill Full-level Drawing Sword Technique](https://wtr-lab.com/en/novel/127542/starting-with-one-yuan-instant-kill-full-level-drawing-sword-technique) — catalog
+- **wtr-lab** `127527` [Control the Space, Dominate the Xingan Mountains](https://wtr-lab.com/en/novel/127527/control-the-space-dominate-the-xingan-mountains) — catalog
+- **mtl-novel** `rebirth-of-the-american-tyrant` [Rebirth of the American Tyrant](https://mtl-novel.com/novel/rebirth-of-the-american-tyrant/) — catalog
+- **mtl-novel** `i-can-copy-talents` [I can copy talents](https://mtl-novel.com/novel/i-can-copy-talents/) — catalog
+- **mtl-novel** `battle-through-the-heavens-i-started-with-a-horse-talisman` [Battle Through the Heavens: I Started with a Horse Talisman](https://mtl-novel.com/novel/battle-through-the-heavens-i-started-with-a-horse-talisman/) — catalog
+- **mtl-novel** `the-original-gods-origins-were-as-the-personal-ninja-of-the-thunder-general` [The original god’s origins were as the personal ninja of the thunder general](https://mtl-novel.com/novel/the-original-gods-origins-were-as-the-personal-ninja-of-the-thunder-general/) — catalog
+- **mtl-novel** `high-martial-arts-starting-at-f-rank-upgrade-me-to-sss` [High Martial Arts: Starting at F-rank? Upgrade Me to SSS!](https://mtl-novel.com/novel/high-martial-arts-starting-at-f-rank-upgrade-me-to-sss/) — catalog
