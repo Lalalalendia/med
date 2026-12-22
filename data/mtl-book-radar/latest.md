@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-21T09:37:04+00:00
+Run: 2026-12-22T09:31:24+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -10,23 +10,27 @@ Run: 2026-12-21T09:37:04+00:00
 | tomatomtl | disabled | 0 | 0 | 0 |  |
 | fanmtl | disabled | 0 | 0 | 0 |  |
 | ranobes | disabled | 0 | 0 | 0 |  |
-| mtl-novel | ok | 10 | 5 | 0 |  |
+| mtl-novel | ok | 10 | 9 | 0 |  |
 | readnovelmtl | disabled | 0 | 0 | 0 |  |
 
 ## Newly observed URLs
 
-- **wtr-lab** `127024` [Exposed by Archaeology, the Whole World Thinks I am an Immortal](https://wtr-lab.com/en/novel/127024/exposed-by-archaeology-the-whole-world-thinks-i-am-an-immortal) — catalog
-- **wtr-lab** `127249` [Ninja World: Yuta Otokoku, Intercepting Kushina at the Star](https://wtr-lab.com/en/novel/127249/ninja-world-yuta-otokoku-intercepting-kushina-at-the-star) — catalog
-- **wtr-lab** `126435` [What a Random Passerby! He Actually Managed to Bewitch the F4 of the Prestigious Academy](https://wtr-lab.com/en/novel/126435/what-a-random-passerby-he-actually-managed-to-bewitch-the-f-4-of-the-prestigious-academy) — catalog
-- **wtr-lab** `127201` [The Four Members of the Elite Academy Were Completely Fooled by My Online Romance](https://wtr-lab.com/en/novel/127201/the-four-members-of-the-elite-academy-were-completely-fooled-by-my-online-romance) — catalog
-- **wtr-lab** `127188` [Transformed Into the Strongest Witch, and Now All the Magical Girls Have Gone Crazy](https://wtr-lab.com/en/novel/127188/transformed-into-the-strongest-witch-and-now-all-the-magical-girls-have-gone-crazy) — catalog
-- **wtr-lab** `127247` [Ninja World: The Immortal Alucard](https://wtr-lab.com/en/novel/127247/ninja-world-the-immortal-alucard) — catalog
-- **wtr-lab** `127235` [Courtyard House: University Graduate Goes to Factory, Purifying Animals](https://wtr-lab.com/en/novel/127235/courtyard-house-university-graduate-goes-to-factory-purifying-animals) — catalog
-- **wtr-lab** `127248` [Pirates: Nami-chan Advises Me to Be More of a Flirt!](https://wtr-lab.com/en/novel/127248/pirates-nami-chan-advises-me-to-be-more-of-a-flirt) — catalog
-- **wtr-lab** `127542` [Starting with One Yuan, Instant Kill Full-level Drawing Sword Technique](https://wtr-lab.com/en/novel/127542/starting-with-one-yuan-instant-kill-full-level-drawing-sword-technique) — catalog
-- **wtr-lab** `127527` [Control the Space, Dominate the Xingan Mountains](https://wtr-lab.com/en/novel/127527/control-the-space-dominate-the-xingan-mountains) — catalog
-- **mtl-novel** `rebirth-of-the-american-tyrant` [Rebirth of the American Tyrant](https://mtl-novel.com/novel/rebirth-of-the-american-tyrant/) — catalog
-- **mtl-novel** `i-can-copy-talents` [I can copy talents](https://mtl-novel.com/novel/i-can-copy-talents/) — catalog
-- **mtl-novel** `battle-through-the-heavens-i-started-with-a-horse-talisman` [Battle Through the Heavens: I Started with a Horse Talisman](https://mtl-novel.com/novel/battle-through-the-heavens-i-started-with-a-horse-talisman/) — catalog
-- **mtl-novel** `the-original-gods-origins-were-as-the-personal-ninja-of-the-thunder-general` [The original god’s origins were as the personal ninja of the thunder general](https://mtl-novel.com/novel/the-original-gods-origins-were-as-the-personal-ninja-of-the-thunder-general/) — catalog
-- **mtl-novel** `high-martial-arts-starting-at-f-rank-upgrade-me-to-sss` [High Martial Arts: Starting at F-rank? Upgrade Me to SSS!](https://mtl-novel.com/novel/high-martial-arts-starting-at-f-rank-upgrade-me-to-sss/) — catalog
+- **wtr-lab** `127635` [Soul Land: Taotie Devours the Heavens](https://wtr-lab.com/en/novel/127635/soul-land-taotie-devours-the-heavens) — catalog
+- **wtr-lab** `127634` [Soul Land: Starting with a Sign-in and Stat Allocation System](https://wtr-lab.com/en/novel/127634/soul-land-starting-with-a-sign-in-and-stat-allocation-system) — catalog
+- **wtr-lab** `127593` [Steampunk: From Journalist to Evil God](https://wtr-lab.com/en/novel/127593/steampunk-from-journalist-to-evil-god) — catalog
+- **wtr-lab** `127569` [Pirates: This Marine is Way Too Despicable!](https://wtr-lab.com/en/novel/127569/pirates-this-marine-is-way-too-despicable) — catalog
+- **wtr-lab** `127633` [Soul Land: Huo Yuhao Returns from Soul Land 1](https://wtr-lab.com/en/novel/127633/soul-land-huo-yuhao-returns-from-soul-land-1) — catalog
+- **wtr-lab** `127603` [Delicate and Fierce Women of the 70s, They Emptied the Treasure Trove and Went on a Killing Spree](https://wtr-lab.com/en/novel/127603/delicate-and-fierce-women-of-the-70-s-they-emptied-the-treasure-trove-and-went-on-a-killing-spree) — catalog
+- **wtr-lab** `127586` [All Gods, I Choose Pangu to Create Heaven and Earth](https://wtr-lab.com/en/novel/127586/all-gods-i-choose-pangu-to-create-heaven-and-earth) — catalog
+- **wtr-lab** `127207` [Chinese Martial Arts: Starting from the Martial Arts Competitions of All Ages](https://wtr-lab.com/en/novel/127207/chinese-martial-arts-starting-from-the-martial-arts-competitions-of-all-ages) — catalog
+- **wtr-lab** `127480` [Block World: Gray Tech, Powered by Voltage!](https://wtr-lab.com/en/novel/127480/block-world-gray-tech-powered-by-voltage) — catalog
+- **wtr-lab** `127613` [80s: I'm Insane! I Gave Birth Right After Transmigrating Into the Book](https://wtr-lab.com/en/novel/127613/80-s-im-insane-i-gave-birth-right-after-transmigrating-into-the-book) — catalog
+- **mtl-novel** `beast-control-starts-from-zero-points` [Beast control starts from zero points](https://mtl-novel.com/novel/beast-control-starts-from-zero-points/) — catalog
+- **mtl-novel** `chaos-heavenly-emperor-technique` [Chaos Heavenly Emperor Technique](https://mtl-novel.com/novel/chaos-heavenly-emperor-technique/) — catalog
+- **mtl-novel** `in-the-universe-online-game-i-can-specify-the-drop` [In the universe online game, I can specify the drop](https://mtl-novel.com/novel/in-the-universe-online-game-i-can-specify-the-drop/) — catalog
+- **mtl-novel** `cyberpunk-but-urban` [Cyberpunk, But Urban](https://mtl-novel.com/novel/cyberpunk-but-urban/) — catalog
+- **mtl-novel** `my-family-is-cultivating-immortality-i-have-a-realm-breaking-bead` [My Family is Cultivating Immortality. I Have a Realm-breaking Bead.](https://mtl-novel.com/novel/my-family-is-cultivating-immortality-i-have-a-realm-breaking-bead/) — catalog
+- **mtl-novel** `douluo-dalu-the-violent-martial-soul-which-automatically-improves-and-evolves` [Douluo Dalu: The Violent Martial Soul, Which Automatically Improves and Evolves](https://mtl-novel.com/novel/douluo-dalu-the-violent-martial-soul-which-automatically-improves-and-evolves/) — catalog
+- **mtl-novel** `douluo-blue-silver-grass-fortunately-i-have-a-synthesizer` [Douluo: Blue Silver Grass? Fortunately I Have a Synthesizer](https://mtl-novel.com/novel/douluo-blue-silver-grass-fortunately-i-have-a-synthesizer/) — catalog
+- **mtl-novel** `quick-transmigration-the-host-has-gone-mad` [Quick Transmigration: The Host Has Gone Mad](https://mtl-novel.com/novel/quick-transmigration-the-host-has-gone-mad/) — catalog
+- **mtl-novel** `magic-sand-sculpture-with-both-hands-i-became-the-first-in-the-whole-school` [Magic Sand Sculpture with Both Hands, I Became the First in the Whole School](https://mtl-novel.com/novel/magic-sand-sculpture-with-both-hands-i-became-the-first-in-the-whole-school/) — catalog
