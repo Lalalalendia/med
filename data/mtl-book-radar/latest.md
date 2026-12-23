@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-22T09:31:24+00:00
+Run: 2026-12-23T09:03:20+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -10,27 +10,28 @@ Run: 2026-12-22T09:31:24+00:00
 | tomatomtl | disabled | 0 | 0 | 0 |  |
 | fanmtl | disabled | 0 | 0 | 0 |  |
 | ranobes | disabled | 0 | 0 | 0 |  |
-| mtl-novel | ok | 10 | 9 | 0 |  |
+| mtl-novel | ok | 10 | 10 | 0 |  |
 | readnovelmtl | disabled | 0 | 0 | 0 |  |
 
 ## Newly observed URLs
 
-- **wtr-lab** `127635` [Soul Land: Taotie Devours the Heavens](https://wtr-lab.com/en/novel/127635/soul-land-taotie-devours-the-heavens) — catalog
-- **wtr-lab** `127634` [Soul Land: Starting with a Sign-in and Stat Allocation System](https://wtr-lab.com/en/novel/127634/soul-land-starting-with-a-sign-in-and-stat-allocation-system) — catalog
-- **wtr-lab** `127593` [Steampunk: From Journalist to Evil God](https://wtr-lab.com/en/novel/127593/steampunk-from-journalist-to-evil-god) — catalog
-- **wtr-lab** `127569` [Pirates: This Marine is Way Too Despicable!](https://wtr-lab.com/en/novel/127569/pirates-this-marine-is-way-too-despicable) — catalog
-- **wtr-lab** `127633` [Soul Land: Huo Yuhao Returns from Soul Land 1](https://wtr-lab.com/en/novel/127633/soul-land-huo-yuhao-returns-from-soul-land-1) — catalog
-- **wtr-lab** `127603` [Delicate and Fierce Women of the 70s, They Emptied the Treasure Trove and Went on a Killing Spree](https://wtr-lab.com/en/novel/127603/delicate-and-fierce-women-of-the-70-s-they-emptied-the-treasure-trove-and-went-on-a-killing-spree) — catalog
-- **wtr-lab** `127586` [All Gods, I Choose Pangu to Create Heaven and Earth](https://wtr-lab.com/en/novel/127586/all-gods-i-choose-pangu-to-create-heaven-and-earth) — catalog
-- **wtr-lab** `127207` [Chinese Martial Arts: Starting from the Martial Arts Competitions of All Ages](https://wtr-lab.com/en/novel/127207/chinese-martial-arts-starting-from-the-martial-arts-competitions-of-all-ages) — catalog
-- **wtr-lab** `127480` [Block World: Gray Tech, Powered by Voltage!](https://wtr-lab.com/en/novel/127480/block-world-gray-tech-powered-by-voltage) — catalog
-- **wtr-lab** `127613` [80s: I'm Insane! I Gave Birth Right After Transmigrating Into the Book](https://wtr-lab.com/en/novel/127613/80-s-im-insane-i-gave-birth-right-after-transmigrating-into-the-book) — catalog
-- **mtl-novel** `beast-control-starts-from-zero-points` [Beast control starts from zero points](https://mtl-novel.com/novel/beast-control-starts-from-zero-points/) — catalog
-- **mtl-novel** `chaos-heavenly-emperor-technique` [Chaos Heavenly Emperor Technique](https://mtl-novel.com/novel/chaos-heavenly-emperor-technique/) — catalog
-- **mtl-novel** `in-the-universe-online-game-i-can-specify-the-drop` [In the universe online game, I can specify the drop](https://mtl-novel.com/novel/in-the-universe-online-game-i-can-specify-the-drop/) — catalog
-- **mtl-novel** `cyberpunk-but-urban` [Cyberpunk, But Urban](https://mtl-novel.com/novel/cyberpunk-but-urban/) — catalog
-- **mtl-novel** `my-family-is-cultivating-immortality-i-have-a-realm-breaking-bead` [My Family is Cultivating Immortality. I Have a Realm-breaking Bead.](https://mtl-novel.com/novel/my-family-is-cultivating-immortality-i-have-a-realm-breaking-bead/) — catalog
-- **mtl-novel** `douluo-dalu-the-violent-martial-soul-which-automatically-improves-and-evolves` [Douluo Dalu: The Violent Martial Soul, Which Automatically Improves and Evolves](https://mtl-novel.com/novel/douluo-dalu-the-violent-martial-soul-which-automatically-improves-and-evolves/) — catalog
-- **mtl-novel** `douluo-blue-silver-grass-fortunately-i-have-a-synthesizer` [Douluo: Blue Silver Grass? Fortunately I Have a Synthesizer](https://mtl-novel.com/novel/douluo-blue-silver-grass-fortunately-i-have-a-synthesizer/) — catalog
-- **mtl-novel** `quick-transmigration-the-host-has-gone-mad` [Quick Transmigration: The Host Has Gone Mad](https://mtl-novel.com/novel/quick-transmigration-the-host-has-gone-mad/) — catalog
-- **mtl-novel** `magic-sand-sculpture-with-both-hands-i-became-the-first-in-the-whole-school` [Magic Sand Sculpture with Both Hands, I Became the First in the Whole School](https://mtl-novel.com/novel/magic-sand-sculpture-with-both-hands-i-became-the-first-in-the-whole-school/) — catalog
+- **wtr-lab** `128088` [Ninja World; Gojo Reborn As Ninja World](https://wtr-lab.com/en/novel/128088/ninja-world-gojo-reborn-as-ninja-world) — catalog
+- **wtr-lab** `128083` [Driving a Taxi in the World of American Comics](https://wtr-lab.com/en/novel/128083/driving-a-taxi-in-the-world-of-american-comics) — catalog
+- **wtr-lab** `128081` [Pirates: The Slacking Fruit Awakens, Straw Hat Pirate Begs Me Not to Sleep](https://wtr-lab.com/en/novel/128081/pirates-the-slacking-fruit-awakens-straw-hat-pirate-begs-me-not-to-sleep) — catalog
+- **wtr-lab** `127495` [The Wicked Farmer’s Wife Has a Magical Space: Getting Rich and Living the Good Life](https://wtr-lab.com/en/novel/127495/the-wicked-farmers-wife-has-a-magical-space-getting-rich-and-living-the-good-life) — catalog
+- **wtr-lab** `128096` [Ninja World: The Sixth Brother's Transmigration Was Exposed by the Sky Screen](https://wtr-lab.com/en/novel/128096/ninja-world-the-sixth-brothers-transmigration-was-exposed-by-the-sky-screen) — catalog
+- **wtr-lab** `127713` [The Gold Medal is Yours, You are Mine](https://wtr-lab.com/en/novel/127713/the-gold-medal-is-yours-you-are-mine) — catalog
+- **wtr-lab** `128051` [Anime Crossover: Underworld System, This Strategy is Wrong!](https://wtr-lab.com/en/novel/128051/anime-crossover-underworld-system-this-strategy-is-wrong) — catalog
+- **wtr-lab** `128041` [Anime Crossover: I Became a Legendary Investigator in Tokyo](https://wtr-lab.com/en/novel/128041/anime-crossover-i-became-a-legendary-investigator-in-tokyo) — catalog
+- **wtr-lab** `128094` [You Don't Want the Yandere Male Lord, Then I Will Take Him Away Without Sending Him Away](https://wtr-lab.com/en/novel/128094/you-dont-want-the-yandere-male-lord-then-i-will-take-him-away-without-sending-him-away) — catalog
+- **wtr-lab** `128072` [Ninja World: Simplifying Basic Cultivation Makes Me Invincible](https://wtr-lab.com/en/novel/128072/ninja-world-simplifying-basic-cultivation-makes-me-invincible) — catalog
+- **mtl-novel** `douluo-continent-manipulate-your-emotions-to-get-card-rewards-2` [Douluo Continent: Manipulate Your Emotions to Get Card Rewards!](https://mtl-novel.com/novel/douluo-continent-manipulate-your-emotions-to-get-card-rewards-2/) — catalog
+- **mtl-novel** `douluo-the-dragon-king-the-descent-of-the-gods` [Douluo: The Dragon King – the Descent of the Gods](https://mtl-novel.com/novel/douluo-the-dragon-king-the-descent-of-the-gods/) — catalog
+- **mtl-novel** `i-formed-the-strongest-swordsman-group` [I formed the strongest swordsman group](https://mtl-novel.com/novel/i-formed-the-strongest-swordsman-group/) — catalog
+- **mtl-novel** `douluo-dalu-just-an-ordinary-mage` [Douluo Dalu: Just an Ordinary Mage](https://mtl-novel.com/novel/douluo-dalu-just-an-ordinary-mage/) — catalog
+- **mtl-novel** `douluo-dalu-koi-fish-martial-soul-luck-based-soul-master` [Douluo Dalu: Koi Fish Martial Soul, Luck-based Soul Master](https://mtl-novel.com/novel/douluo-dalu-koi-fish-martial-soul-luck-based-soul-master/) — catalog
+- **mtl-novel** `douluo-because-he-was-afraid-of-dying-he-maxed-out-his-defense` [Douluo: Because He Was Afraid of Dying, He Maxed Out His Defense](https://mtl-novel.com/novel/douluo-because-he-was-afraid-of-dying-he-maxed-out-his-defense/) — catalog
+- **mtl-novel** `lebron-bailed-i-bought-the-cavs-and-went-all-in-on-curry` [Lebron Bailed? I Bought the Cavs and Went All-in on Curry](https://mtl-novel.com/novel/lebron-bailed-i-bought-the-cavs-and-went-all-in-on-curry/) — catalog
+- **mtl-novel** `mecha-star-wars` [Mecha Star Wars](https://mtl-novel.com/novel/mecha-star-wars/) — catalog
+- **mtl-novel** `text-based-martial-arts-a-nighttime-rendezvous-with-the-gang-leaders-wife-in-a-dilapidated-temple-at-the-start-of-the-story` [Text-based Martial Arts: A Nighttime Rendezvous with the Gang Leader’s Wife in a Dilapidated Temple at the Start of the Story](https://mtl-novel.com/novel/text-based-martial-arts-a-nighttime-rendezvous-with-the-gang-leaders-wife-in-a-dilapidated-temple-at-the-start-of-the-story/) — catalog
+- **mtl-novel** `welcome-to-weird-game` [Welcome to Weird Game](https://mtl-novel.com/novel/welcome-to-weird-game/) — catalog
