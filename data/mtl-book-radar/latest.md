@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-23T09:03:20+00:00
+Run: 2026-12-24T09:18:04+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-23T09:03:20+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `128088` [Ninja World; Gojo Reborn As Ninja World](https://wtr-lab.com/en/novel/128088/ninja-world-gojo-reborn-as-ninja-world) — catalog
-- **wtr-lab** `128083` [Driving a Taxi in the World of American Comics](https://wtr-lab.com/en/novel/128083/driving-a-taxi-in-the-world-of-american-comics) — catalog
-- **wtr-lab** `128081` [Pirates: The Slacking Fruit Awakens, Straw Hat Pirate Begs Me Not to Sleep](https://wtr-lab.com/en/novel/128081/pirates-the-slacking-fruit-awakens-straw-hat-pirate-begs-me-not-to-sleep) — catalog
-- **wtr-lab** `127495` [The Wicked Farmer’s Wife Has a Magical Space: Getting Rich and Living the Good Life](https://wtr-lab.com/en/novel/127495/the-wicked-farmers-wife-has-a-magical-space-getting-rich-and-living-the-good-life) — catalog
-- **wtr-lab** `128096` [Ninja World: The Sixth Brother's Transmigration Was Exposed by the Sky Screen](https://wtr-lab.com/en/novel/128096/ninja-world-the-sixth-brothers-transmigration-was-exposed-by-the-sky-screen) — catalog
-- **wtr-lab** `127713` [The Gold Medal is Yours, You are Mine](https://wtr-lab.com/en/novel/127713/the-gold-medal-is-yours-you-are-mine) — catalog
-- **wtr-lab** `128051` [Anime Crossover: Underworld System, This Strategy is Wrong!](https://wtr-lab.com/en/novel/128051/anime-crossover-underworld-system-this-strategy-is-wrong) — catalog
-- **wtr-lab** `128041` [Anime Crossover: I Became a Legendary Investigator in Tokyo](https://wtr-lab.com/en/novel/128041/anime-crossover-i-became-a-legendary-investigator-in-tokyo) — catalog
-- **wtr-lab** `128094` [You Don't Want the Yandere Male Lord, Then I Will Take Him Away Without Sending Him Away](https://wtr-lab.com/en/novel/128094/you-dont-want-the-yandere-male-lord-then-i-will-take-him-away-without-sending-him-away) — catalog
-- **wtr-lab** `128072` [Ninja World: Simplifying Basic Cultivation Makes Me Invincible](https://wtr-lab.com/en/novel/128072/ninja-world-simplifying-basic-cultivation-makes-me-invincible) — catalog
-- **mtl-novel** `douluo-continent-manipulate-your-emotions-to-get-card-rewards-2` [Douluo Continent: Manipulate Your Emotions to Get Card Rewards!](https://mtl-novel.com/novel/douluo-continent-manipulate-your-emotions-to-get-card-rewards-2/) — catalog
-- **mtl-novel** `douluo-the-dragon-king-the-descent-of-the-gods` [Douluo: The Dragon King – the Descent of the Gods](https://mtl-novel.com/novel/douluo-the-dragon-king-the-descent-of-the-gods/) — catalog
-- **mtl-novel** `i-formed-the-strongest-swordsman-group` [I formed the strongest swordsman group](https://mtl-novel.com/novel/i-formed-the-strongest-swordsman-group/) — catalog
-- **mtl-novel** `douluo-dalu-just-an-ordinary-mage` [Douluo Dalu: Just an Ordinary Mage](https://mtl-novel.com/novel/douluo-dalu-just-an-ordinary-mage/) — catalog
-- **mtl-novel** `douluo-dalu-koi-fish-martial-soul-luck-based-soul-master` [Douluo Dalu: Koi Fish Martial Soul, Luck-based Soul Master](https://mtl-novel.com/novel/douluo-dalu-koi-fish-martial-soul-luck-based-soul-master/) — catalog
-- **mtl-novel** `douluo-because-he-was-afraid-of-dying-he-maxed-out-his-defense` [Douluo: Because He Was Afraid of Dying, He Maxed Out His Defense](https://mtl-novel.com/novel/douluo-because-he-was-afraid-of-dying-he-maxed-out-his-defense/) — catalog
-- **mtl-novel** `lebron-bailed-i-bought-the-cavs-and-went-all-in-on-curry` [Lebron Bailed? I Bought the Cavs and Went All-in on Curry](https://mtl-novel.com/novel/lebron-bailed-i-bought-the-cavs-and-went-all-in-on-curry/) — catalog
-- **mtl-novel** `mecha-star-wars` [Mecha Star Wars](https://mtl-novel.com/novel/mecha-star-wars/) — catalog
-- **mtl-novel** `text-based-martial-arts-a-nighttime-rendezvous-with-the-gang-leaders-wife-in-a-dilapidated-temple-at-the-start-of-the-story` [Text-based Martial Arts: A Nighttime Rendezvous with the Gang Leader’s Wife in a Dilapidated Temple at the Start of the Story](https://mtl-novel.com/novel/text-based-martial-arts-a-nighttime-rendezvous-with-the-gang-leaders-wife-in-a-dilapidated-temple-at-the-start-of-the-story/) — catalog
-- **mtl-novel** `welcome-to-weird-game` [Welcome to Weird Game](https://mtl-novel.com/novel/welcome-to-weird-game/) — catalog
+- **wtr-lab** `128366` [Uma Musume Pretty Derby, But the System is Curse World](https://wtr-lab.com/en/novel/128366/uma-musume-pretty-derby-but-the-system-is-curse-world) — catalog
+- **wtr-lab** `128427` [F-level Talent, S-level Skills](https://wtr-lab.com/en/novel/128427/f-level-talent-s-level-skills) — catalog
+- **wtr-lab** `128098` [Under One Person: I am the Gu-body Saint Child](https://wtr-lab.com/en/novel/128098/under-one-person-i-am-the-gu-body-saint-child) — catalog
+- **wtr-lab** `128274` [The Ming Dynasty Reboot: At the Tender Age of Three, He Ascends the Throne and Becomes Emperor](https://wtr-lab.com/en/novel/128274/the-ming-dynasty-reboot-at-the-tender-age-of-three-he-ascends-the-throne-and-becomes-emperor) — catalog
+- **wtr-lab** `128404` [Primordial Era: Starting with the Righteous Qi of Pangu and the Conferment of Gods](https://wtr-lab.com/en/novel/128404/primordial-era-starting-with-the-righteous-qi-of-pangu-and-the-conferment-of-gods) — catalog
+- **wtr-lab** `128308` [Just Adopted a Little Sister, and Everyone Around Me is a Yandere](https://wtr-lab.com/en/novel/128308/just-adopted-a-little-sister-and-everyone-around-me-is-a-yandere) — catalog
+- **wtr-lab** `128184` [Chinese Entertainment 2008: Starting from Hong Kong](https://wtr-lab.com/en/novel/128184/chinese-entertainment-2008-starting-from-hong-kong) — catalog
+- **wtr-lab** `128364` [Reborn in the '70s, Reclaiming Her Space and Pampered by a Military Bigshot](https://wtr-lab.com/en/novel/128364/reborn-in-the-70-s-reclaiming-her-space-and-pampered-by-a-military-bigshot) — catalog
+- **wtr-lab** `128411` [Primordial Era: Spirit Bamboo Brings Treasures and Rebirth](https://wtr-lab.com/en/novel/128411/primordial-era-spirit-bamboo-brings-treasures-and-rebirth) — catalog
+- **wtr-lab** `126452` [DNF: The Otherworld Ghost Swordsman](https://wtr-lab.com/en/novel/126452/dnf-the-otherworld-ghost-swordsman) — catalog
+- **mtl-novel** `rebirth-07-starting-from-counterfeit-phones-to-dominate-the-world` [Rebirth 07: Starting from Counterfeit Phones to Dominate the World](https://mtl-novel.com/novel/rebirth-07-starting-from-counterfeit-phones-to-dominate-the-world/) — catalog
+- **mtl-novel** `global-cultivation-only-my-mall-has-prices-decreased-by-one-billion-times` [Global Cultivation: Only My Mall Has Prices Decreased by One Billion Times](https://mtl-novel.com/novel/global-cultivation-only-my-mall-has-prices-decreased-by-one-billion-times/) — catalog
+- **mtl-novel** `my-ice-queen-ceo` [My Ice Queen Ceo](https://mtl-novel.com/novel/my-ice-queen-ceo/) — catalog
+- **mtl-novel** `saved-drugged-female-ceo-in-bar-she-insists-on-marrying-me-after-one-night` [Saved Drugged Female Ceo in Bar, She Insists on Marrying Me After One Night](https://mtl-novel.com/novel/saved-drugged-female-ceo-in-bar-she-insists-on-marrying-me-after-one-night/) — catalog
+- **mtl-novel** `one-piece-unlimited-stamina-at-the-start-joining-whitebeard` [One Piece: Unlimited Stamina at the Start, Joining Whitebeard](https://mtl-novel.com/novel/one-piece-unlimited-stamina-at-the-start-joining-whitebeard/) — catalog
+- **mtl-novel** `naruto-sweeping-through-the-ninja-world-with-a-gacha-system-the-uchiha-way` [Naruto: Sweeping Through the Ninja World with a Gacha System—the Uchiha Way](https://mtl-novel.com/novel/naruto-sweeping-through-the-ninja-world-with-a-gacha-system-the-uchiha-way/) — catalog
+- **mtl-novel** `douluo-dalu-martial-soul-satellite-one-star-maker-chain-per-day` [Douluo Dalu: Martial Soul Satellite, One Star-maker Chain Per Day](https://mtl-novel.com/novel/douluo-dalu-martial-soul-satellite-one-star-maker-chain-per-day/) — catalog
+- **mtl-novel** `douluo-dalu-sister-qian-renxue-brother-huo-yuhao` [Douluo Dalu: Sister Qian Renxue, Brother Huo Yuhao!](https://mtl-novel.com/novel/douluo-dalu-sister-qian-renxue-brother-huo-yuhao/) — catalog
+- **mtl-novel** `naruto-exposing-the-truth-behind-the-uchiha-massacre` [Naruto: Exposing the Truth Behind the Uchiha Massacre](https://mtl-novel.com/novel/naruto-exposing-the-truth-behind-the-uchiha-massacre/) — catalog
+- **mtl-novel** `douluo-dalu-i-took-young-bibi-dong-as-my-disciple-then-the-heavenly-screen-exposed-my-actions-in-a-parallel-world` [Douluo Dalu: I Took Young Bibi Dong As My Disciple, Then the Heavenly Screen Exposed My Actions in a Parallel World](https://mtl-novel.com/novel/douluo-dalu-i-took-young-bibi-dong-as-my-disciple-then-the-heavenly-screen-exposed-my-actions-in-a-parallel-world/) — catalog
