@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-24T09:18:04+00:00
+Run: 2026-12-25T09:28:54+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-24T09:18:04+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `128366` [Uma Musume Pretty Derby, But the System is Curse World](https://wtr-lab.com/en/novel/128366/uma-musume-pretty-derby-but-the-system-is-curse-world) — catalog
-- **wtr-lab** `128427` [F-level Talent, S-level Skills](https://wtr-lab.com/en/novel/128427/f-level-talent-s-level-skills) — catalog
-- **wtr-lab** `128098` [Under One Person: I am the Gu-body Saint Child](https://wtr-lab.com/en/novel/128098/under-one-person-i-am-the-gu-body-saint-child) — catalog
-- **wtr-lab** `128274` [The Ming Dynasty Reboot: At the Tender Age of Three, He Ascends the Throne and Becomes Emperor](https://wtr-lab.com/en/novel/128274/the-ming-dynasty-reboot-at-the-tender-age-of-three-he-ascends-the-throne-and-becomes-emperor) — catalog
-- **wtr-lab** `128404` [Primordial Era: Starting with the Righteous Qi of Pangu and the Conferment of Gods](https://wtr-lab.com/en/novel/128404/primordial-era-starting-with-the-righteous-qi-of-pangu-and-the-conferment-of-gods) — catalog
-- **wtr-lab** `128308` [Just Adopted a Little Sister, and Everyone Around Me is a Yandere](https://wtr-lab.com/en/novel/128308/just-adopted-a-little-sister-and-everyone-around-me-is-a-yandere) — catalog
-- **wtr-lab** `128184` [Chinese Entertainment 2008: Starting from Hong Kong](https://wtr-lab.com/en/novel/128184/chinese-entertainment-2008-starting-from-hong-kong) — catalog
-- **wtr-lab** `128364` [Reborn in the '70s, Reclaiming Her Space and Pampered by a Military Bigshot](https://wtr-lab.com/en/novel/128364/reborn-in-the-70-s-reclaiming-her-space-and-pampered-by-a-military-bigshot) — catalog
-- **wtr-lab** `128411` [Primordial Era: Spirit Bamboo Brings Treasures and Rebirth](https://wtr-lab.com/en/novel/128411/primordial-era-spirit-bamboo-brings-treasures-and-rebirth) — catalog
-- **wtr-lab** `126452` [DNF: The Otherworld Ghost Swordsman](https://wtr-lab.com/en/novel/126452/dnf-the-otherworld-ghost-swordsman) — catalog
-- **mtl-novel** `rebirth-07-starting-from-counterfeit-phones-to-dominate-the-world` [Rebirth 07: Starting from Counterfeit Phones to Dominate the World](https://mtl-novel.com/novel/rebirth-07-starting-from-counterfeit-phones-to-dominate-the-world/) — catalog
-- **mtl-novel** `global-cultivation-only-my-mall-has-prices-decreased-by-one-billion-times` [Global Cultivation: Only My Mall Has Prices Decreased by One Billion Times](https://mtl-novel.com/novel/global-cultivation-only-my-mall-has-prices-decreased-by-one-billion-times/) — catalog
-- **mtl-novel** `my-ice-queen-ceo` [My Ice Queen Ceo](https://mtl-novel.com/novel/my-ice-queen-ceo/) — catalog
-- **mtl-novel** `saved-drugged-female-ceo-in-bar-she-insists-on-marrying-me-after-one-night` [Saved Drugged Female Ceo in Bar, She Insists on Marrying Me After One Night](https://mtl-novel.com/novel/saved-drugged-female-ceo-in-bar-she-insists-on-marrying-me-after-one-night/) — catalog
-- **mtl-novel** `one-piece-unlimited-stamina-at-the-start-joining-whitebeard` [One Piece: Unlimited Stamina at the Start, Joining Whitebeard](https://mtl-novel.com/novel/one-piece-unlimited-stamina-at-the-start-joining-whitebeard/) — catalog
-- **mtl-novel** `naruto-sweeping-through-the-ninja-world-with-a-gacha-system-the-uchiha-way` [Naruto: Sweeping Through the Ninja World with a Gacha System—the Uchiha Way](https://mtl-novel.com/novel/naruto-sweeping-through-the-ninja-world-with-a-gacha-system-the-uchiha-way/) — catalog
-- **mtl-novel** `douluo-dalu-martial-soul-satellite-one-star-maker-chain-per-day` [Douluo Dalu: Martial Soul Satellite, One Star-maker Chain Per Day](https://mtl-novel.com/novel/douluo-dalu-martial-soul-satellite-one-star-maker-chain-per-day/) — catalog
-- **mtl-novel** `douluo-dalu-sister-qian-renxue-brother-huo-yuhao` [Douluo Dalu: Sister Qian Renxue, Brother Huo Yuhao!](https://mtl-novel.com/novel/douluo-dalu-sister-qian-renxue-brother-huo-yuhao/) — catalog
-- **mtl-novel** `naruto-exposing-the-truth-behind-the-uchiha-massacre` [Naruto: Exposing the Truth Behind the Uchiha Massacre](https://mtl-novel.com/novel/naruto-exposing-the-truth-behind-the-uchiha-massacre/) — catalog
-- **mtl-novel** `douluo-dalu-i-took-young-bibi-dong-as-my-disciple-then-the-heavenly-screen-exposed-my-actions-in-a-parallel-world` [Douluo Dalu: I Took Young Bibi Dong As My Disciple, Then the Heavenly Screen Exposed My Actions in a Parallel World](https://mtl-novel.com/novel/douluo-dalu-i-took-young-bibi-dong-as-my-disciple-then-the-heavenly-screen-exposed-my-actions-in-a-parallel-world/) — catalog
+- **wtr-lab** `128882` [Cultivating Immortality for All: I Can Rewrite My Life's Script](https://wtr-lab.com/en/novel/128882/cultivating-immortality-for-all-i-can-rewrite-my-lifes-script) — catalog
+- **wtr-lab** `127205` [Urban Judge Uses Martial Arts As His Pen](https://wtr-lab.com/en/novel/127205/urban-judge-uses-martial-arts-as-his-pen) — catalog
+- **wtr-lab** `128570` [Fake Marriage in the 1970s: After Getting Pregnant with Twins, the Commander Stopped Pretending](https://wtr-lab.com/en/novel/128570/fake-marriage-in-the-1970-s-after-getting-pregnant-with-twins-the-commander-stopped-pretending) — catalog
+- **wtr-lab** `128796` [The Beloved Junior Sister Farms, and Her Sect Becomes Famous](https://wtr-lab.com/en/novel/128796/the-beloved-junior-sister-farms-and-her-sect-becomes-famous) — catalog
+- **wtr-lab** `128163` [The Leisurely Life of a Stay-at-home Dad in the Mountains](https://wtr-lab.com/en/novel/128163/the-leisurely-life-of-a-stay-at-home-dad-in-the-mountains) — catalog
+- **wtr-lab** `128906` [Soul Land Continent V Huo Yuhao, a Template from Battle Through the Heavens, Defeats the Hydrogen God King](https://wtr-lab.com/en/novel/128906/soul-land-continent-v-huo-yuhao-a-template-from-battle-through-the-heavens-defeats-the-hydrogen-god-king) — catalog
+- **wtr-lab** `128710` [The Couple Both Dressed in 1970s Clothes, Each More Eccentric Than the Other](https://wtr-lab.com/en/novel/128710/the-couple-both-dressed-in-1970-s-clothes-each-more-eccentric-than-the-other) — catalog
+- **wtr-lab** `128311` [The Useless Mixed-spirit-root Cultivator Who Turned a Declining Sect Into a Land of Abundance](https://wtr-lab.com/en/novel/128311/the-useless-mixed-spirit-root-cultivator-who-turned-a-declining-sect-into-a-land-of-abundance) — catalog
+- **wtr-lab** `128203` [Reborn in the Apocalypse: Relying on Space to Win Effortlessly](https://wtr-lab.com/en/novel/128203/reborn-in-the-apocalypse-relying-on-space-to-win-effortlessly) — catalog
+- **wtr-lab** `127691` [Fairy Fruit Supplier](https://wtr-lab.com/en/novel/127691/fairy-fruit-supplier) — catalog
+- **mtl-novel** `the-world-of-film-and-television-starting-with-little-joy` [The World of Film and Television: Starting with Little Joy](https://mtl-novel.com/novel/the-world-of-film-and-television-starting-with-little-joy/) — catalog
+- **mtl-novel** `honkai-simulator-but-useless` [Honkai Simulator, But Useless](https://mtl-novel.com/novel/honkai-simulator-but-useless/) — catalog
+- **mtl-novel** `sky-curtain-molecular-anthropology` [Sky Curtain: Molecular Anthropology](https://mtl-novel.com/novel/sky-curtain-molecular-anthropology/) — catalog
+- **mtl-novel** `squandered-200-million-euros-boxing-champion-reborn-to-reverse-his-life` [Squandered 200 Million Euros? Boxing Champion Reborn to Reverse His Life](https://mtl-novel.com/novel/squandered-200-million-euros-boxing-champion-reborn-to-reverse-his-life/) — catalog
+- **mtl-novel** `a-traditional-cultivator-in-a-female-oriented-cultivation-world` [A Traditional Cultivator in a Female-oriented Cultivation World](https://mtl-novel.com/novel/a-traditional-cultivator-in-a-female-oriented-cultivation-world/) — catalog
+- **mtl-novel** `survival-starting-with-arrogance-i-rank-above-the-gods` [Survival: Starting with Arrogance, I Rank Above the Gods](https://mtl-novel.com/novel/survival-starting-with-arrogance-i-rank-above-the-gods/) — catalog
+- **mtl-novel** `honkai-god-tier-simulator-i-snatched-elysia-away` [Honkai: God-tier Simulator, I Snatched Elysia Away](https://mtl-novel.com/novel/honkai-god-tier-simulator-i-snatched-elysia-away/) — catalog
+- **mtl-novel** `i-homelander` [I, Homelander](https://mtl-novel.com/novel/i-homelander/) — catalog
+- **mtl-novel** `sequence-highway-i-awaken-the-merchant-sequence` [Sequence Highway: I Awaken the Merchant Sequence](https://mtl-novel.com/novel/sequence-highway-i-awaken-the-merchant-sequence/) — catalog
+- **mtl-novel** `fairy-tail-god-slayer-journey` [Fairy Tail: God Slayer Journey](https://mtl-novel.com/novel/fairy-tail-god-slayer-journey/) — catalog
