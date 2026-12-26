@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-25T09:28:54+00:00
+Run: 2026-12-26T09:01:29+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-25T09:28:54+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `128882` [Cultivating Immortality for All: I Can Rewrite My Life's Script](https://wtr-lab.com/en/novel/128882/cultivating-immortality-for-all-i-can-rewrite-my-lifes-script) — catalog
-- **wtr-lab** `127205` [Urban Judge Uses Martial Arts As His Pen](https://wtr-lab.com/en/novel/127205/urban-judge-uses-martial-arts-as-his-pen) — catalog
-- **wtr-lab** `128570` [Fake Marriage in the 1970s: After Getting Pregnant with Twins, the Commander Stopped Pretending](https://wtr-lab.com/en/novel/128570/fake-marriage-in-the-1970-s-after-getting-pregnant-with-twins-the-commander-stopped-pretending) — catalog
-- **wtr-lab** `128796` [The Beloved Junior Sister Farms, and Her Sect Becomes Famous](https://wtr-lab.com/en/novel/128796/the-beloved-junior-sister-farms-and-her-sect-becomes-famous) — catalog
-- **wtr-lab** `128163` [The Leisurely Life of a Stay-at-home Dad in the Mountains](https://wtr-lab.com/en/novel/128163/the-leisurely-life-of-a-stay-at-home-dad-in-the-mountains) — catalog
-- **wtr-lab** `128906` [Soul Land Continent V Huo Yuhao, a Template from Battle Through the Heavens, Defeats the Hydrogen God King](https://wtr-lab.com/en/novel/128906/soul-land-continent-v-huo-yuhao-a-template-from-battle-through-the-heavens-defeats-the-hydrogen-god-king) — catalog
-- **wtr-lab** `128710` [The Couple Both Dressed in 1970s Clothes, Each More Eccentric Than the Other](https://wtr-lab.com/en/novel/128710/the-couple-both-dressed-in-1970-s-clothes-each-more-eccentric-than-the-other) — catalog
-- **wtr-lab** `128311` [The Useless Mixed-spirit-root Cultivator Who Turned a Declining Sect Into a Land of Abundance](https://wtr-lab.com/en/novel/128311/the-useless-mixed-spirit-root-cultivator-who-turned-a-declining-sect-into-a-land-of-abundance) — catalog
-- **wtr-lab** `128203` [Reborn in the Apocalypse: Relying on Space to Win Effortlessly](https://wtr-lab.com/en/novel/128203/reborn-in-the-apocalypse-relying-on-space-to-win-effortlessly) — catalog
-- **wtr-lab** `127691` [Fairy Fruit Supplier](https://wtr-lab.com/en/novel/127691/fairy-fruit-supplier) — catalog
-- **mtl-novel** `the-world-of-film-and-television-starting-with-little-joy` [The World of Film and Television: Starting with Little Joy](https://mtl-novel.com/novel/the-world-of-film-and-television-starting-with-little-joy/) — catalog
-- **mtl-novel** `honkai-simulator-but-useless` [Honkai Simulator, But Useless](https://mtl-novel.com/novel/honkai-simulator-but-useless/) — catalog
-- **mtl-novel** `sky-curtain-molecular-anthropology` [Sky Curtain: Molecular Anthropology](https://mtl-novel.com/novel/sky-curtain-molecular-anthropology/) — catalog
-- **mtl-novel** `squandered-200-million-euros-boxing-champion-reborn-to-reverse-his-life` [Squandered 200 Million Euros? Boxing Champion Reborn to Reverse His Life](https://mtl-novel.com/novel/squandered-200-million-euros-boxing-champion-reborn-to-reverse-his-life/) — catalog
-- **mtl-novel** `a-traditional-cultivator-in-a-female-oriented-cultivation-world` [A Traditional Cultivator in a Female-oriented Cultivation World](https://mtl-novel.com/novel/a-traditional-cultivator-in-a-female-oriented-cultivation-world/) — catalog
-- **mtl-novel** `survival-starting-with-arrogance-i-rank-above-the-gods` [Survival: Starting with Arrogance, I Rank Above the Gods](https://mtl-novel.com/novel/survival-starting-with-arrogance-i-rank-above-the-gods/) — catalog
-- **mtl-novel** `honkai-god-tier-simulator-i-snatched-elysia-away` [Honkai: God-tier Simulator, I Snatched Elysia Away](https://mtl-novel.com/novel/honkai-god-tier-simulator-i-snatched-elysia-away/) — catalog
-- **mtl-novel** `i-homelander` [I, Homelander](https://mtl-novel.com/novel/i-homelander/) — catalog
-- **mtl-novel** `sequence-highway-i-awaken-the-merchant-sequence` [Sequence Highway: I Awaken the Merchant Sequence](https://mtl-novel.com/novel/sequence-highway-i-awaken-the-merchant-sequence/) — catalog
-- **mtl-novel** `fairy-tail-god-slayer-journey` [Fairy Tail: God Slayer Journey](https://mtl-novel.com/novel/fairy-tail-god-slayer-journey/) — catalog
+- **wtr-lab** `128050` [Animal-themed Reality Show, I'm Going Crazy, Don't Mess with Me!](https://wtr-lab.com/en/novel/128050/animal-themed-reality-show-im-going-crazy-dont-mess-with-me) — catalog
+- **wtr-lab** `129150` [Anime Crossover: The Drunken Goddess's Severe Addiction](https://wtr-lab.com/en/novel/129150/anime-crossover-the-drunken-goddesss-severe-addiction) — catalog
+- **wtr-lab** `127851` [Unparalleled Martial Arts: Starting from Being Challenged by a Boxing Champion](https://wtr-lab.com/en/novel/127851/unparalleled-martial-arts-starting-from-being-challenged-by-a-boxing-champion) — catalog
+- **wtr-lab** `126582` [She Seduced the Wealthy Tycoon and Then Was Forced Into Prostitution](https://wtr-lab.com/en/novel/126582/she-seduced-the-wealthy-tycoon-and-then-was-forced-into-prostitution) — catalog
+- **wtr-lab** `127487` [Flash Marriage with a Restrained Bodyguard: Wild and Seductive! So Heart-fluttering and Intoxicating](https://wtr-lab.com/en/novel/127487/flash-marriage-with-a-restrained-bodyguard-wild-and-seductive-so-heart-fluttering-and-intoxicating) — catalog
+- **wtr-lab** `128014` [The Scheming Female Supporting Character, Cha Cha Cha, Who Seduces Others to Climb the Social Ladder, Has Turned the Tables](https://wtr-lab.com/en/novel/128014/the-scheming-female-supporting-character-cha-cha-cha-who-seduces-others-to-climb-the-social-ladder-has-turned-the-tables) — catalog
+- **wtr-lab** `129156` [Who Says a Playboy Can't Become the Duke of Zhenguo?](https://wtr-lab.com/en/novel/129156/who-says-a-playboy-cant-become-the-duke-of-zhenguo) — catalog
+- **wtr-lab** `129146` [I'm an Actor in Thai Entertainment](https://wtr-lab.com/en/novel/129146/im-an-actor-in-thai-entertainment) — catalog
+- **wtr-lab** `129129` [Star Train World: Escort Kiana, Players Go Crazy](https://wtr-lab.com/en/novel/129129/star-train-world-escort-kiana-players-go-crazy) — catalog
+- **wtr-lab** `127006` [Broken Sword](https://wtr-lab.com/en/novel/127006/broken-sword) — catalog
+- **mtl-novel** `reborn-in-1984-a-warm-bed-with-my-wife-and-children` [Reborn in 1984: A Warm Bed with My Wife and Children](https://mtl-novel.com/novel/reborn-in-1984-a-warm-bed-with-my-wife-and-children/) — catalog
+- **mtl-novel** `rebirth-90s-pack-up-and-prepare-for-demolition` [Rebirth 90s: Pack Up and Prepare for Demolition](https://mtl-novel.com/novel/rebirth-90s-pack-up-and-prepare-for-demolition/) — catalog
+- **mtl-novel** `douluo-continent-my-martial-soul-is-earth` [Douluo Continent: My Martial Soul is Earth](https://mtl-novel.com/novel/douluo-continent-my-martial-soul-is-earth/) — catalog
+- **mtl-novel** `ancient-heaven-burial-technique` [Ancient Heaven Burial Technique](https://mtl-novel.com/novel/ancient-heaven-burial-technique/) — catalog
+- **mtl-novel** `reborn-kaiser-wilhelm-i-in-1886` [Reborn Kaiser Wilhelm I in 1886](https://mtl-novel.com/novel/reborn-kaiser-wilhelm-i-in-1886/) — catalog
+- **mtl-novel** `super-god-i-come-from-ben10` [Super God: I come from Ben10!](https://mtl-novel.com/novel/super-god-i-come-from-ben10/) — catalog
+- **mtl-novel** `cs-oh-no-hes-really-become-the-goat` [CS: Oh No, He’s Really Become the Goat!](https://mtl-novel.com/novel/cs-oh-no-hes-really-become-the-goat/) — catalog
+- **mtl-novel** `quick-transmigration-money-making-female-anchor` [Quick Transmigration Money-making Female Anchor](https://mtl-novel.com/novel/quick-transmigration-money-making-female-anchor/) — catalog
+- **mtl-novel** `dont-mess-with-the-female-demon-she-truly-can-rule-the-ages` [Don’t Mess with the Female Demon, She Truly Can Rule the Ages](https://mtl-novel.com/novel/dont-mess-with-the-female-demon-she-truly-can-rule-the-ages/) — catalog
+- **mtl-novel** `the-ungrateful-bastards-all-got-reborn-shes-done-saving-them` [The Ungrateful Bastards All Got Reborn— She’s Done Saving Them](https://mtl-novel.com/novel/the-ungrateful-bastards-all-got-reborn-shes-done-saving-them/) — catalog
