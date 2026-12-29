@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-28T10:20:28+00:00
+Run: 2026-12-29T09:58:50+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-28T10:20:28+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `129558` [My Life During My Time-travel to the Qing Dynasty Was Extended Only by [dawn Mall]](https://wtr-lab.com/en/novel/129558/my-life-during-my-time-travel-to-the-qing-dynasty-was-extended-only-by-dawn-mall) — catalog
-- **wtr-lab** `130199` [Type-moon, My Ninefold Path](https://wtr-lab.com/en/novel/130199/type-moon-my-ninefold-path) — catalog
-- **wtr-lab** `129517` [Unreasonable Card System](https://wtr-lab.com/en/novel/129517/unreasonable-card-system) — catalog
-- **wtr-lab** `130198` [A High-ranking Mistress's Manual for Taming Her Husband](https://wtr-lab.com/en/novel/130198/a-high-ranking-mistresss-manual-for-taming-her-husband) — catalog
-- **wtr-lab** `129682` [Heavenly Screen: Playing Funny Clips for Every Dynasty, Leaving the Ancients Speechless](https://wtr-lab.com/en/novel/129682/heavenly-screen-playing-funny-clips-for-every-dynasty-leaving-the-ancients-speechless) — catalog
-- **wtr-lab** `126434` [The Scheming Innocent Girl Went Berserk in the F4's Chaotic Battleground](https://wtr-lab.com/en/novel/126434/the-scheming-innocent-girl-went-berserk-in-the-f-4-s-chaotic-battleground) — catalog
-- **wtr-lab** `129427` [God Academy World: Left Liangbing, Right Hexi, Middle Keisha](https://wtr-lab.com/en/novel/129427/god-academy-world-left-liangbing-right-hexi-middle-keisha) — catalog
-- **wtr-lab** `129868` [Frozen Apocalypse: Stockpiling Billions in a Safe House](https://wtr-lab.com/en/novel/129868/frozen-apocalypse-stockpiling-billions-in-a-safe-house) — catalog
-- **wtr-lab** `129874` [I Use Science to Explain the Supernatural](https://wtr-lab.com/en/novel/129874/i-use-science-to-explain-the-supernatural) — catalog
-- **wtr-lab** `129843` [A Beautiful Villain Who Rises to the Top by Disguising Herself As a Chaebol Heiress](https://wtr-lab.com/en/novel/129843/a-beautiful-villain-who-rises-to-the-top-by-disguising-herself-as-a-chaebol-heiress) — catalog
-- **mtl-novel** `super-ship-matchmaking-starts-with-black-and-white-stockings-sisters` [Super Ship: Matchmaking Starts with Black and White Stockings Sisters](https://mtl-novel.com/novel/super-ship-matchmaking-starts-with-black-and-white-stockings-sisters/) — catalog
-- **mtl-novel** `accidentally-entering-a-national-fortune-horror-game-my-country-teaches-me-how-to-flirt-with-the-boss` [Accidentally Entering a National-fortune Horror Game, My Country Teaches Me How to Flirt with the Boss](https://mtl-novel.com/novel/accidentally-entering-a-national-fortune-horror-game-my-country-teaches-me-how-to-flirt-with-the-boss/) — catalog
-- **mtl-novel** `despite-being-crippled-and-abandoned-i-managed-to-make-a-stunningly-beautiful-fairy-fall-for-me` [Despite Being Crippled and Abandoned, I Managed to Make a Stunningly Beautiful Fairy Fall for Me](https://mtl-novel.com/novel/despite-being-crippled-and-abandoned-i-managed-to-make-a-stunningly-beautiful-fairy-fall-for-me/) — catalog
-- **mtl-novel** `hunter-x-hunter-the-seven-deadly-sins` [Hunter × Hunter: The Seven Deadly Sins](https://mtl-novel.com/novel/hunter-x-hunter-the-seven-deadly-sins/) — catalog
-- **mtl-novel** `a-mortals-cultivation-planting-spiritual-roots-in-the-immortal-mansion` [A Mortal’s Cultivation: Planting Spiritual Roots in the Immortal Mansion](https://mtl-novel.com/novel/a-mortals-cultivation-planting-spiritual-roots-in-the-immortal-mansion/) — catalog
-- **mtl-novel** `reborn-in-1988-starting-from-digging-ginseng-in-the-mountains` [Reborn in 1988, Starting from Digging Ginseng in the Mountains!](https://mtl-novel.com/novel/reborn-in-1988-starting-from-digging-ginseng-in-the-mountains/) — catalog
-- **mtl-novel** `game-era-awakening-talent-infinite-critical-hit` [Game Era: Awakening Talent – Infinite Critical Hit](https://mtl-novel.com/novel/game-era-awakening-talent-infinite-critical-hit/) — catalog
-- **mtl-novel** `train-survival-my-talent-is-to-become-infinitely-stronger` [Train Survival: My Talent is to Become Infinitely Stronger](https://mtl-novel.com/novel/train-survival-my-talent-is-to-become-infinitely-stronger/) — catalog
-- **mtl-novel** `survival-at-sea-begins-one-magical-item-every-day` [Survival at Sea Begins: One Magical Item Every Day](https://mtl-novel.com/novel/survival-at-sea-begins-one-magical-item-every-day/) — catalog
-- **mtl-novel** `doomsday-train-starting-with-two-unique-talents` [Doomsday Train: Starting with Two Unique Talents](https://mtl-novel.com/novel/doomsday-train-starting-with-two-unique-talents/) — catalog
+- **wtr-lab** `129160` [A Powerful Dragon in a Chaotic World Leads an Army of Women to Conquer the Land!](https://wtr-lab.com/en/novel/129160/a-powerful-dragon-in-a-chaotic-world-leads-an-army-of-women-to-conquer-the-land) — catalog
+- **wtr-lab** `130249` [Reaching the Pinnacle of the Universe](https://wtr-lab.com/en/novel/130249/reaching-the-pinnacle-of-the-universe) — catalog
+- **wtr-lab** `130226` [Survival in a World of Horrors: Starting with a Hanging in a Purple Robe](https://wtr-lab.com/en/novel/130226/survival-in-a-world-of-horrors-starting-with-a-hanging-in-a-purple-robe) — catalog
+- **wtr-lab** `130009` [Ten Trillion in Sign-ins at the Start](https://wtr-lab.com/en/novel/130009/ten-trillion-in-sign-ins-at-the-start) — catalog
+- **wtr-lab** `130463` [A Spiritualist in Korea](https://wtr-lab.com/en/novel/130463/a-spiritualist-in-korea) — catalog
+- **wtr-lab** `130235` [The Producer of Love Apartment Who Returned from the Peninsula?](https://wtr-lab.com/en/novel/130235/the-producer-of-love-apartment-who-returned-from-the-peninsula) — catalog
+- **wtr-lab** `130247` [Ninja World Otome Collection](https://wtr-lab.com/en/novel/130247/ninja-world-otome-collection) — catalog
+- **wtr-lab** `130232` [A Former Manchester United Player: He's Got a Ton of Talent, But He Got Surrounded by a Girl Group](https://wtr-lab.com/en/novel/130232/a-former-manchester-united-player-hes-got-a-ton-of-talent-but-he-got-surrounded-by-a-girl-group) — catalog
+- **wtr-lab** `130260` [Reincarnated As a Loli, I Become the Tyrant of Grand Theft Auto: Vice City](https://wtr-lab.com/en/novel/130260/reincarnated-as-a-loli-i-become-the-tyrant-of-grand-theft-auto-vice-city) — catalog
+- **wtr-lab** `130137` [Really, Really Miss You](https://wtr-lab.com/en/novel/130137/really-really-miss-you) — catalog
+- **mtl-novel** `beast-taming-roulette-get-a-top-tier-maid-at-the-start` [Beast Taming Roulette: Get a Top-tier Maid at the Start!](https://mtl-novel.com/novel/beast-taming-roulette-get-a-top-tier-maid-at-the-start/) — catalog
+- **mtl-novel** `roman-emperors-from-caesar-to-constantine` [Roman Emperors: From Caesar to Constantine](https://mtl-novel.com/novel/roman-emperors-from-caesar-to-constantine/) — catalog
+- **mtl-novel** `starting-from-shanhaijing-i-lead-my-people-to-ascend-to-heaven-by-controlling-beasts` [Starting from Shanhaijing: I Lead My People to Ascend to Heaven by Controlling Beasts](https://mtl-novel.com/novel/starting-from-shanhaijing-i-lead-my-people-to-ascend-to-heaven-by-controlling-beasts/) — catalog
+- **mtl-novel** `dragon-ball-starting-with-super-saiyan-4-descending-upon-the-super-timeline` [Dragon Ball: Starting with Super Saiyan 4 Descending Upon the Super Timeline](https://mtl-novel.com/novel/dragon-ball-starting-with-super-saiyan-4-descending-upon-the-super-timeline/) — catalog
+- **mtl-novel** `warhammer-40000-empire-of-hope` [Warhammer 40,000: Empire of Hope](https://mtl-novel.com/novel/warhammer-40000-empire-of-hope/) — catalog
+- **mtl-novel** `family-cultivation-start-with-the-fire-spirit-body-to-gain-experience` [Family Cultivation: Start with the Fire Spirit Body to Gain Experience](https://mtl-novel.com/novel/family-cultivation-start-with-the-fire-spirit-body-to-gain-experience/) — catalog
+- **mtl-novel** `infinite-survival-her-cheat-codes-are-overflowing` [Infinite Survival: Her Cheat Codes are Overflowing!](https://mtl-novel.com/novel/infinite-survival-her-cheat-codes-are-overflowing/) — catalog
+- **mtl-novel** `american-tv-shows-who-says-american-tv-shows-lack-human-relationships` [American Tv Shows: Who Says American Tv Shows Lack Human Relationships?](https://mtl-novel.com/novel/american-tv-shows-who-says-american-tv-shows-lack-human-relationships/) — catalog
+- **mtl-novel** `divine-beast-system-cultivate-divine-beasts-to-become-stronger` [Divine Beast System, Cultivate Divine Beasts to Become Stronger](https://mtl-novel.com/novel/divine-beast-system-cultivate-divine-beasts-to-become-stronger/) — catalog
+- **mtl-novel** `i-traveled-through-naruto-i-chased-after-the-uchiha-clan-and-gouged-out-their-eyes` [I Traveled Through Naruto: I Chased After the Uchiha Clan and Gouged Out Their Eyes](https://mtl-novel.com/novel/i-traveled-through-naruto-i-chased-after-the-uchiha-clan-and-gouged-out-their-eyes/) — catalog
