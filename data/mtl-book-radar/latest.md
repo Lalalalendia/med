@@ -1,6 +1,6 @@
 # MTL book discovery
 
-Run: 2026-12-31T09:50:15+00:00
+Run: 2027-01-01T10:11:15+00:00
 
 **First seen** does not prove first publication or permission to translate.
 
@@ -15,23 +15,23 @@ Run: 2026-12-31T09:50:15+00:00
 
 ## Newly observed URLs
 
-- **wtr-lab** `131154` [Death Hotel: Awakening Talent Omniscience Deprivation](https://wtr-lab.com/en/novel/131154/death-hotel-awakening-talent-omniscience-deprivation) — catalog
-- **wtr-lab** `129200` [Swinging the Sword a Billion Times, It's Reasonable to Crush Even the Most Outstanding Talents, Right?](https://wtr-lab.com/en/novel/129200/swinging-the-sword-a-billion-times-its-reasonable-to-crush-even-the-most-outstanding-talents-right) — catalog
-- **wtr-lab** `129206` [Urban Setting: The Immortal Emperor Descends the Mountain, Gaining Ten Thousand Years of Immortality!](https://wtr-lab.com/en/novel/129206/urban-setting-the-immortal-emperor-descends-the-mountain-gaining-ten-thousand-years-of-immortality) — catalog
-- **wtr-lab** `130734` [The Supporting Actress is Weak and Easy to Get Pregnant, and the Male Protagonists are Always Seduced](https://wtr-lab.com/en/novel/130734/the-supporting-actress-is-weak-and-easy-to-get-pregnant-and-the-male-protagonists-are-always-seduced) — catalog
-- **wtr-lab** `130041` [At the Start, My Lifespan is Nearly Exhausted, I Carry an Emperor Weapon to Seek the Dao in the Forbidden Zone](https://wtr-lab.com/en/novel/130041/at-the-start-my-lifespan-is-nearly-exhausted-i-carry-an-emperor-weapon-to-seek-the-dao-in-the-forbidden-zone) — catalog
-- **wtr-lab** `130723` [The Masked Killer is Actually My Sweet School Belle Girlfriend](https://wtr-lab.com/en/novel/130723/the-masked-killer-is-actually-my-sweet-school-belle-girlfriend) — catalog
-- **wtr-lab** `130715` [Transmigrated Into a Novel As a Major Villain: My Six Stunningly Beautiful Masters](https://wtr-lab.com/en/novel/130715/transmigrated-into-a-novel-as-a-major-villain-my-six-stunningly-beautiful-masters) — catalog
-- **wtr-lab** `128611` [Beautiful But Unlucky, Changing Fate is Just a Snap of the Fingers](https://wtr-lab.com/en/novel/128611/beautiful-but-unlucky-changing-fate-is-just-a-snap-of-the-fingers) — catalog
-- **wtr-lab** `130028` [Reborn in 1978: A Solo Writer](https://wtr-lab.com/en/novel/130028/reborn-in-1978-a-solo-writer) — catalog
-- **wtr-lab** `126274` [After Becoming the Group Favorite, My Six Older Brothers Exposed My Little Identities](https://wtr-lab.com/en/novel/126274/after-becoming-the-group-favorite-my-six-older-brothers-exposed-my-little-identities) — catalog
-- **mtl-novel** `those-years-of-being-a-secret-agent-in-the-cultivation-world` [Those Years of Being a Secret Agent in the Cultivation World](https://mtl-novel.com/novel/those-years-of-being-a-secret-agent-in-the-cultivation-world/) — catalog
-- **mtl-novel** `daily-intelligence-im-building-my-territory-in-the-eternal-night-mist` [Daily Intelligence: I’m Building My Territory in the Eternal Night Mist](https://mtl-novel.com/novel/daily-intelligence-im-building-my-territory-in-the-eternal-night-mist/) — catalog
-- **mtl-novel** `one-person-i-am-han-tianzun-your-savior-from-suffering` [One Person: I am Han Tianzun, Your Savior from Suffering](https://mtl-novel.com/novel/one-person-i-am-han-tianzun-your-savior-from-suffering/) — catalog
-- **mtl-novel** `national-card-i-am-a-closed-beta-red-card-player` [National Card: I am a Closed Beta Red Card Player](https://mtl-novel.com/novel/national-card-i-am-a-closed-beta-red-card-player/) — catalog
-- **mtl-novel** `official-statement-i-was-just-nominated-for-provincial-honors-and-you-want-me-to-retire` [Official Statement: I Was Just Nominated for Provincial Honors, and You Want Me to Retire?](https://mtl-novel.com/novel/official-statement-i-was-just-nominated-for-provincial-honors-and-you-want-me-to-retire/) — catalog
-- **mtl-novel** `starting-as-a-farmer-evolving-infinitely-from-a-goblin` [Starting As a Farmer, Evolving Infinitely from a Goblin](https://mtl-novel.com/novel/starting-as-a-farmer-evolving-infinitely-from-a-goblin/) — catalog
-- **mtl-novel** `abyss-game-playing-both-sides-among-the-major-factions` [Abyss Game: Playing Both Sides Among the Major Factions](https://mtl-novel.com/novel/abyss-game-playing-both-sides-among-the-major-factions/) — catalog
-- **mtl-novel** `a-peerless-killer-possessing-a-catgirl-assassin-from-another-world` [A Peerless Killer Possessing a Catgirl Assassin from Another World](https://mtl-novel.com/novel/a-peerless-killer-possessing-a-catgirl-assassin-from-another-world/) — catalog
-- **mtl-novel** `narutos-descent-into-darkness-began-with-irukas-death` [Naruto’s Descent Into Darkness Began with Iruka’s Death](https://mtl-novel.com/novel/narutos-descent-into-darkness-began-with-irukas-death/) — catalog
-- **mtl-novel** `warhammer-and-mount-blade-conquering-the-world` [Warhammer and Mount & Blade, Conquering the World](https://mtl-novel.com/novel/warhammer-and-mount-blade-conquering-the-world/) — catalog
+- **wtr-lab** `130929` [Curse World: Retired Master, Please Take Good Care of Your Black-and-white Octopus](https://wtr-lab.com/en/novel/130929/curse-world-retired-master-please-take-good-care-of-your-black-and-white-octopus) — catalog
+- **wtr-lab** `131416` [Who’s Spreading Rumors That My Friendship with the Feng Aotians Has Turned Romantic?](https://wtr-lab.com/en/novel/131416/whos-spreading-rumors-that-my-friendship-with-the-feng-aotians-has-turned-romantic) — catalog
+- **wtr-lab** `130281` [After Tricking a Black Dragon Into Having a Baby in a Dream, She Chased Me Out](https://wtr-lab.com/en/novel/130281/after-tricking-a-black-dragon-into-having-a-baby-in-a-dream-she-chased-me-out) — catalog
+- **wtr-lab** `130660` [Wuxia Crossover: After I Rescued Jingni at the Start](https://wtr-lab.com/en/novel/130660/wuxia-crossover-after-i-rescued-jingni-at-the-start) — catalog
+- **wtr-lab** `131369` [Apocalypse: I Have a Sky City](https://wtr-lab.com/en/novel/131369/apocalypse-i-have-a-sky-city) — catalog
+- **wtr-lab** `128017` [The Wealthy Elite are My Backyard [transmigrated Into a Novel]](https://wtr-lab.com/en/novel/128017/the-wealthy-elite-are-my-backyard-transmigrated-into-a-novel) — catalog
+- **wtr-lab** `131392` [Miss Doll's Dreamland](https://wtr-lab.com/en/novel/131392/miss-dolls-dreamland) — catalog
+- **wtr-lab** `131394` [Collapse World: The Opening Scene Features Kevin's Sunny and Cheerful Personality](https://wtr-lab.com/en/novel/131394/collapse-world-the-opening-scene-features-kevins-sunny-and-cheerful-personality) — catalog
+- **wtr-lab** `131431` [The Apocalypse Descends, and Everyone in My Squad is a Regressor](https://wtr-lab.com/en/novel/131431/the-apocalypse-descends-and-everyone-in-my-squad-is-a-regressor) — catalog
+- **wtr-lab** `131437` [The More I Do Evil, the Stronger I Get—why Do You Call Me a Poetry Sage?](https://wtr-lab.com/en/novel/131437/the-more-i-do-evil-the-stronger-i-get-why-do-you-call-me-a-poetry-sage) — catalog
+- **mtl-novel** `pokemon-this-npcs-strength-is-off` [Pokémon: This Npc’s Strength is Off](https://mtl-novel.com/novel/pokemon-this-npcs-strength-is-off/) — catalog
+- **mtl-novel** `tao-yao-a-crossover-into-tv-dramas-and-movies` [Tao Yao: A Crossover Into Tv Dramas and Movies](https://mtl-novel.com/novel/tao-yao-a-crossover-into-tv-dramas-and-movies/) — catalog
+- **mtl-novel** `dr-green-dragon` [Dr. Green Dragon](https://mtl-novel.com/novel/dr-green-dragon/) — catalog
+- **mtl-novel** `naruto-my-defection-will-be-faster-than-their-destruction` [Naruto: My Defection Will Be Faster Than Their Destruction](https://mtl-novel.com/novel/naruto-my-defection-will-be-faster-than-their-destruction/) — catalog
+- **mtl-novel** `exorcising-in-america-but-im-a-demonic-cultivator` [Exorcising in America, But I’m a Demonic Cultivator](https://mtl-novel.com/novel/exorcising-in-america-but-im-a-demonic-cultivator/) — catalog
+- **mtl-novel** `one-piece-invincible-starting-from-the-beasts` [One Piece: Invincible Starting from the Beasts](https://mtl-novel.com/novel/one-piece-invincible-starting-from-the-beasts/) — catalog
+- **mtl-novel** `the-immortal-pathway` [The Immortal Pathway](https://mtl-novel.com/novel/the-immortal-pathway/) — catalog
+- **mtl-novel** `reincarnate-as-a-virus-and-the-system-is-directly-unbinded` [Reincarnate As a Virus and the System is Directly Unbinded](https://mtl-novel.com/novel/reincarnate-as-a-virus-and-the-system-is-directly-unbinded/) — catalog
+- **mtl-novel** `all-out-battle-for-supremacy-from-tribal-chieftain-to-star-dominating-galaxy` [All-out Battle for Supremacy: From Tribal Chieftain to Star-dominating Galaxy](https://mtl-novel.com/novel/all-out-battle-for-supremacy-from-tribal-chieftain-to-star-dominating-galaxy/) — catalog
+- **mtl-novel** `age-of-gods-welcome-to-the-glorious-evolution` [Age of Gods: Welcome to the Glorious Evolution](https://mtl-novel.com/novel/age-of-gods-welcome-to-the-glorious-evolution/) — catalog
